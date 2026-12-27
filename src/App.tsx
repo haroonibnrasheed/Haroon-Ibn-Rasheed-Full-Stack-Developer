@@ -46,7 +46,7 @@ export function PublicPortfolio(){
       const intro=gsap.timeline({defaults:{ease:'power3.out'}});
       intro.fromTo('.hero .eyebrow',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.65})
         .fromTo('.hero-kicker',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.62},'-=.38')
-        .fromTo('.hero h1',{autoAlpha:0,y:28,filter:'blur(7px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.9},'-=.34')
+        .fromTo('.hero h1',{autoAlpha:0,y:28,filter:'blur(0px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.9},'-=.34')
         .fromTo('.hero-lead',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.7},'-=.48')
         .fromTo('.hero-actions > *',{autoAlpha:0,y:15},{autoAlpha:1,y:0,duration:.55,stagger:.12},'-=.4')
         .fromTo('.hero-foot',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.6},'-=.22');
@@ -58,8 +58,8 @@ export function PublicPortfolio(){
       const reveal=(selector: string,from: gsap.TweenVars = {})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
       reveal('.about-content',{x:34,y:18});reveal('.about-capability',{y:22,scale:.98});
       gsap.fromTo('.about-portrait-frame',{clipPath:'inset(0 100% 0 0)',scale:1.045},{clipPath:'inset(0 0% 0 0)',scale:1,duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:'.about',start:'top 76%',once:true}});
-      reveal('.about-title',{y:24,filter:'blur(5px)'});reveal('.about-actions > *',{y:14});
-      reveal('.services-section .section-heading',{y:26,filter:'blur(4px)'});reveal('.service-card',{y:38,rotateX:4,scale:.97});reveal('.journey-milestone',{y:34,scale:.98});
+      reveal('.about-title',{y:24});reveal('.about-actions > *',{y:14});
+      reveal('.services-section .section-heading',{y:26});reveal('.service-card',{y:38,rotateX:4,scale:.97});reveal('.journey-milestone',{y:34,scale:.98});
       gsap.to('.about-portrait img',{y:-18,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:1}});
       reveal('.skills-section .section-heading');reveal('.skill-card',{y:26,rotateX:3});reveal('.project-heading');reveal('.project-card',{y:34,scale:.98});
       reveal('.journey-inner .section-heading',{x:-25});reveal('.journey-copy',{x:25});reveal('.contact-top');
