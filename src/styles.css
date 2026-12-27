@@ -510,7 +510,7 @@ section.about{
 .portfolio-manager{display:grid;gap:18px;max-width:1000px}
 .portfolio-manager .admin-panel{padding:24px}
 .portfolio-manager .admin-panel>label{display:block;margin:15px 0;color:#d9dce5;font-size:13px}
-.portfolio-manager .admin-panel input:not([type=checkbox]),.portfolio-manager .admin-panel textarea{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid rgba(180,190,215,.18);border-radius:4px;background:#0b1221;color:#f4f2ed;font:13px inherit}
+.portfolio-manager .admin-panel input:not([type=checkbox]),.portfolio-manager .admin-panel textarea{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid rgba(180,190,215,.18);border-radius:4px;background:#0b1221;color:#f4f2ed;font-size:13px;font-family:inherit}
 .portfolio-manager .admin-panel textarea{resize:vertical}
 .portfolio-manager .admin-panel-head button{display:inline-flex;align-items:center;gap:7px}
 .portfolio-manager-intro{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -564,3 +564,9 @@ section.about{
  .journey-milestone:nth-child(odd),.journey-milestone:nth-child(even){grid-column:1;text-align:left;margin:0}
  .journey-milestone:nth-child(odd) .journey-node,.journey-milestone:nth-child(even) .journey-node{left:-26px;right:auto}
 }
+
+.journey-node{animation:hir-journey-pulse 3.2s ease-in-out infinite}
+.journey-milestone:nth-child(even) .journey-node{animation-delay:1.2s}
+@keyframes hir-journey-pulse{0%,100%{box-shadow:0 0 0 4px rgba(214,174,114,.08),0 0 12px rgba(214,174,114,.3)}50%{box-shadow:0 0 0 8px rgba(54,217,208,.08),0 0 22px rgba(54,217,208,.5)}}
+.contact-project-cta{display:inline-flex;width:max-content;margin-top:24px;align-items:center;gap:10px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.journey-node{animation:none!important}}
