@@ -18,7 +18,8 @@ export default function HIRIntro(){
   const overlayRef=useRef<HTMLDivElement|null>(null);
   const markRef=useRef<HTMLDivElement|null>(null);
   const finished=useRef(false);
-  const soundStop=useRef<HIRIntroSoundHandle|null>(null);\n  const soundEnabledRef=useRef(true);
+  const soundHandle=useRef<HIRIntroSoundHandle|null>(null);
+  const soundEnabledRef=useRef(true);
   const resumeTimeline=useRef<null|(()=>void)>(null);
   const skipIntro=useRef<()=>void>(()=>{});
 
@@ -87,8 +88,8 @@ export default function HIRIntro(){
     const mark=markRef.current;
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const stopSound=()=>{
-      soundStop.current?.();
-      soundStop.current=null;
+      soundHandle.current?.stop();
+      soundHandle.current=null;
       setSoundPlaying(false);
     };
     const complete=()=>{
@@ -110,9 +111,9 @@ export default function HIRIntro(){
     let timeline:gsap.core.Timeline|null=null;
     const startSound=async()=>{
       if(!soundEnabledRef.current)return true;
-      const stop=await playHIRIntroSound();
-      if(!stop)return false;
-      soundStop.current=stop;
+      const handle=await playHIRIntroSound();
+      if(!handle)return false;
+      soundHandle.current=handle;
       setSoundPlaying(true);
       setSoundBlocked(false);
       return true;
@@ -124,7 +125,7 @@ export default function HIRIntro(){
       resumeTimeline.current=()=>tl.resume();
       tl.fromTo('.hir-intro-energy',{scaleX:0,autoAlpha:0},{scaleX:1,autoAlpha:1,duration:.62,stagger:.12,ease:'power3.out'})
         .call(()=>{
-          if(!soundEnabled)return;
+          if(!soundEnabledRef.current)return;
           tl.pause();
           void startSound().then((ok)=>{
             if(ok)tl.resume();
@@ -157,18 +158,22 @@ export default function HIRIntro(){
   },[visible]);
 
   const toggleSound=()=>{
-    if(soundEnabled){
-      soundStop.current?.();soundStop.current=null;
-      setSoundPlaying(false);setSoundEnabled(false);setSoundBlocked(false);
-      if(soundBlocked)resumeTimeline.current?.();
-    }else{
-      setSoundEnabled(true);
+    const next=!soundEnabled;
+    soundEnabledRef.current=next;
+    soundHandle.current?.setMuted(!next);
+    setSoundEnabled(next);
+    if(!next&&soundBlocked){
+      setSoundBlocked(false);
+      resumeTimeline.current?.();
     }
   };
   const enableSound=async()=>{
-    const stop=await playHIRIntroSound();
-    if(!stop)return;
-    soundStop.current=stop;\n    if(!soundEnabledRef.current)stop.setMuted(true);\n    setSoundPlaying(true);setSoundBlocked(false);
+    if(!soundEnabledRef.current)return;
+    const handle=await playHIRIntroSound();
+    if(!handle)return;
+    soundHandle.current=handle;
+    setSoundPlaying(true);
+    setSoundBlocked(false);
     resumeTimeline.current?.();
   };
 
