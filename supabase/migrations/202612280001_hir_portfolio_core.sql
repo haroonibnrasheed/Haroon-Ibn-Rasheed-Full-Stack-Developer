@@ -1,0 +1,42 @@
+-- HIR portfolio core schema. Applied to Supabase project otrabrqjphgpwumccgjx.
+-- Admin membership is granted manually only after an owner creates an Auth user.
+create table public.admin_users (user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz not null default now());
+create table public.projects (id uuid primary key default gen_random_uuid(), title text not null, slug text not null unique, description text not null default '', category text not null default 'Websites', thumbnail_url text, live_demo_url text, github_url text, technology_stack text[] not null default '{}', is_featured boolean not null default false, is_published boolean not null default false, sort_order integer not null default 0, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+create table public.contact_messages (id uuid primary key default gen_random_uuid(), name text not null, email text not null, subject text not null, project_type text not null default '', budget text not null default '', message text not null, status text not null default 'new' check(status in ('new','read','replied','archived')), created_at timestamptz not null default now());
+create table public.site_settings (setting_key text primary key, setting_value jsonb not null default '{}'::jsonb, updated_at timestamptz not null default now(), updated_by uuid references auth.users(id));
+alter table public.admin_users enable row level security;
+alter table public.projects enable row level security;
+alter table public.contact_messages enable row level security;
+alter table public.site_settings enable row level security;
+grant select on public.admin_users to authenticated;
+grant select on public.projects to anon, authenticated;
+grant insert,update,delete on public.projects to authenticated;
+grant insert on public.contact_messages to anon,authenticated;
+grant select,update,delete on public.contact_messages to authenticated;
+grant select on public.site_settings to anon,authenticated;
+grant insert,update,delete on public.site_settings to authenticated;
+create policy "Admins can read their own membership" on public.admin_users for select to authenticated using(user_id=(select auth.uid()));
+create policy "Published projects are public" on public.projects for select to anon,authenticated using(is_published=true);
+create policy "Admins can read all projects" on public.projects for select to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can create projects" on public.projects for insert to authenticated with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can update projects" on public.projects for update to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can delete projects" on public.projects for delete to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Visitors can send contact messages" on public.contact_messages for insert to anon,authenticated with check(char_length(name) between 2 and 100 and char_length(email) between 5 and 254 and char_length(subject) between 2 and 180 and char_length(message) between 10 and 5000);
+create policy "Admins can read contact messages" on public.contact_messages for select to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can update contact messages" on public.contact_messages for update to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can delete contact messages" on public.contact_messages for delete to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Public can read profile image setting" on public.site_settings for select to anon,authenticated using(setting_key='public_profile_image');
+create policy "Admins can read all site settings" on public.site_settings for select to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can create site settings" on public.site_settings for insert to authenticated with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can update site settings" on public.site_settings for update to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can delete site settings" on public.site_settings for delete to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('portfolio-media','portfolio-media',true,5242880,array['image/jpeg','image/png','image/webp']) on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=excluded.allowed_mime_types;
+create policy "Public can view portfolio media" on storage.objects for select to anon,authenticated using(bucket_id='portfolio-media');
+create policy "Admins can upload portfolio media" on storage.objects for insert to authenticated with check(bucket_id='portfolio-media' and exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can update portfolio media" on storage.objects for update to authenticated using(bucket_id='portfolio-media' and exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(bucket_id='portfolio-media' and exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create policy "Admins can delete portfolio media" on storage.objects for delete to authenticated using(bucket_id='portfolio-media' and exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+-- Additional hardening:
+drop policy if exists "Public can read site settings" on public.site_settings;
+drop policy if exists "Public can read profile image setting" on public.site_settings;
+create policy "Public can read profile image setting" on public.site_settings for select to anon,authenticated using(setting_key='public_profile_image');
+update storage.buckets set allowed_mime_types=array['image/jpeg','image/png','image/webp'] where id='portfolio-media';
