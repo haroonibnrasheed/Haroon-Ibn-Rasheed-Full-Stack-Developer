@@ -147,3 +147,119 @@
 .ambient-light{position:fixed;z-index:1;top:0;left:0;width:340px;height:340px;border-radius:50%;pointer-events:none;opacity:.12;filter:blur(70px);background:radial-gradient(circle,rgba(121,87,255,.32),rgba(54,217,208,.10) 42%,transparent 72%);transform:translate3d(-50%,-50%,0);mix-blend-mode:screen}
 @media(max-width:650px){.ticker{min-height:68px}.ticker-track{animation-duration:48s}.ticker-item{padding:0 21px;gap:10px;font-size:9px}.ticker-item i{margin-left:10px}.ambient-light{display:none}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none!important}.ambient-light{display:none}.project-card,.project-image img{transition:none!important}}
+
+
+/* About Me portrait layout */
+.about.section,
+section.about{
+  display:grid;
+  grid-template-columns:minmax(320px,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(54px,7vw,104px);
+  padding-top:138px;
+  padding-bottom:138px;
+}
+.about-portrait{
+  position:relative;
+  width:min(100%,420px);
+  justify-self:center;
+  isolation:isolate;
+  padding-bottom:30px;
+}
+.about-portrait-glow{
+  position:absolute;
+  z-index:-1;
+  inset:8% -10% 3%;
+  border-radius:48%;
+  background:radial-gradient(ellipse,rgba(121,87,255,.27),rgba(54,217,208,.12) 48%,transparent 72%);
+  filter:blur(38px);
+  pointer-events:none;
+}
+.about-portrait-frame{
+  width:100%;
+  height:clamp(440px,39vw,500px);
+  overflow:hidden;
+  border:1px solid rgba(214,174,114,.68);
+  border-radius:22px;
+  background:#101624;
+  box-shadow:0 28px 85px rgba(0,0,0,.38),0 0 35px rgba(121,87,255,.09);
+  transform:translateZ(0);
+}
+.about-portrait-frame img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:40% center;
+  transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;
+  filter:saturate(.94) contrast(1.02);
+}
+.about-portrait:hover .about-portrait-frame img{transform:scale(1.035);filter:saturate(1.02) contrast(1.03)}
+.about-portrait-caption{
+  position:absolute;
+  right:15px;
+  bottom:0;
+  padding:12px 15px;
+  border:1px solid rgba(214,174,114,.35);
+  border-radius:3px;
+  background:rgba(8,11,20,.9);
+  color:#d6ae72;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:1.35px;
+  backdrop-filter:blur(12px);
+}
+.about-portrait-caption i{color:var(--teal);font-style:normal;padding:0 5px}
+.about-content{min-width:0}
+.about-content .eyebrow{margin:0 0 23px}
+.about-title{
+  font:700 clamp(39px,4.4vw,61px)/1.08 Manrope,sans-serif;
+  letter-spacing:-3.2px;
+  margin:0 0 25px;
+  color:var(--ivory);
+}
+.about-title em{font-family:Georgia,serif;font-weight:400;color:var(--gold)}
+.about-intro{font-size:15px;line-height:1.9;color:#d0d3dc;margin:0 0 15px;max-width:660px}
+.about-content>.body-copy{margin:0;max-width:620px}
+.about-capabilities{
+  list-style:none;
+  padding:0;
+  margin:30px 0 32px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px 22px;
+}
+.about-capability{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#d8dbe2;
+  font-size:11px;
+  line-height:1.5;
+  border-bottom:1px solid rgba(244,242,237,.09);
+  padding:0 0 11px;
+}
+.about-capability span{font:9px 'DM Mono',monospace;color:var(--teal);flex:none}
+.about-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
+@media(max-width:900px){
+  .about.section,section.about{grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);gap:36px;padding-top:105px;padding-bottom:105px}
+  .about-portrait-frame{height:440px}
+  .about-title{font-size:clamp(36px,5vw,48px);letter-spacing:-2.5px}
+  .about-capabilities{grid-template-columns:1fr;gap:10px;margin:24px 0}
+}
+@media(max-width:650px){
+  .about.section,section.about{grid-template-columns:1fr;gap:34px;padding-top:88px;padding-bottom:88px}
+  .about-portrait{width:min(100%,390px);justify-self:center;order:0;padding-bottom:26px}
+  .about-portrait-frame{height:clamp(440px,122vw,500px);border-radius:19px}
+  .about-portrait-frame img{object-position:40% center}
+  .about-content{order:1}
+  .about-title{font-size:clamp(39px,10vw,52px);letter-spacing:-2.6px}
+  .about-intro{font-size:14px}
+  .about-capabilities{grid-template-columns:1fr 1fr;gap:12px 14px}
+  .about-capability{font-size:10px}
+  .about-actions{gap:18px}
+  .about-actions .btn{padding:14px 15px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-portrait-frame img{transition:none}
+  .about-portrait:hover .about-portrait-frame img{transform:none}
+}
