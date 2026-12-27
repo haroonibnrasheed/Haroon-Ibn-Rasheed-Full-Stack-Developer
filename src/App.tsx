@@ -99,7 +99,7 @@ export function PublicPortfolio(){
 
 function FloatingWhatsAppButton({settings}:{settings:any}){
  const [expanded,setExpanded]=useState(false);
- const number=String(settings?.whatsappNumber||'923478140162').replace(/\D/g,'');
+ const number=String(settings?.whatsappNumber??'923478140162').replace(/\D/g,'');
  if(settings?.floatingEnabled===false||!number)return null;
  return <div className={'whatsapp-float-wrap whatsapp-visibility-'+(settings?.visibility||'all')}>
  {settings?.greetingEnabled&&settings?.greetingText&&<div className={'whatsapp-greeting '+(expanded?'is-open':'')} role="status">{settings.greetingText}</div>}
