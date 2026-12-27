@@ -41,7 +41,7 @@ export function PublicPortfolio(){
     const ctx=gsap.context(()=>{
       const reveal=(selector,from={})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
       reveal('.about .section-heading',{x:-28});reveal('.about .about-content',{x:28});reveal('.capability',{y:22,scale:.98});
-      reveal('.skills-section .section-heading');reveal('.skill-card',{y:26,rotateX:3});reveal('.project-heading');
+      reveal('.skills-section .section-heading');reveal('.skill-card',{y:26,rotateX:3});reveal('.project-heading');reveal('.project-card',{y:34,scale:.98});
       reveal('.journey-inner .section-heading',{x:-25});reveal('.journey-copy',{x:25});reveal('.contact-top');
       reveal('.contact-form > *',{y:18});reveal('.contact-aside > *',{x:20});
       gsap.fromTo('.timeline-line',{scaleY:0,transformOrigin:'top center'},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.journey-copy',start:'top 72%',end:'bottom 55%',scrub:1}});
@@ -54,6 +54,7 @@ export function PublicPortfolio(){
     if(window.matchMedia('(pointer:fine)').matches)window.addEventListener('pointermove',onPointer,{passive:true});
     return()=>{window.removeEventListener('pointermove',onPointer);ctx.revert();};
   },[reduceMotion]);
+  useEffect(()=>{if(reduceMotion)return;gsap.fromTo('.project-card',{autoAlpha:0,y:18,scale:.99},{autoAlpha:1,y:0,scale:1,duration:.42,stagger:.055,ease:'power2.out',overwrite:true});},[filter,search,visibleProjects.length,reduceMotion]);
   const closeMenu=()=>setMenuOpen(false);
   return <div className="site-shell">
     <div className="grain" aria-hidden="true"/><div className="scroll-progress" aria-hidden="true"><span/></div><div className="ambient-light" aria-hidden="true"/>
