@@ -281,12 +281,7 @@ section.about{
 @keyframes hir-orbit-drift{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @keyframes hir-node-pulse{0%,100%{opacity:.65;transform:scale(.86)}50%{opacity:1;transform:scale(1.18)}}
 @keyframes hir-circuit-flow{to{stroke-dashoffset:-44}}
-.footer-brand-lockup{display:flex;align-items:center;gap:13px;min-width:240px}
-.footer-logo-link{display:block;width:128px;line-height:0}
-.footer-logo-link .hir-logo--primary{width:128px}
-.footer-brand-lockup>div{display:flex;flex-direction:column;gap:6px}
-.footer-brand-lockup strong{font:700 10px Manrope,sans-serif;letter-spacing:1px;color:var(--ivory)}
-.footer-brand-lockup>div span{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--gold)}
+ .footer-logo-link{display:block;width:310px;line-height:0;flex:0 1 310px}.footer-logo-link .hir-logo--primary{width:100%}
 .admin-auth-brand{display:flex;align-items:center;gap:16px;margin-bottom:8px}
 .admin-auth-brand .hir-logo{width:74px;flex:0 0 74px}
 .admin-auth-brand>div{display:flex;flex-direction:column;gap:6px}
@@ -298,5 +293,5 @@ section.about{
 .admin-top-brand{display:flex;align-items:center;gap:12px}
 .admin-top-brand .hir-logo{width:34px}
 .admin-top-brand .admin-eyebrow{margin:0}
-@media(max-width:650px){.brand-logo-link{width:88px;height:56px}.brand-logo-link .hir-logo--navbar{width:88px}.footer-inner{align-items:flex-start}.footer-brand-lockup{width:100%}.footer-logo-link{width:112px}.footer-logo-link .hir-logo--primary{width:112px}}
+@media(max-width:650px){.brand-logo-link{width:88px;height:56px}.brand-logo-link .hir-logo--navbar{width:88px}.footer-inner{align-items:flex-start}.footer-logo-link{width:270px;flex-basis:270px}}
 @media(prefers-reduced-motion:reduce){.hir-logo.is-animated .hir-letter-stroke,.hir-logo .hir-orbit,.hir-logo .hir-node,.hir-logo .hir-circuit{animation:none!important}.brand-logo-link .hir-logo--navbar{transition:none!important}}
