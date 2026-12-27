@@ -17,7 +17,7 @@ export async function playHIRIntroSound(): Promise<HIRIntroSoundHandle | null> {
   let context: AudioContext;
   try {
     context = new AudioContextClass();
-    await context.resume();
+    await Promise.race([context.resume(), new Promise((resolve) => window.setTimeout(resolve, 350))]);
     if (context.state !== 'running') {
       await context.close();
       return null;
