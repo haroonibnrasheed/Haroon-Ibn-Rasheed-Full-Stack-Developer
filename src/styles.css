@@ -33,7 +33,6 @@
   object-fit:cover;
   object-position:72% 43%;
   transform:scale(1.035);
-  animation:hir-portrait-drift 24s ease-in-out infinite alternate;
   filter:saturate(.88) contrast(1.03) brightness(.83);
 }
 .hero-backdrop:before{
@@ -360,7 +359,7 @@ section.about{
 /* Ultra-immersive HIR hero atmosphere — all effects remain behind content. */
 .hero{isolation:isolate;position:relative;overflow:hidden;min-height:720px}
 .hero-backdrop{z-index:0;isolation:isolate}
-.hero-backdrop img{z-index:0;will-change:transform;transform-origin:72% 48%}
+.hero-backdrop img{z-index:0;will-change:transform;transform-origin:72% 48%;animation:none}
 .hero-backdrop:before{z-index:3;pointer-events:none}
 .hero-backdrop:after{z-index:4;pointer-events:none}
 .hero-aurora{position:absolute;inset:-18%;z-index:1;pointer-events:none;border-radius:50%;filter:blur(76px);opacity:.34;will-change:transform}
