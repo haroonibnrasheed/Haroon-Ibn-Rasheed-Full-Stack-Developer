@@ -3,7 +3,7 @@
  * No external audio assets, music tracks, or network requests.
  * Audio sources are scheduled for a hard 3.34-second maximum duration.
  */
-export const HIR_INTRO_SOUND_DURATION = 3.34;
+export const HIR_INTRO_SOUND_DURATION = 3.46;
 
 export type HIRIntroSoundHandle = {
   stop: () => void;
