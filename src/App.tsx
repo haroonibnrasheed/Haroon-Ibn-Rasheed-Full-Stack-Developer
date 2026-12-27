@@ -49,7 +49,7 @@ export function PublicPortfolio(){
 }
 
 export default function App(){
-  const path=window.location.pathname.replace(/\\/+$/,'');
+  const path=window.location.pathname;
   if(path.endsWith('/admin') || path.endsWith('/admin/login')) return <AdminDashboard/>;
   return <PublicPortfolio/>;
 }
