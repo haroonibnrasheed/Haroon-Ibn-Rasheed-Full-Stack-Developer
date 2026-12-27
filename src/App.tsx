@@ -7,6 +7,7 @@ import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
 import HIRLogo from './components/HIRLogo';
 import HeroAtmosphere from './components/HeroAtmosphere';
+import HIRIntro from './components/HIRIntro';
 
 const skills = [
   { title:'Frontend', items:['HTML','CSS','JavaScript','React','Tailwind CSS'], icon:Code2 },
@@ -75,6 +76,7 @@ export function PublicPortfolio(){
   useEffect(()=>{if(reduceMotion)return;gsap.fromTo('.project-card',{autoAlpha:0,y:18,scale:.99},{autoAlpha:1,y:0,scale:1,duration:.42,stagger:.055,ease:'power2.out',overwrite:true});},[filter,search,visibleProjects.length,reduceMotion]);
   const closeMenu=()=>setMenuOpen(false);
   return <div className="site-shell">
+    <HIRIntro/>
     <div className="grain" aria-hidden="true"/><div className="scroll-progress" aria-hidden="true"><span/></div><div className="ambient-light" aria-hidden="true"/>
     <header className="nav-wrap"><nav className="nav container"><a className="brand brand-logo-link" href="#home" onClick={closeMenu} aria-label="HIR — Home"><HIRLogo variant="navbar" title="HIR home"/></a><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button><div className={'nav-links '+(menuOpen?'open':'')}>{['Home','About','Projects','My Journey','Contact'].map((n,i)=><a key={n} href={'#'+['home','about','projects','journey','contact'][i]} onClick={closeMenu}>{n}</a>)}</div><a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={15}/></a></nav></header>
     <main>
