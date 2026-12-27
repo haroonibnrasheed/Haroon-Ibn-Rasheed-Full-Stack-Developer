@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import HIRLogo from './HIRLogo';
+import { HIR_INTRO_SOUND_DURATION, playHIRIntroSound } from './hirIntroSound';
 
 const SESSION_KEY='hir-cinematic-intro-seen';
 
@@ -9,10 +10,16 @@ export default function HIRIntro(){
     try{return !sessionStorage.getItem(SESSION_KEY)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
     catch{return false;}
   });
+  const [soundEnabled,setSoundEnabled]=useState(true);
+  const [soundBlocked,setSoundBlocked]=useState(false);
+  const [soundPlaying,setSoundPlaying]=useState(false);
   const canvasRef=useRef<HTMLCanvasElement|null>(null);
   const overlayRef=useRef<HTMLDivElement|null>(null);
   const markRef=useRef<HTMLDivElement|null>(null);
   const finished=useRef(false);
+  const soundStop=useRef<null|(()=>void)>(null);
+  const resumeTimeline=useRef<null|(()=>void)>(null);
+  const skipIntro=useRef<()=>void>(()=>{});
 
   useEffect(()=>{
     if(!visible)return;
@@ -78,24 +85,52 @@ export default function HIRIntro(){
     const overlay=overlayRef.current;
     const mark=markRef.current;
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stopSound=()=>{
+      soundStop.current?.();
+      soundStop.current=null;
+      setSoundPlaying(false);
+    };
     const complete=()=>{
       if(finished.current)return;
       finished.current=true;
+      stopSound();
       if(overlay){
         gsap.to(overlay,{autoAlpha:0,duration:.28,ease:'power2.out',onComplete:()=>setVisible(false)});
       }else setVisible(false);
     };
     const skip=()=>{
+      stopSound();
       gsap.killTweensOf([overlay,mark]);
       complete();
     };
+    skipIntro.current=skip;
     const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')skip();};
     window.addEventListener('keydown',onKey);
+    let timeline:gsap.core.Timeline|null=null;
+    const startSound=async()=>{
+      if(!soundEnabled)return true;
+      const stop=await playHIRIntroSound();
+      if(!stop)return false;
+      soundStop.current=stop;
+      setSoundPlaying(true);
+      setSoundBlocked(false);
+      return true;
+    };
     if(reduce){complete();}
     else if(overlay&&mark){
-      const tl=gsap.timeline({onComplete:complete});
+      timeline=gsap.timeline({onComplete:complete});
+      const tl=timeline;
+      resumeTimeline.current=()=>tl.resume();
       tl.fromTo('.hir-intro-energy',{scaleX:0,autoAlpha:0},{scaleX:1,autoAlpha:1,duration:.62,stagger:.12,ease:'power3.out'})
-        .fromTo(mark,{autoAlpha:0,scale:.38,rotationY:-42,rotationX:12,filter:'blur(12px)'},{autoAlpha:1,scale:1,rotationY:0,rotationX:0,filter:'blur(0px)',duration:.9,ease:'back.out(1.35)'},'-=.12')
+        .call(()=>{
+          if(!soundEnabled)return;
+          tl.pause();
+          void startSound().then((ok)=>{
+            if(ok)tl.resume();
+            else setSoundBlocked(true);
+          });
+        })
+        .fromTo(mark,{autoAlpha:0,scale:.38,rotationY:-42,rotationX:12,filter:'blur(12px)'},{autoAlpha:1,scale:1,rotationY:0,rotationX:0,filter:'blur(0px)',duration:.9,ease:'back.out(1.35)'})
         .fromTo('.hir-intro-particle-burst',{scale:.25,autoAlpha:0},{scale:1,autoAlpha:.9,duration:.48,ease:'power2.out'},'-=.55')
         .fromTo('.hir-intro-beam',{xPercent:-130,autoAlpha:0},{xPercent:130,autoAlpha:1,duration:.72,ease:'power2.inOut'},'-=.24')
         .fromTo('.hir-intro-name span',{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.42,stagger:.018,ease:'power3.out'},'-=.22')
@@ -112,10 +147,29 @@ export default function HIRIntro(){
       }
     }
     return()=>{
+      stopSound();
       cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('keydown',onKey);
       gsap.killTweensOf([overlay,mark]);document.documentElement.classList.remove('hir-intro-active');
+      resumeTimeline.current=null;
+      skipIntro.current=()=>{};
     };
   },[visible]);
+
+  const toggleSound=()=>{
+    if(soundEnabled){
+      soundStop.current?.();soundStop.current=null;
+      setSoundPlaying(false);setSoundEnabled(false);setSoundBlocked(false);
+      if(soundBlocked)resumeTimeline.current?.();
+    }else{
+      setSoundEnabled(true);
+    }
+  };
+  const enableSound=async()=>{
+    const stop=await playHIRIntroSound();
+    if(!stop)return;
+    soundStop.current=stop;setSoundPlaying(true);setSoundBlocked(false);
+    resumeTimeline.current?.();
+  };
 
   if(!visible)return null;
   return <div className="hir-intro-overlay" ref={overlayRef} aria-label="HIR brand introduction" role="dialog" aria-modal="true">
@@ -133,7 +187,14 @@ export default function HIRIntro(){
         <p className="hir-intro-role">FULL-STACK DEVELOPER</p>
       </div>
     </div>
-    <button className="hir-intro-skip" type="button" onClick={()=>{gsap.killTweensOf([overlayRef.current,markRef.current]);gsap.to(overlayRef.current,{autoAlpha:0,duration:.2,onComplete:()=>setVisible(false)});}}>SKIP INTRO <span>↗</span></button>
+    <div className="hir-intro-controls">
+      {soundBlocked&&soundEnabled&&<button className="hir-intro-enable-sound" type="button" onClick={enableSound}>ENABLE INTRO SOUND <span>↗</span></button>}
+      <button className="hir-intro-sound-toggle" type="button" onClick={toggleSound} aria-pressed={soundEnabled}>
+        {soundEnabled?(soundPlaying?'SOUND ON':'SOUND ENABLED'):'SOUND OFF'}
+      </button>
+    </div>
+    <button className="hir-intro-skip" type="button" onClick={()=>skipIntro.current()}>SKIP INTRO <span>↗</span></button>
     <span className="hir-intro-corner">HIR / DIGITAL IDENTITY</span>
+    <span className="hir-intro-sound-duration" aria-hidden="true">{HIR_INTRO_SOUND_DURATION.toFixed(2)}s</span>
   </div>;
 }
