@@ -113,6 +113,7 @@ export default function HIRIntro(){
       if(!soundEnabledRef.current)return true;
       const handle=await playHIRIntroSound();
       if(!handle)return false;
+      if(finished.current){handle.stop();return false;}
       soundHandle.current=handle;
       setSoundPlaying(true);
       setSoundBlocked(false);
@@ -171,6 +172,7 @@ export default function HIRIntro(){
     if(!soundEnabledRef.current)return;
     const handle=await playHIRIntroSound();
     if(!handle)return;
+    if(finished.current){handle.stop();return;}
     soundHandle.current=handle;
     setSoundPlaying(true);
     setSoundBlocked(false);
