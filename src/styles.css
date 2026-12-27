@@ -602,3 +602,40 @@ section.about{
  .nav-wrap .hir-navbar-wordmark{width:94px;height:48px}
 }
 @media(prefers-reduced-motion:reduce){.nav-wrap .hir-navbar-wordmark{transition:none}}
+
+
+/* Keep the Projects section safely inside the viewport on wide screens. */
+.projects{
+  width:min(1440px,calc(100% - 96px));
+  max-width:1440px;
+  margin-left:auto;
+  margin-right:auto;
+  min-width:0;
+}
+.projects .project-heading,
+.projects .project-controls,
+.projects .project-grid,
+.projects .empty-projects{
+  min-width:0;
+  max-width:100%;
+}
+.projects .project-heading .body-copy{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.projects .project-controls{
+  width:100%;
+}
+.projects .filters{
+  min-width:0;
+  max-width:100%;
+}
+.projects .project-controls input{
+  min-width:0;
+  max-width:100%;
+}
+@media(max-width:650px){
+  .projects{
+    width:calc(100% - 38px);
+  }
+}
