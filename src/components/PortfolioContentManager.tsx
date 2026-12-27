@@ -3,7 +3,7 @@ import { Plus, Trash2, Save, ArrowUp, ArrowDown, Eye, EyeOff } from 'lucide-reac
 import { supabase } from '../lib/supabase';
 import { defaultPortfolioContent, type PortfolioContent } from '../data/portfolioContent';
 
-const sectionLabels:[string,string][]=[['about','About'],['services','Services'],['skills','Skills'],['projects','Projects'],['journey','Journey'],['contact','Contact']];
+const sectionLabels:[string,string][]=[['hero','Hero'],['ticker','Technology ribbon'],['about','About'],['services','Services'],['skills','Skills'],['projects','Projects'],['journey','Journey'],['contact','Contact']];
 const makeId=()=> 'entry-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
 export default function PortfolioContentManager({userId}:{userId:string}){
  const [content,setContent]=useState<PortfolioContent>(defaultPortfolioContent);
