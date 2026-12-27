@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database, Layers3, Sparkles, Workflow, Gamepad2, Globe2, MessageCircle } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database, Layers3, Sparkles, Workflow, Gamepad2, Globe2, MessageCircle, Users } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
 
@@ -53,7 +53,7 @@ export function PublicPortfolio(){
     const onPointer=(e:PointerEvent)=>{if(ambient)gsap.to(ambient,{x:e.clientX,y:e.clientY,duration:.7,ease:'power2.out',overwrite:true});};
     if(window.matchMedia('(pointer:fine)').matches)window.addEventListener('pointermove',onPointer,{passive:true});
     return()=>{window.removeEventListener('pointermove',onPointer);ctx.revert();};
-  },[reduceMotion]);
+  },[reduceMotion,projects.length]);
   useEffect(()=>{if(reduceMotion)return;gsap.fromTo('.project-card',{autoAlpha:0,y:18,scale:.99},{autoAlpha:1,y:0,scale:1,duration:.42,stagger:.055,ease:'power2.out',overwrite:true});},[filter,search,visibleProjects.length,reduceMotion]);
   const closeMenu=()=>setMenuOpen(false);
   return <div className="site-shell">
