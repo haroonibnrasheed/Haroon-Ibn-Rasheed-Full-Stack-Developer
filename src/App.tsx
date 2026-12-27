@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Databa
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
 import HIRLogo from './components/HIRLogo';
+import HeroAtmosphere from './components/HeroAtmosphere';
 
 const skills = [
   { title:'Frontend', items:['HTML','CSS','JavaScript','React','Tailwind CSS'], icon:Code2 },
@@ -43,6 +44,18 @@ export function PublicPortfolio(){
     gsap.registerPlugin(ScrollTrigger);
     const cleanups:Array<()=>void>=[];
     const ctx=gsap.context(()=>{
+      const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+      intro.fromTo('.hero .eyebrow',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.65})
+        .fromTo('.hero-kicker',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.62},'-=.38')
+        .fromTo('.hero h1',{autoAlpha:0,y:28,filter:'blur(7px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.9},'-=.34')
+        .fromTo('.hero-lead',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.7},'-=.48')
+        .fromTo('.hero-actions > *',{autoAlpha:0,y:15},{autoAlpha:1,y:0,duration:.55,stagger:.12},'-=.4')
+        .fromTo('.hero-foot',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.6},'-=.22');
+      gsap.to('.hero-backdrop img',{yPercent:5,scale:1.105,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+      gsap.to('.hero-aurora--violet',{xPercent:9,yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+      gsap.to('.hero-aurora--cyan',{xPercent:-7,yPercent:9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+      gsap.to('.hero-copy',{y:-38,autoAlpha:.72,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 35%',scrub:1}});
+      gsap.fromTo('.ticker',{autoAlpha:.65,y:22},{autoAlpha:1,y:0,ease:'none',scrollTrigger:{trigger:'.ticker',start:'top 94%',end:'top 65%',scrub:1}});
       const reveal=(selector: string,from: gsap.TweenVars = {})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
       reveal('.about-portrait',{x:-34,y:18});reveal('.about-content',{x:34,y:18});reveal('.about-capability',{y:22,scale:.98});
       gsap.to('.about-portrait img',{y:-18,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:1}});
@@ -65,7 +78,32 @@ export function PublicPortfolio(){
     <div className="grain" aria-hidden="true"/><div className="scroll-progress" aria-hidden="true"><span/></div><div className="ambient-light" aria-hidden="true"/>
     <header className="nav-wrap"><nav className="nav container"><a className="brand brand-logo-link" href="#home" onClick={closeMenu} aria-label="HIR — Home"><HIRLogo variant="navbar" title="HIR home"/></a><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button><div className={'nav-links '+(menuOpen?'open':'')}>{['Home','About','Projects','My Journey','Contact'].map((n,i)=><a key={n} href={'#'+['home','about','projects','journey','contact'][i]} onClick={closeMenu}>{n}</a>)}</div><a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={15}/></a></nav></header>
     <main>
-      <section className="hero" id="home"><div className="hero-backdrop" aria-hidden="true"><img src={profileImage} alt="" fetchPriority="high"/></div><div className="hero-copy"><div className="eyebrow"><span className="status-dot"/> AVAILABLE FOR SELECT PROJECTS</div><motion.p className="hero-kicker" {...reveal}>INDEPENDENT DIGITAL CRAFTSMANSHIP</motion.p><motion.h1 {...reveal}>Ideas into<br/><span>digital impact.</span></motion.h1><motion.p className="hero-lead" {...reveal}>I'm <strong>Haroon Ibn Rasheed</strong>, a Full-Stack Developer building modern websites, ERP systems and AI-powered applications.</motion.p><div className="hero-actions"><a className="btn btn-gold" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={16}/></a></div><div className="hero-foot"><span>BASED IN PAKISTAN · WORKING WORLDWIDE</span><span>SCROLL TO EXPLORE ↓</span></div></div><div className="hero-index">01 <span/> 05</div></section>
+      <section className="hero" id="home">
+        <div className="hero-backdrop" aria-hidden="true">
+          <img src={profileImage} alt="" fetchPriority="high"/>
+          <div className="hero-aurora hero-aurora--violet"/>
+          <div className="hero-aurora hero-aurora--cyan"/>
+          <div className="hero-aurora hero-aurora--gold"/>
+          <svg className="hero-orbits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="heroOrbitGradient" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#7957FF" stopOpacity=".05"/><stop offset=".48" stopColor="#36D9D0" stopOpacity=".52"/><stop offset="1" stopColor="#D6AE72" stopOpacity=".18"/></linearGradient></defs>
+            <ellipse cx="1050" cy="450" rx="390" ry="245" fill="none" stroke="url(#heroOrbitGradient)" strokeWidth="1.2" transform="rotate(-19 1050 450)"/>
+            <ellipse cx="1050" cy="450" rx="335" ry="300" fill="none" stroke="#36D9D0" strokeOpacity=".18" strokeWidth="1" transform="rotate(27 1050 450)"/>
+            <path d="M720 760C900 570 1200 570 1430 310" fill="none" stroke="#7957FF" strokeOpacity=".3" strokeWidth="1"/>
+            <circle cx="1338" cy="275" r="3" fill="#36D9D0"/><circle cx="742" cy="710" r="2.5" fill="#D6AE72"/>
+          </svg>
+          <HeroAtmosphere/>
+          <div className="hero-spotlight"/>
+        </div>
+        <div className="hero-copy">
+          <div className="eyebrow hero-reveal"><span className="status-dot"/> AVAILABLE FOR SELECT PROJECTS</div>
+          <p className="hero-kicker hero-reveal">INDEPENDENT DIGITAL CRAFTSMANSHIP</p>
+          <h1 className="hero-reveal">Ideas into<br/><span>digital impact.</span></h1>
+          <p className="hero-lead hero-reveal">I'm <strong>Haroon Ibn Rasheed</strong>, a Full-Stack Developer building modern websites, ERP systems and AI-powered applications.</p>
+          <div className="hero-actions hero-reveal"><a className="btn btn-gold" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={16}/></a></div>
+          <div className="hero-foot hero-reveal"><span>BASED IN PAKISTAN · WORKING WORLDWIDE</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </div>
+        <div className="hero-index">01 <span/> 05</div>
+      </section>
       <section className="ticker" aria-label="Technology services"><div className="ticker-track">{[...marqueeItems,...marqueeItems].map(({label,icon:Icon},i)=><span className="ticker-item" key={label+'-'+i}><Icon aria-hidden="true"/><b>{label}</b><i aria-hidden="true"/></span>)}</div></section>
       <section className="section container about" id="about">
         <motion.div {...reveal} className="about-portrait" aria-label="Portrait of Haroon Ibn Rasheed">
