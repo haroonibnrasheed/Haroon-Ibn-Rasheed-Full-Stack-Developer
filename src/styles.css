@@ -570,3 +570,44 @@ section.about{
 @keyframes hir-journey-pulse{0%,100%{box-shadow:0 0 0 4px rgba(214,174,114,.08),0 0 12px rgba(214,174,114,.3)}50%{box-shadow:0 0 0 8px rgba(54,217,208,.08),0 0 22px rgba(54,217,208,.5)}}
 .contact-project-cta{display:inline-flex;width:max-content;margin-top:24px;align-items:center;gap:10px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.journey-node{animation:none!important}}
+
+
+/* Navbar-only HIR logo visibility correction (does not affect the intro mark). */
+.nav-wrap .brand-logo-link{
+  width:126px;
+  min-width:126px;
+  height:66px;
+  padding:4px 7px;
+  justify-content:center;
+  border:1px solid rgba(214,174,114,.24);
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 48% 45%,rgba(54,229,220,.13),transparent 66%),
+    linear-gradient(135deg,rgba(20,31,48,.88),rgba(9,14,25,.72));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.2);
+}
+.nav-wrap .brand-logo-link .hir-logo--navbar{
+  width:116px;
+  filter:brightness(1.72) contrast(1.2) saturate(1.38)
+    drop-shadow(0 0 3px rgba(255,255,255,.38))
+    drop-shadow(0 0 9px rgba(54,229,220,.58))
+    drop-shadow(0 0 13px rgba(167,139,250,.28));
+}
+.nav-wrap .brand-logo-link:hover .hir-logo--navbar,
+.nav-wrap .brand-logo-link:focus-visible .hir-logo--navbar{
+  filter:brightness(1.9) contrast(1.22) saturate(1.45)
+    drop-shadow(0 0 4px rgba(255,255,255,.48))
+    drop-shadow(0 0 12px rgba(54,229,220,.72))
+    drop-shadow(0 0 16px rgba(167,139,250,.36));
+}
+.nav-wrap .brand-logo-link:focus-visible{
+  outline:2px solid #65eee5;
+  outline-offset:4px;
+}
+@media(max-width:650px){
+  .nav-wrap .brand-logo-link{width:104px;min-width:104px;height:58px;padding:3px 5px}
+  .nav-wrap .brand-logo-link .hir-logo--navbar{width:98px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-wrap .brand-logo-link,.nav-wrap .brand-logo-link .hir-logo--navbar{transition:none!important}
+}
