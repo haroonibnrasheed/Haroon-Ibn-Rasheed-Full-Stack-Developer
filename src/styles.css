@@ -263,3 +263,40 @@ section.about{
   .about-portrait-frame img{transition:none}
   .about-portrait:hover .about-portrait-frame img{transform:none}
 }
+
+/* HIR custom geometric identity system */
+.brand-logo-link{display:flex;align-items:center;width:112px;height:62px;overflow:visible}
+.hir-logo{display:block;overflow:visible;max-width:100%;height:auto}
+.brand-logo-link .hir-logo--navbar{width:104px;transition:filter .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.brand-logo-link:hover .hir-logo--navbar{transform:translateY(-2px) scale(1.035);filter:drop-shadow(0 0 8px rgba(54,217,208,.2))}
+.hir-logo .hir-letter-stroke{stroke-dasharray:480;stroke-dashoffset:0}
+.hir-logo.is-animated .hir-letter-stroke{animation:hir-draw 1.35s cubic-bezier(.65,0,.35,1) both}
+.hir-logo .hir-orbit{transform-origin:110px 70px;animation:hir-orbit-drift 12s ease-in-out infinite alternate}
+.hir-logo .hir-node{transform-box:fill-box;transform-origin:center;animation:hir-node-pulse 3.2s ease-in-out infinite}
+.hir-logo .hir-node--delay{animation-delay:1.1s}
+.hir-logo .hir-circuit{stroke-dasharray:3 8;animation:hir-circuit-flow 5s linear infinite}
+.hir-logo--primary{width:min(100%,560px);max-height:190px}
+.hir-logo--admin,.hir-logo--favicon{width:100%;height:auto}
+@keyframes hir-draw{0%{stroke-dashoffset:480;opacity:.25}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes hir-orbit-drift{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes hir-node-pulse{0%,100%{opacity:.65;transform:scale(.86)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes hir-circuit-flow{to{stroke-dashoffset:-44}}
+.footer-brand-lockup{display:flex;align-items:center;gap:13px;min-width:240px}
+.footer-logo-link{display:block;width:128px;line-height:0}
+.footer-logo-link .hir-logo--primary{width:128px}
+.footer-brand-lockup>div{display:flex;flex-direction:column;gap:6px}
+.footer-brand-lockup strong{font:700 10px Manrope,sans-serif;letter-spacing:1px;color:var(--ivory)}
+.footer-brand-lockup>div span{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--gold)}
+.admin-auth-brand{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.admin-auth-brand .hir-logo{width:74px;flex:0 0 74px}
+.admin-auth-brand>div{display:flex;flex-direction:column;gap:6px}
+.admin-auth-brand strong{font:800 17px Manrope;letter-spacing:2px;color:#f4f2ed}
+.admin-auth-brand span{font:9px 'DM Mono';letter-spacing:1.5px;color:#d6ae72}
+.admin-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.admin-logo .hir-logo{width:46px;flex:0 0 46px}
+.admin-logo>span{font:800 18px Manrope;letter-spacing:2px;color:#f4f2ed}
+.admin-top-brand{display:flex;align-items:center;gap:12px}
+.admin-top-brand .hir-logo{width:34px}
+.admin-top-brand .admin-eyebrow{margin:0}
+@media(max-width:650px){.brand-logo-link{width:88px;height:56px}.brand-logo-link .hir-logo--navbar{width:88px}.footer-inner{align-items:flex-start}.footer-brand-lockup{width:100%}.footer-logo-link{width:112px}.footer-logo-link .hir-logo--primary{width:112px}}
+@media(prefers-reduced-motion:reduce){.hir-logo.is-animated .hir-letter-stroke,.hir-logo .hir-orbit,.hir-logo .hir-node,.hir-logo .hir-circuit{animation:none!important}.brand-logo-link .hir-logo--navbar{transition:none!important}}
