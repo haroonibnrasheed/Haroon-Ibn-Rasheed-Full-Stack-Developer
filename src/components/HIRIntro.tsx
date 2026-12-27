@@ -22,7 +22,26 @@ export default function HIRIntro(){
     const ctx=canvas?.getContext('2d');
     let raf=0;
     let width=0,height=0;
-    const particles=Array.from({length:105},()=>({x:Math.random(),y:Math.random(),r:.45+Math.random()*1.45,v:.0005+Math.random()*.0016,a:.25+Math.random()*.65,c:Math.random()>.5?'#D6AE72':Math.random()>.5?'#36D9D0':'#7957FF'}));
+    const particleShape=document.createElement('canvas');
+    particleShape.width=600;particleShape.height=220;
+    const shapeCtx=particleShape.getContext('2d');
+    const targets:Array<{x:number;y:number}>=[];
+    if(shapeCtx){
+      shapeCtx.clearRect(0,0,600,220);
+      shapeCtx.fillStyle='#fff';shapeCtx.font='900 188px Arial, sans-serif';
+      shapeCtx.textAlign='center';shapeCtx.textBaseline='middle';shapeCtx.fillText('HIR',300,112);
+      const pixels=shapeCtx.getImageData(0,0,600,220).data;
+      for(let y=0;y<220;y+=4)for(let x=0;x<600;x+=4){
+        if(pixels[(y*600+x)*4+3]>120)targets.push({x,y});
+      }
+    }
+    const particles=targets.slice(0,1250).map((target)=>({
+      x:Math.random(),y:Math.random(),tx:target.x,ty:target.y,
+      r:.45+Math.random()*1.15,a:.32+Math.random()*.58,
+      c:Math.random()<.68?'#D6AE72':Math.random()<.72?'#36D9D0':'#7957FF',
+      drift:Math.random()*Math.PI*2
+    }));
+    let startedAt=0;
     const resize=()=>{
       if(!canvas||!ctx)return;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
@@ -30,15 +49,26 @@ export default function HIRIntro(){
       canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0);
     };
-    const draw=()=>{
+    const draw=(now:number)=>{
       if(!ctx)return;
+      if(!startedAt)startedAt=now;
       ctx.clearRect(0,0,width,height);
+      const progress=Math.min(1,(now-startedAt)/1050);
+      const scale=Math.min(width*.62/600,height*.32/220);
+      const originX=(width-600*scale)/2;
+      const originY=(height-220*scale)/2-24;
       particles.forEach(p=>{
-        p.x+=p.v*(p.x<.5?1:-1);
-        if(p.x<-.03||p.x>1.03){p.x=p.x<0?1:0;p.y=Math.random();}
+        const tx=originX+p.tx*scale,ty=originY+p.ty*scale;
+        if(progress<1.05){
+          p.x+=(tx-p.x*width)*(.035+progress*.055)/width;
+          p.y+=(ty-p.y*height)*(.035+progress*.055)/height;
+        }else{
+          p.x+=(tx-p.x*width)*.012/width+Math.sin(now*.001+p.drift)*.000018;
+          p.y+=(ty-p.y*height)*.012/height+Math.cos(now*.0012+p.drift)*.000018;
+        }
         const x=p.x*width,y=p.y*height;
         ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);
-        ctx.fillStyle=p.c;ctx.globalAlpha=p.a;ctx.fill();
+        ctx.fillStyle=p.c;ctx.globalAlpha=p.a*(progress<.12?progress/.12:1);ctx.fill();
       });
       ctx.globalAlpha=1;
       raf=requestAnimationFrame(draw);
