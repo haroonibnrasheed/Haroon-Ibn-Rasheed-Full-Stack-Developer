@@ -16,7 +16,7 @@ const capabilities = [
   ['03','AI-Powered Applications','Useful AI integrations designed around real user needs.'],
   ['04','Automation & Platforms','Scalable digital products, SaaS tools and streamlined processes.'],
 ];
-export default function App(){
+export function PublicPortfolio(){
   const reduceMotion = useReducedMotion();
   const [menuOpen,setMenuOpen]=useState(false);
   const [filter,setFilter]=useState('All');
@@ -43,4 +43,11 @@ export default function App(){
       <section className="contact-section" id="contact"><div className="container"><motion.div {...reveal} className="contact-top"><p className="eyebrow">HAVE AN IDEA? / 05</p><h2>Let's build<br/><em>what's next.</em></h2><p className="body-copy">Have a project, a question or an interesting challenge? Send a message and let's explore what we can create.</p></motion.div><div className="contact-grid"><form className="contact-form" onSubmit={submit}><div className="form-row"><label>Your name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label></div><div className="form-row"><label>Subject<input required value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} placeholder="What's this about?"/></label><label>Project type<select value={form.project_type} onChange={e=>setForm({...form,project_type:e.target.value})}><option value="">Choose a type</option>{categories.slice(1).map(c=><option key={c}>{c}</option>)}</select></label></div><label>Budget <span className="optional">(optional)</span><input value={form.budget} onChange={e=>setForm({...form,budget:e.target.value})} placeholder="Your approximate budget"/></label><label>Your message<textarea required rows={5} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell me a little about your idea..."/></label><button className="btn btn-gold" disabled={sending}>{sending?'Sending...':'Send message'} <ArrowUpRight size={17}/></button>{notice&&<p className="form-notice" role="status">{notice}</p>}{!isSupabaseConfigured&&<p className="fine-print">The form is ready for Supabase. Until credentials and database policies are configured, use the email contact option.</p>}</form><aside className="contact-aside"><p className="eyebrow">CONNECT DIRECTLY</p><a href="mailto:hello@haroonibnrasheed.dev"><Mail/> Email <ArrowUpRight/></a><a href="https://github.com/haroonibnrasheed" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight/></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ArrowUpRight/></a><div className="contact-aside-note"><MessageCircle/><p>Let's turn a good idea into something useful.</p></div></aside></div></div></section>
     </main><footer className="footer"><div className="container footer-inner"><a className="brand" href="#home">HIR<span>.</span></a><p>Building modern things with intention.</p><span>© {new Date().getFullYear()} HAROON IBN RASHEED</span></div></footer><a href="#home" className="back-top" aria-label="Back to top"><ArrowDown/></a>
   </div>;
+}
+
+import AdminDashboard from './AdminDashboard';
+export default function App(){
+  const path=window.location.pathname.replace(/\\/+$/,'');
+  if(path.endsWith('/admin') || path.endsWith('/admin/login')) return <AdminDashboard/>;
+  return <PublicPortfolio/>;
 }
