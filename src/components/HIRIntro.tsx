@@ -122,7 +122,7 @@ export default function HIRIntro(){
           const source=mark.getBoundingClientRect();
           gsap.to(mark,{x:target.left+target.width/2-(source.left+source.width/2),y:target.top+target.height/2-(source.top+source.height/2),scale:.43,duration:.58,ease:'power3.inOut'});
         },'>');
-        tl.to(overlay,{autoAlpha:0,duration:.32,ease:'power2.out'},'>+=0');
+        tl.to(overlay,{autoAlpha:0,duration:.32,ease:'power2.out'},'>+=.58');
       }
     }
     return()=>{
