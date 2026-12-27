@@ -371,7 +371,7 @@ section.about{
 .hero-orbits circle{filter:drop-shadow(0 0 7px currentColor);animation:hir-orbit-node 4.5s ease-in-out infinite alternate}
 .hero-spotlight{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.38;background:radial-gradient(440px circle at var(--spot-x,72%) var(--spot-y,48%),rgba(121,87,255,.105),rgba(54,217,208,.035) 34%,transparent 68%);mix-blend-mode:screen;transition:opacity .5s ease}
 .hero-copy{position:relative;z-index:5;will-change:transform}
-.hero-index{position:relative;z-index:5}
+.hero-index{z-index:5}
 .hero-reveal{will-change:transform,opacity}
 .hero h1{max-width:720px}
 .hero h1 span{text-shadow:0 0 32px rgba(214,174,114,.12)}
