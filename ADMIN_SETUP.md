@@ -2,13 +2,7 @@
 
 ## 1. Configure the public site build
 
-In GitHub → repository Settings → Secrets and variables → Actions:
-
-- Add repository **Variable** `VITE_SUPABASE_URL` = the Supabase project URL.
-- Add repository **Secret** `VITE_SUPABASE_PUBLISHABLE_KEY` = the project's publishable key (legacy anon key also works).
-- Never add a service-role or secret key to GitHub Actions build variables or frontend code.
-
-The deployment workflow uses these values at build time. After adding them, open Actions and rerun the latest deployment, or push a new commit.
+The GitHub Pages workflow is already configured with this Supabase project's URL and its public publishable key. Publishable keys are designed for browser use; database access is restricted by Row Level Security. Never add a service-role or secret key to frontend code.
 
 ## 2. Create the first administrator
 
