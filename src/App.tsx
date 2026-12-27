@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database, Layers3, Sparkles, Workflow, Gamepad2, Globe2, MessageCircle, Users } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database, Layers3, Sparkles, Workflow, Gamepad2, Globe2, MessageCircle, Users, CalendarDays, Palette } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
 import HIRLogo from './components/HIRLogo';
 import HeroAtmosphere from './components/HeroAtmosphere';
 import HIRIntro from './components/HIRIntro';
+import { defaultPortfolioContent } from './data/portfolioContent';
 
 const skills = [
   { title:'Frontend', items:['HTML','CSS','JavaScript','React','Tailwind CSS'], icon:Code2 },
@@ -17,25 +18,22 @@ const skills = [
 ];
 const marqueeItems = [{label:'WEB EXPERIENCES',icon:Globe2},{label:'ERP SYSTEMS',icon:Database},{label:'CRM SOLUTIONS',icon:Users},{label:'AI APPLICATIONS',icon:Sparkles},{label:'GAME DEVELOPMENT',icon:Gamepad2},{label:'SAAS PLATFORMS',icon:Layers3},{label:'BUSINESS AUTOMATION',icon:Workflow},{label:'FULL-STACK DEVELOPMENT',icon:Code2}];
 const categories = ['All','Websites','ERP Systems','CRM Systems','SaaS Platforms','AI Applications','Game Development','Quran Academy Platforms','Business Automation'];
-const capabilities = [
-  ['01','Full-Stack Development','Thoughtful interfaces backed by reliable application architecture.'],
-  ['02','ERP & Business Systems','Connected workflows that help teams manage complex operations.'],
-  ['03','AI-Powered Applications','Useful AI integrations designed around real user needs.'],
-  ['04','Automation & Platforms','Scalable digital products, SaaS tools and streamlined processes.'],
-];
+const serviceIcons=[Globe2,Code2,Database,Layers3,Sparkles,Gamepad2,CalendarDays,Workflow];
+const skillIcons=[Code2,Layers3,Database,Sparkles,Gamepad2,Palette,Workflow];
 export function PublicPortfolio(){
   const reduceMotion = useReducedMotion();
   const [menuOpen,setMenuOpen]=useState(false);
   const [filter,setFilter]=useState('All');
   const [search,setSearch]=useState('');
   const [projects,setProjects]=useState<any[]>([]);
+  const [portfolioContent,setPortfolioContent]=useState<any>(defaultPortfolioContent);
   const [form,setForm]=useState({name:'',email:'',subject:'',project_type:'',budget:'',message:''});
   const [sending,setSending]=useState(false);
   const [notice,setNotice]=useState('');
   const [contactSettings,setContactSettings]=useState<any>({phones:[{id:'primary',label:'Primary Phone',number:'+923478140162',enabled:true,isPrimary:true},{id:'secondary',label:'Secondary Phone',number:'+923189842581',enabled:true,isPrimary:false}],whatsappNumber:'923478140162',floatingEnabled:true,greetingEnabled:false,greetingText:"Need help with a project? Let's talk!",visibility:'all'});
   const [emailSettings,setEmailSettings]=useState<any>({emails:[]});
   const [profileImage,setProfileImage]=useState(`${import.meta.env.BASE_URL}images/Modern%20Studio%20Portrait%20with%20MacBook%20and%20Plants.png`);
-  useEffect(()=>{if(!supabase)return;supabase.from('site_settings').select('setting_key,setting_value').in('setting_key',['public_profile_image','contact_whatsapp','contact_email']).then(({data})=>{(data||[]).forEach((row:any)=>{if(row.setting_key==='public_profile_image'){const url=row.setting_value?.url;if(url)setProfileImage(url);}if(row.setting_key==='contact_whatsapp'&&row.setting_value)setContactSettings((old:any)=>({...old,...row.setting_value}));if(row.setting_key==='contact_email'&&row.setting_value)setEmailSettings(row.setting_value);});});},[]);
+  useEffect(()=>{if(!supabase)return;supabase.from('site_settings').select('setting_key,setting_value').in('setting_key',['public_profile_image','contact_whatsapp','contact_email','portfolio_content']).then(({data})=>{(data||[]).forEach((row:any)=>{if(row.setting_key==='public_profile_image'){const url=row.setting_value?.url;if(url)setProfileImage(url);}if(row.setting_key==='contact_whatsapp'&&row.setting_value)setContactSettings((old:any)=>({...old,...row.setting_value}));if(row.setting_key==='contact_email'&&row.setting_value)setEmailSettings(row.setting_value);if(row.setting_key==='portfolio_content'&&row.setting_value){const saved=row.setting_value;setPortfolioContent({...defaultPortfolioContent,...saved,about:{...defaultPortfolioContent.about,...saved.about},visibility:{...defaultPortfolioContent.visibility,...saved.visibility},sectionOrder:{...defaultPortfolioContent.sectionOrder,...saved.sectionOrder},services:Array.isArray(saved.services)?saved.services:defaultPortfolioContent.services,skills:Array.isArray(saved.skills)?saved.skills:defaultPortfolioContent.skills,journey:Array.isArray(saved.journey)?saved.journey:[]});}});});},[]);
   useEffect(()=>{ if(!supabase)return; supabase.from('projects').select('*').eq('is_published',true).order('created_at',{ascending:false}).then(({data,error})=>{if(!error&&data)setProjects(data)}); },[]);
   const visibleProjects=useMemo(()=>projects.filter(p=>(filter==='All'||p.category===filter)&&[p.title,p.description,p.category].join(' ').toLowerCase().includes(search.toLowerCase())),[projects,filter,search]);
   const reveal=reduceMotion?{}:{initial:{opacity:0,y:28},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.18},transition:{duration:.65,ease:'easeOut' as const}};
@@ -58,7 +56,10 @@ export function PublicPortfolio(){
       gsap.to('.hero-copy',{y:-38,autoAlpha:.72,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 35%',scrub:1}});
       gsap.fromTo('.ticker',{autoAlpha:.65,y:22},{autoAlpha:1,y:0,ease:'none',scrollTrigger:{trigger:'.ticker',start:'top 94%',end:'top 65%',scrub:1}});
       const reveal=(selector: string,from: gsap.TweenVars = {})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
-      reveal('.about-portrait',{x:-34,y:18});reveal('.about-content',{x:34,y:18});reveal('.about-capability',{y:22,scale:.98});
+      reveal('.about-content',{x:34,y:18});reveal('.about-capability',{y:22,scale:.98});
+      gsap.fromTo('.about-portrait-frame',{clipPath:'inset(0 100% 0 0)',scale:1.045},{clipPath:'inset(0 0% 0 0)',scale:1,duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:'.about',start:'top 76%',once:true}});
+      reveal('.about-title',{y:24,filter:'blur(5px)'});reveal('.about-actions > *',{y:14});
+      reveal('.service-card',{y:38,rotateX:4,scale:.97});reveal('.journey-milestone',{y:34,scale:.98});
       gsap.to('.about-portrait img',{y:-18,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:1}});
       reveal('.skills-section .section-heading');reveal('.skill-card',{y:26,rotateX:3});reveal('.project-heading');reveal('.project-card',{y:34,scale:.98});
       reveal('.journey-inner .section-heading',{x:-25});reveal('.journey-copy',{x:25});reveal('.contact-top');
@@ -74,13 +75,18 @@ export function PublicPortfolio(){
     return()=>{window.removeEventListener('pointermove',onPointer);cleanups.forEach(cleanup=>cleanup());ctx.revert();};
   },[reduceMotion,projects.length]);
   useEffect(()=>{if(reduceMotion)return;gsap.fromTo('.project-card',{autoAlpha:0,y:18,scale:.99},{autoAlpha:1,y:0,scale:1,duration:.42,stagger:.055,ease:'power2.out',overwrite:true});},[filter,search,visibleProjects.length,reduceMotion]);
+  const about=portfolioContent.about||defaultPortfolioContent.about;
+  const visible=(id:string)=>portfolioContent.visibility?.[id]!==false;
+  const order=(id:string)=>portfolioContent.sectionOrder?.[id]??defaultPortfolioContent.sectionOrder[id]??50;
+  const aboutImage=String(about.portraitImage||defaultPortfolioContent.about.portraitImage);
+  const aboutImageSrc=/^(https?:|data:|\/)/i.test(aboutImage)?aboutImage:import.meta.env.BASE_URL+aboutImage.split('/').map(encodeURIComponent).join('/');
   const closeMenu=()=>setMenuOpen(false);
   return <div className="site-shell">
     <HIRIntro/>
     <div className="grain" aria-hidden="true"/><div className="scroll-progress" aria-hidden="true"><span/></div><div className="ambient-light" aria-hidden="true"/>
-    <header className="nav-wrap"><nav className="nav container"><a className="brand brand-logo-link" href="#home" onClick={closeMenu} aria-label="HIR — Home"><HIRLogo variant="navbar" title="HIR home"/></a><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button><div className={'nav-links '+(menuOpen?'open':'')}>{['Home','About','Projects','My Journey','Contact'].map((n,i)=><a key={n} href={'#'+['home','about','projects','journey','contact'][i]} onClick={closeMenu}>{n}</a>)}</div><a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={15}/></a></nav></header>
-    <main>
-      <section className="hero" id="home">
+    <header className="nav-wrap"><nav className="nav container"><a className="brand brand-logo-link" href="#home" onClick={closeMenu} aria-label="HIR — Home"><HIRLogo variant="navbar" title="HIR home"/></a><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button><div className={'nav-links '+(menuOpen?'open':'')}>{['Home','About','Services','Skills','Projects','My Journey','Contact'].map((n,i)=><a key={n} href={'#'+['home','about','services','skills','projects','journey','contact'][i]} onClick={closeMenu}>{n}</a>)}</div><a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={15}/></a></nav></header>
+    <main className="portfolio-main">
+      <section className="hero" id="home" style={{order:order('hero'),display:visible('hero')?'':'none'}}>
         <div className="hero-backdrop" aria-hidden="true">
           <img src={profileImage} alt="" fetchPriority="high"/>
           <div className="hero-aurora hero-aurora--violet"/>
@@ -106,12 +112,12 @@ export function PublicPortfolio(){
         </div>
         <div className="hero-index">01 <span/> 05</div>
       </section>
-      <section className="ticker" aria-label="Technology services"><div className="ticker-track">{[...marqueeItems,...marqueeItems].map(({label,icon:Icon},i)=><span className="ticker-item" key={label+'-'+i}><Icon aria-hidden="true"/><b>{label}</b><i aria-hidden="true"/></span>)}</div></section>
-      <section className="section container about" id="about">
+      <section className="ticker" aria-label="Technology services" style={{order:order('ticker')}}><div className="ticker-track">{[...marqueeItems,...marqueeItems].map(({label,icon:Icon},i)=><span className="ticker-item" key={label+'-'+i}><Icon aria-hidden="true"/><b>{label}</b><i aria-hidden="true"/></span>)}</div></section>
+      <section className="section container about" id="about" style={{order:order('about'),display:visible('about')?'':'none'}}>
         <motion.div {...reveal} className="about-portrait" aria-label="Portrait of Haroon Ibn Rasheed">
           <div className="about-portrait-glow" aria-hidden="true"/>
           <div className="about-portrait-frame">
-            <img src={`${import.meta.env.BASE_URL}images/Cinematic%20Tech%20Creator%20Portrait%20(1).png`} alt="Haroon Ibn Rasheed in a cinematic dark studio portrait" loading="lazy"/>
+            <img src={aboutImageSrc} alt="Haroon Ibn Rasheed in a cinematic dark studio portrait" loading="lazy"/>
           </div>
           <span className="about-portrait-caption">HAROON IBN RASHEED <i>·</i> FULL-STACK DEVELOPER</span>
         </motion.div>
