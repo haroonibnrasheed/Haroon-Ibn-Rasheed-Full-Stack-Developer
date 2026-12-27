@@ -38,6 +38,7 @@ export function PublicPortfolio(){
   useEffect(()=>{
     if(reduceMotion)return;
     gsap.registerPlugin(ScrollTrigger);
+    const cleanups:Array<()=>void>=[];
     const ctx=gsap.context(()=>{
       const reveal=(selector,from={})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
       reveal('.about .section-heading',{x:-28});reveal('.about .about-content',{x:28});reveal('.capability',{y:22,scale:.98});
@@ -52,7 +53,7 @@ export function PublicPortfolio(){
     const ambient=document.querySelector('.ambient-light') as HTMLElement|null;
     const onPointer=(e:PointerEvent)=>{if(ambient)gsap.to(ambient,{x:e.clientX,y:e.clientY,duration:.7,ease:'power2.out',overwrite:true});};
     if(window.matchMedia('(pointer:fine)').matches)window.addEventListener('pointermove',onPointer,{passive:true});
-    return()=>{window.removeEventListener('pointermove',onPointer);ctx.revert();};
+    return()=>{window.removeEventListener('pointermove',onPointer);cleanups.forEach(cleanup=>cleanup());ctx.revert();};
   },[reduceMotion,projects.length]);
   useEffect(()=>{if(reduceMotion)return;gsap.fromTo('.project-card',{autoAlpha:0,y:18,scale:.99},{autoAlpha:1,y:0,scale:1,duration:.42,stagger:.055,ease:'power2.out',overwrite:true});},[filter,search,visibleProjects.length,reduceMotion]);
   const closeMenu=()=>setMenuOpen(false);
