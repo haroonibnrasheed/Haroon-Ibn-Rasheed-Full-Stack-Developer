@@ -408,3 +408,43 @@ section.about{
   .hero-copy,.hero-reveal{will-change:auto}
   .hero-spotlight{display:none}
 }
+
+
+/* HIR cinematic identity reveal — session-scoped, lightweight and skippable. */
+.hir-intro-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#080B14;isolation:isolate;perspective:1100px;opacity:1;visibility:visible}
+.hir-intro-overlay:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 46%,rgba(20,33,61,.82),transparent 54%),linear-gradient(115deg,#080B14 0%,#0b1020 48%,#080B14 100%)}
+.hir-intro-overlay:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,11,20,.16),transparent 28%,transparent 72%,rgba(8,11,20,.42))}
+.hir-intro-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hir-intro-stage{position:relative;z-index:2;width:min(92vw,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-style:preserve-3d}
+.hir-intro-mark{position:relative;width:clamp(190px,30vw,310px);transform-style:preserve-3d;filter:drop-shadow(0 18px 22px rgba(0,0,0,.38))}
+.hir-intro-mark .hir-logo{width:100%;height:auto;filter:sepia(1) saturate(2.1) hue-rotate(350deg) brightness(1.12) drop-shadow(0 0 12px rgba(214,174,114,.32))}
+.hir-intro-mark:before{content:"";position:absolute;inset:12% 9%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,rgba(214,174,114,.2),rgba(121,87,255,.08) 42%,transparent 72%);filter:blur(28px);transform:translateZ(-35px) scale(1.35)}
+.hir-intro-energy{position:absolute;z-index:1;left:-15%;width:130%;height:1px;opacity:0;transform-origin:center;pointer-events:none}
+.hir-intro-energy--violet{top:31%;background:linear-gradient(90deg,transparent,rgba(121,87,255,.05),#7957FF,rgba(121,87,255,.12),transparent);box-shadow:0 0 22px 4px rgba(121,87,255,.34)}
+.hir-intro-energy--cyan{top:67%;background:linear-gradient(90deg,transparent,rgba(54,217,208,.08),#36D9D0,rgba(54,217,208,.1),transparent);box-shadow:0 0 20px 3px rgba(54,217,208,.3)}
+.hir-intro-energy--gold{top:49%;height:2px;background:linear-gradient(90deg,transparent,#D6AE72,#fff4d8,#D6AE72,transparent);box-shadow:0 0 25px 5px rgba(214,174,114,.42)}
+.hir-intro-wave{position:absolute;z-index:1;left:-20%;right:-20%;top:49%;height:28vh;min-height:130px;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,rgba(214,174,114,.045),rgba(54,217,208,.035),transparent);filter:blur(14px);animation:hir-intro-wave 2.7s ease-in-out infinite}
+.hir-intro-particle-burst{position:absolute;top:5%;width:min(68vw,560px);aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,238,195,.22) 0%,rgba(214,174,114,.09) 13%,rgba(121,87,255,.07) 30%,transparent 66%);filter:blur(12px);transform:scale(.4)}
+.hir-intro-beam{position:absolute;top:12%;left:0;width:2px;height:48%;opacity:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.96),#D6AE72,rgba(255,255,255,.9),transparent);box-shadow:0 0 14px 4px rgba(214,174,114,.55),0 0 42px 10px rgba(214,174,114,.2);transform:rotate(18deg);mix-blend-mode:screen}
+.hir-intro-brand{margin-top:14px;position:relative}
+.hir-intro-name{margin:0;color:#f6ead0;font:700 clamp(15px,2.2vw,22px)/1.3 Manrope,sans-serif;letter-spacing:clamp(3px,.7vw,7px);text-shadow:0 0 18px rgba(214,174,114,.16)}
+.hir-intro-name span{display:inline-block;white-space:pre}
+.hir-intro-role{margin:12px 0 0;color:#D6AE72;font:500 10px/1.4 'DM Mono',monospace;letter-spacing:clamp(3px,.75vw,6px);text-shadow:0 0 15px rgba(214,174,114,.2)}
+.hir-intro-skip{position:absolute;z-index:5;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid rgba(214,174,114,.38);border-radius:2px;background:rgba(8,11,20,.54);color:#e8d5b3;font:600 10px 'DM Mono',monospace;letter-spacing:1.5px;cursor:pointer;transition:background .2s,border-color .2s}
+.hir-intro-skip:hover{background:rgba(214,174,114,.12);border-color:#D6AE72}
+.hir-intro-skip span{color:#D6AE72}
+.hir-intro-corner{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left));bottom:max(31px,env(safe-area-inset-bottom));color:rgba(214,174,114,.48);font:9px 'DM Mono',monospace;letter-spacing:2px}
+.hir-intro-active .brand-logo-link{visibility:hidden}
+@keyframes hir-intro-wave{0%,100%{transform:translateY(-35%);opacity:0}45%{opacity:.9}55%{transform:translateY(35%);opacity:.65}}
+@media(max-width:600px){
+ .hir-intro-mark{width:clamp(190px,62vw,270px)}
+ .hir-intro-brand{margin-top:7px}
+ .hir-intro-name{font-size:clamp(13px,3.3vw,17px);letter-spacing:2.5px}
+ .hir-intro-role{font-size:9px;letter-spacing:3px}
+ .hir-intro-corner{font-size:8px;left:16px;bottom:25px}
+ .hir-intro-skip{right:16px;bottom:16px;padding:10px 12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hir-intro-overlay{display:none!important}
+ .hir-intro-overlay *{animation:none!important;transition:none!important}
+}
