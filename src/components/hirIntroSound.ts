@@ -5,7 +5,7 @@
  */
 export const HIR_INTRO_SOUND_DURATION = 3.34;
 
-export async function playHIRIntroSound(): Promise<(() => void) | null> {
+export type HIRIntroSoundHandle = { stop: () => void; setMuted: (muted: boolean) => void };\n\nexport async function playHIRIntroSound(): Promise<HIRIntroSoundHandle | null> {
   const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AudioContextClass) return null;
 
@@ -28,7 +28,7 @@ export async function playHIRIntroSound(): Promise<(() => void) | null> {
   master.gain.exponentialRampToValueAtTime(0.72, start + 0.075);
   master.gain.setValueAtTime(0.72, start + duration - 0.28);
   master.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  master.connect(context.destination);
+  const userGain = context.createGain();\n  userGain.gain.setValueAtTime(1, start);\n  master.connect(userGain).connect(context.destination);
 
   const nodes: AudioScheduledSourceNode[] = [];
   const bass = context.createOscillator();
