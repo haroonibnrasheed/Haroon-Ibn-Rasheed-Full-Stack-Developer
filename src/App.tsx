@@ -40,7 +40,7 @@ export function PublicPortfolio(){
     gsap.registerPlugin(ScrollTrigger);
     const cleanups:Array<()=>void>=[];
     const ctx=gsap.context(()=>{
-      const reveal=(selector,from={})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
+      const reveal=(selector: string,from: gsap.TweenVars = {})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
       reveal('.about-portrait',{x:-34,y:18});reveal('.about-content',{x:34,y:18});reveal('.about-capability',{y:22,scale:.98});
       gsap.to('.about-portrait img',{y:-18,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:1}});
       reveal('.skills-section .section-heading');reveal('.skill-card',{y:26,rotateX:3});reveal('.project-heading');reveal('.project-card',{y:34,scale:.98});
