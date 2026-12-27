@@ -70,8 +70,6 @@ export default function HIRIntro(){
         .fromTo('.hir-intro-name span',{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.42,stagger:.018,ease:'power3.out'},'-=.22')
         .fromTo('.hir-intro-role',{y:12,autoAlpha:0},{y:0,autoAlpha:1,duration:.4,ease:'power2.out'},'-=.18')
         .to('.hir-intro-brand',{autoAlpha:0,y:-8,duration:.18},'+=.28');
-      const skipButton=overlay.querySelector('.hir-intro-skip');
-      skipButton?.addEventListener('click',skip);
       const brand=document.querySelector('.brand-logo-link') as HTMLElement|null;
       if(brand){
         tl.add(()=>{
