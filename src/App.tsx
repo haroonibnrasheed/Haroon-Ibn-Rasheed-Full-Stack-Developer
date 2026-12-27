@@ -112,7 +112,7 @@ export function PublicPortfolio(){
         </div>
         <div className="hero-index">01 <span/> 05</div>
       </section>
-      <section className="ticker" aria-label="Technology services" style={{order:order('ticker')}}><div className="ticker-track">{[...marqueeItems,...marqueeItems].map(({label,icon:Icon},i)=><span className="ticker-item" key={label+'-'+i}><Icon aria-hidden="true"/><b>{label}</b><i aria-hidden="true"/></span>)}</div></section>
+      <section className="ticker" aria-label="Technology services" style={{order:order('ticker'),display:visible('ticker')?'':'none'}}><div className="ticker-track">{[...marqueeItems,...marqueeItems].map(({label,icon:Icon},i)=><span className="ticker-item" key={label+'-'+i}><Icon aria-hidden="true"/><b>{label}</b><i aria-hidden="true"/></span>)}</div></section>
       <section className="section container about" id="about" style={{order:order('about'),display:visible('about')?'':'none'}}>
         <motion.div {...reveal} className="about-portrait" aria-label="Portrait of Haroon Ibn Rasheed">
           <div className="about-portrait-glow" aria-hidden="true"/>
