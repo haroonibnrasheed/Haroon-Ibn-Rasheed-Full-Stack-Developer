@@ -12,7 +12,7 @@ export default function HeroAtmosphere(){
     if(!canvas||!hero||!context)return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer=window.matchMedia('(pointer:fine)').matches;
-    let width=0,height=0,frame=0,raf=0;
+    let width=0,height=0,raf=0,active=!document.hidden;
     let pointerX=.72,pointerY=.48,targetX=.72,targetY=.48;
     const dpr=Math.min(window.devicePixelRatio||1,1.5);
     const palette=['#7957FF','#36D9D0','#D6AE72'];
@@ -36,7 +36,6 @@ export default function HeroAtmosphere(){
       hero.style.setProperty('--spot-y',(targetY*100)+'%');
     };
     const draw=(timestamp:number)=>{
-      frame=timestamp;
       context.clearRect(0,0,width,height);
       if(!reduced){
         pointerX+=(targetX-pointerX)*.035;
@@ -78,14 +77,23 @@ export default function HeroAtmosphere(){
         });
         context.globalAlpha=1;
       }
-      if(!reduced)raf=window.requestAnimationFrame(draw);
+      if(!reduced&&active)raf=window.requestAnimationFrame(draw);
     };
     resize();
-    const observer=new ResizeObserver(resize);observer.observe(hero);
+    const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(hero);
+    const visibilityObserver=new IntersectionObserver(([entry])=>{
+      active=entry.isIntersecting&&!document.hidden;
+      if(active&&!reduced&&!raf)raf=window.requestAnimationFrame(draw);
+      if(!active&&raf){window.cancelAnimationFrame(raf);raf=0;}
+    },{threshold:0});
+    visibilityObserver.observe(hero);
+    const onVisibility=()=>{active=!document.hidden;if(active&&!reduced&&!raf)raf=window.requestAnimationFrame(draw);if(!active&&raf){window.cancelAnimationFrame(raf);raf=0;}};
+    document.addEventListener('visibilitychange',onVisibility);
     if(finePointer&&!reduced)hero.addEventListener('pointermove',onPointer,{passive:true});
-    if(reduced)draw(0);else raf=window.requestAnimationFrame(draw);
+    if(reduced)draw(0);else if(active)raf=window.requestAnimationFrame(draw);
     return()=>{
-      window.cancelAnimationFrame(raf);observer.disconnect();
+      window.cancelAnimationFrame(raf);resizeObserver.disconnect();visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange',onVisibility);
       hero.removeEventListener('pointermove',onPointer);
       hero.style.removeProperty('--spot-x');hero.style.removeProperty('--spot-y');
     };
