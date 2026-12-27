@@ -21,6 +21,8 @@ The dashboard is available at `/admin`. It supports secure sign-in, project crea
 
 ## Profile photo
 
+The uploaded studio portrait is displayed in the homepage hero by default.
+
 A placeholder exists at `public/images/profile-placeholder.svg`. The admin Media Library can upload a JPG, PNG, or WEBP portrait and set it as the public profile image.
 
 ## Supabase
