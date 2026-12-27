@@ -340,3 +340,7 @@ section.about{
 .settings-save{display:inline-flex;align-items:center;gap:9px;margin-top:12px}
 @media(max-width:760px){.settings-entry{grid-template-columns:1fr 1fr}.settings-entry label:nth-child(2){grid-column:span 2}.settings-entry .settings-icon-button{justify-self:end}.email-entry{grid-template-columns:1fr auto auto 34px}.email-entry label:first-child{grid-column:1/-1}}
 @media(max-width:480px){.settings-preview-head{align-items:flex-start;flex-direction:column}.settings-preview-head>div{width:100%}.settings-preview-head button{flex:1;justify-content:center}.settings-entry{grid-template-columns:1fr}.settings-entry label:nth-child(2){grid-column:auto}.settings-entry .settings-inline-check{padding:3px 0}.settings-icon-button{justify-self:start}}
+
+/* Keep the existing back-to-top control clear of the WhatsApp action. */
+.back-top{bottom:102px}
+@media(max-width:650px){.back-top{bottom:88px;right:20px}}
