@@ -122,12 +122,12 @@ export function PublicPortfolio(){
           <span className="about-portrait-caption">HAROON IBN RASHEED <i>·</i> FULL-STACK DEVELOPER</span>
         </motion.div>
         <motion.div {...reveal} className="about-content">
-          <p className="eyebrow">ABOUT ME / 01</p>
-          <h2 className="about-title">Building Digital<br/><em>Experiences That Matter.</em></h2>
-          <p className="about-intro">I am Haroon Ibn Rasheed, a Full-Stack Developer passionate about building modern websites, powerful ERP and CRM systems, SaaS platforms, AI-powered applications and interactive games.</p>
-          <p className="body-copy">I enjoy turning ideas into practical digital products through thoughtful design, clean development and reliable functionality.</p>
+          <p className="eyebrow">{about.eyebrow}</p>
+          <h2 className="about-title">{about.title}<br/><em>{about.highlight}</em></h2>
+          <p className="about-intro">{about.intro}</p>
+          <p className="body-copy">{about.body}</p>
           <ul className="about-capabilities">
-            {['Full-Stack Web Development','ERP & CRM Development','SaaS Platforms','AI-Powered Applications','Game Development','Database Integration','Business Automation'].map((item,i)=><li className="about-capability" key={item}><span>0{i+1}</span>{item}</li>)}
+            {(about.capabilities||[]).map((item:string,i:number)=><li className="about-capability" key={item}><span>{String(i+1).padStart(2,'0')}</span>{item}</li>)}
           </ul>
           <div className="about-actions">
             <a className="btn btn-gold" href="#projects">Explore My Projects <ArrowUpRight size={17}/></a>
