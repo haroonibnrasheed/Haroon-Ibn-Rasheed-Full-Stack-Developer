@@ -35,7 +35,8 @@ export default function HIRIntro(){
         if(pixels[(y*600+x)*4+3]>120)targets.push({x,y});
       }
     }
-    const particles=targets.slice(0,1250).map((target)=>({
+    const stride=Math.max(1,Math.ceil(targets.length/1250));
+    const particles=targets.filter((_,index)=>index%stride===0).map((target)=>({
       x:Math.random(),y:Math.random(),tx:target.x,ty:target.y,
       r:.45+Math.random()*1.15,a:.32+Math.random()*.58,
       c:Math.random()<.68?'#D6AE72':Math.random()<.72?'#36D9D0':'#7957FF',
