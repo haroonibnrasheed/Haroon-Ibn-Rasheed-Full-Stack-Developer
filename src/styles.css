@@ -344,3 +344,14 @@ section.about{
 /* Keep the existing back-to-top control clear of the WhatsApp action. */
 .back-top{bottom:102px}
 @media(max-width:650px){.back-top{bottom:88px;right:20px}}
+
+/* Refined high-contrast HIR logo treatment: luminous but not overly bright. */
+.brand-logo-link .hir-logo--navbar,
+.footer-logo-link .hir-logo--primary,
+.admin-logo .hir-logo,
+.admin-auth-brand .hir-logo{
+  filter:drop-shadow(0 1px 2px rgba(4,10,22,.72)) drop-shadow(0 0 5px rgba(54,229,220,.22));
+}
+.brand-logo-link .hir-logo--navbar{width:112px}
+.brand-logo-link:hover .hir-logo--navbar{filter:drop-shadow(0 0 8px rgba(54,229,220,.38)) drop-shadow(0 0 3px rgba(167,139,250,.22))}
+@media(max-width:650px){.brand-logo-link .hir-logo--navbar{width:96px}}
