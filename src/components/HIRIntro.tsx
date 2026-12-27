@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import HIRLogo from './HIRLogo';
 import './HIRIntroSound.css';
-import { HIR_INTRO_SOUND_DURATION, playHIRIntroSound } from './hirIntroSound';
+import { HIR_INTRO_SOUND_DURATION, playHIRIntroSound, type HIRIntroSoundHandle } from './hirIntroSound';
 
 const SESSION_KEY='hir-cinematic-intro-seen';
 
@@ -18,7 +18,7 @@ export default function HIRIntro(){
   const overlayRef=useRef<HTMLDivElement|null>(null);
   const markRef=useRef<HTMLDivElement|null>(null);
   const finished=useRef(false);
-  const soundStop=useRef<null|(()=>void)>(null);
+  const soundStop=useRef<HIRIntroSoundHandle|null>(null);\n  const soundEnabledRef=useRef(true);
   const resumeTimeline=useRef<null|(()=>void)>(null);
   const skipIntro=useRef<()=>void>(()=>{});
 
@@ -109,7 +109,7 @@ export default function HIRIntro(){
     window.addEventListener('keydown',onKey);
     let timeline:gsap.core.Timeline|null=null;
     const startSound=async()=>{
-      if(!soundEnabled)return true;
+      if(!soundEnabledRef.current)return true;
       const stop=await playHIRIntroSound();
       if(!stop)return false;
       soundStop.current=stop;
@@ -168,7 +168,7 @@ export default function HIRIntro(){
   const enableSound=async()=>{
     const stop=await playHIRIntroSound();
     if(!stop)return;
-    soundStop.current=stop;setSoundPlaying(true);setSoundBlocked(false);
+    soundStop.current=stop;\n    if(!soundEnabledRef.current)stop.setMuted(true);\n    setSoundPlaying(true);setSoundBlocked(false);
     resumeTimeline.current?.();
   };
 
@@ -191,7 +191,7 @@ export default function HIRIntro(){
     <div className="hir-intro-controls">
       {soundBlocked&&soundEnabled&&<button className="hir-intro-enable-sound" type="button" onClick={enableSound}>ENABLE INTRO SOUND <span>↗</span></button>}
       <button className="hir-intro-sound-toggle" type="button" onClick={toggleSound} aria-pressed={soundEnabled}>
-        {soundEnabled?(soundPlaying?'SOUND ON':'SOUND ENABLED'):'SOUND OFF'}
+        {soundEnabled?(soundPlaying?'SOUND ON':'SOUND READY'):'SOUND OFF'}
       </button>
     </div>
     <button className="hir-intro-skip" type="button" onClick={()=>skipIntro.current()}>SKIP INTRO <span>↗</span></button>
