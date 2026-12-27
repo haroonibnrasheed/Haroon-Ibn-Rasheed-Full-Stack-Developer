@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import HIRLogo from './HIRLogo';
+import './HIRIntroSound.css';
 import { HIR_INTRO_SOUND_DURATION, playHIRIntroSound } from './hirIntroSound';
 
 const SESSION_KEY='hir-cinematic-intro-seen';
