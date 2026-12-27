@@ -546,3 +546,21 @@ section.about{
  .service-card,.skill-card,.project-card,.journey-milestone,.about-portrait-frame img,.btn,.nav-cta{transition:none!important;transform:none!important}
  .portfolio-main>.section:before,.journey-section:before,.contact-section:before{animation:none!important}
 }
+
+/* Alternating milestone layout with a central scroll-drawn timeline */
+.journey-copy{padding:25px 0 20px;border-left:0}
+.timeline-line{position:absolute;z-index:0;left:50%;top:92px;bottom:6px;width:1px;background:linear-gradient(180deg,rgba(214,174,114,.5),rgba(54,217,208,.35),rgba(121,87,255,.12));transform-origin:top center}
+.timeline-line span{left:-4px;top:0}
+.journey-milestones{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 42px;padding:0;margin-top:30px}
+.journey-milestone{min-width:0}
+.journey-milestone:nth-child(odd){grid-column:1;text-align:right;margin-right:5px}
+.journey-milestone:nth-child(even){grid-column:2;text-align:left;margin-left:5px}
+.journey-milestone:nth-child(odd) .journey-node{left:auto;right:-29px}
+.journey-milestone:nth-child(even) .journey-node{left:-29px}
+@media(max-width:760px){
+ .journey-copy{padding:25px 0 20px 26px}
+ .timeline-line{left:5px;top:86px}
+ .journey-milestones{grid-template-columns:1fr;gap:17px;padding:0 0 0 0}
+ .journey-milestone:nth-child(odd),.journey-milestone:nth-child(even){grid-column:1;text-align:left;margin:0}
+ .journey-milestone:nth-child(odd) .journey-node,.journey-milestone:nth-child(even) .journey-node{left:-26px;right:auto}
+}
