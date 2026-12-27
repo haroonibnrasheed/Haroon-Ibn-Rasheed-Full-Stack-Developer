@@ -1,11 +1,16 @@
 /**
  * Original HIR logo sting synthesized with Web Audio API.
  * No external audio assets, music tracks, or network requests.
- * The complete designed effect is exactly 3.34 seconds.
+ * Audio sources are scheduled for a hard 3.34-second maximum duration.
  */
 export const HIR_INTRO_SOUND_DURATION = 3.34;
 
-export type HIRIntroSoundHandle = { stop: () => void; setMuted: (muted: boolean) => void };\n\nexport async function playHIRIntroSound(): Promise<HIRIntroSoundHandle | null> {
+export type HIRIntroSoundHandle = {
+  stop: () => void;
+  setMuted: (muted: boolean) => void;
+};
+
+export async function playHIRIntroSound(): Promise<HIRIntroSoundHandle | null> {
   const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AudioContextClass) return null;
 
@@ -21,16 +26,20 @@ export type HIRIntroSoundHandle = { stop: () => void; setMuted: (muted: boolean)
     return null;
   }
 
-  const start = context.currentTime + 0.025;
+  const start = context.currentTime + 0.005;
   const duration = HIR_INTRO_SOUND_DURATION;
   const master = context.createGain();
+  const userGain = context.createGain();
   master.gain.setValueAtTime(0.0001, start);
   master.gain.exponentialRampToValueAtTime(0.72, start + 0.075);
   master.gain.setValueAtTime(0.72, start + duration - 0.28);
   master.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  const userGain = context.createGain();\n  userGain.gain.setValueAtTime(1, start);\n  master.connect(userGain).connect(context.destination);
+  userGain.gain.setValueAtTime(1, start);
+  master.connect(userGain).connect(context.destination);
 
   const nodes: AudioScheduledSourceNode[] = [];
+
+  // Deep cinematic bass foundation.
   const bass = context.createOscillator();
   const bassFilter = context.createBiquadFilter();
   const bassGain = context.createGain();
@@ -49,7 +58,7 @@ export type HIRIntroSoundHandle = { stop: () => void; setMuted: (muted: boolean)
   bass.stop(start + duration);
   nodes.push(bass);
 
-  // Filtered noise creates a rising futuristic air-sweep, not a music bed.
+  // Filtered noise creates a rising futuristic whoosh.
   const noiseLength = Math.ceil(context.sampleRate * 2.65);
   const noiseBuffer = context.createBuffer(1, noiseLength, context.sampleRate);
   const noiseData = noiseBuffer.getChannelData(0);
@@ -73,7 +82,7 @@ export type HIRIntroSoundHandle = { stop: () => void; setMuted: (muted: boolean)
   noise.stop(start + 2.66);
   nodes.push(noise);
 
-  // A short inharmonic metallic logo strike near the reveal's final beat.
+  // Inharmonic metallic strike and short resonant tail.
   [196, 293.7, 442, 659.3, 987.8].forEach((frequency, index) => {
     const tone = context.createOscillator();
     const toneGain = context.createGain();
@@ -89,18 +98,25 @@ export type HIRIntroSoundHandle = { stop: () => void; setMuted: (muted: boolean)
   });
 
   let stopped = false;
-  return () => {
-    if (stopped) return;
-    stopped = true;
-    const now = context.currentTime;
-    try {
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
-      nodes.forEach((node) => { try { node.stop(now + 0.03); } catch { /* already stopped */ } });
-      window.setTimeout(() => { void context.close().catch(() => undefined); }, 50);
-    } catch {
-      void context.close().catch(() => undefined);
+  return {
+    setMuted: (muted: boolean) => {
+      if (!stopped) userGain.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, 0.012);
+    },
+    stop: () => {
+      if (stopped) return;
+      stopped = true;
+      const now = context.currentTime;
+      try {
+        userGain.gain.cancelScheduledValues(now);
+        userGain.gain.setValueAtTime(userGain.gain.value, now);
+        userGain.gain.linearRampToValueAtTime(0, now + 0.015);
+        nodes.forEach((node) => {
+          try { node.stop(now + 0.02); } catch { /* already stopped */ }
+        });
+        window.setTimeout(() => { void context.close().catch(() => undefined); }, 40);
+      } catch {
+        void context.close().catch(() => undefined);
+      }
     }
   };
 }
