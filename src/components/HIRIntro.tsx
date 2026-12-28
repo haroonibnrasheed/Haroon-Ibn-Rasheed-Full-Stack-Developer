@@ -15,7 +15,16 @@ export default function HIRIntro(){
 
   useEffect(()=>{
     if(!visible)return;
+    finished.current=false;
     document.documentElement.classList.add('hir-intro-active');
+    // Independent hard stop: the page must always become usable even if GSAP or canvas animation fails.
+    const hardStopTimer=window.setTimeout(()=>{
+      soundHandle.current?.stop();
+      soundHandle.current=null;
+      gsap.killTweensOf([overlayRef.current,markRef.current]);
+      document.documentElement.classList.remove('hir-intro-active');
+      setVisible(false);
+    },5200);
     const canvas=canvasRef.current;
     const ctx=canvas?.getContext('2d');
     let raf=0;
@@ -88,8 +97,24 @@ export default function HIRIntro(){
       if(fallbackTimer!==undefined)window.clearTimeout(fallbackTimer);
       stopSound();
       if(overlay){
-        gsap.to(overlay,{autoAlpha:0,duration:.28,ease:'power2.out',onComplete:()=>setVisible(false)});
-      }else setVisible(false);
+        try{
+          gsap.to(overlay,{autoAlpha:0,duration:.24,ease:'power2.out',onComplete:()=>{
+            document.documentElement.classList.remove('hir-intro-active');
+            setVisible(false);
+          }});
+          // Never rely exclusively on an animation callback to unlock the page.
+          window.setTimeout(()=>{
+            document.documentElement.classList.remove('hir-intro-active');
+            setVisible(false);
+          },650);
+        }catch{
+          document.documentElement.classList.remove('hir-intro-active');
+          setVisible(false);
+        }
+      }else{
+        document.documentElement.classList.remove('hir-intro-active');
+        setVisible(false);
+      }
     };
     const skip=()=>{
       stopSound();
@@ -136,6 +161,7 @@ export default function HIRIntro(){
     return()=>{
       stopSound();
       if(fallbackTimer!==undefined)window.clearTimeout(fallbackTimer);
+      window.clearTimeout(hardStopTimer);
       timeline?.kill();
       cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('keydown',onKey);
       gsap.killTweensOf([overlay,mark]);document.documentElement.classList.remove('hir-intro-active');
