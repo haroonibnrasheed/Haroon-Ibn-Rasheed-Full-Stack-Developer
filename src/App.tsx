@@ -71,8 +71,8 @@ export function PublicPortfolio(){
         <div className="hero-copy">
           <div className="eyebrow hero-reveal"><span className="status-dot"/> AVAILABLE FOR SELECT PROJECTS</div>
           <p className="hero-kicker hero-reveal">INDEPENDENT DIGITAL CRAFTSMANSHIP</p>
-          <h1 className="hero-reveal">Ideas into<br/><span>digital impact.</span></h1>
-          <p className="hero-lead hero-reveal">I'm <strong>Haroon Ibn Rasheed</strong>, a Full-Stack Developer building modern websites, ERP systems and AI-powered applications.</p>
+          <h1 className="hero-reveal">Full Stack Developer<br/><span>Portfolio.</span></h1>
+          <p className="hero-lead hero-reveal">Explore my full stack developer portfolio. I build modern websites, ERP and CRM systems, SaaS platforms and AI-powered applications.</p>
           <div className="hero-actions hero-reveal"><a className="btn btn-gold" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={16}/></a></div>
           <div className="hero-foot hero-reveal"><span>BASED IN PAKISTAN · WORKING WORLDWIDE</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
