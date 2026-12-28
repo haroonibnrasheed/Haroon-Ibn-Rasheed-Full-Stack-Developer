@@ -1367,7 +1367,7 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
 
 /* Realistic space-launch pass: one metallic spacecraft crosses HR diagonally. */
 .hr-rocket-flight{
-  position:fixed;
+  position:absolute;
   z-index:12;
   top:0;
   left:0;
