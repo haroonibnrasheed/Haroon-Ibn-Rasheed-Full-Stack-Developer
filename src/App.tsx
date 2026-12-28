@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database, Layers3, Sparkles, Workflow, Gamepad2, Globe2, MessageCircle, Users, CalendarDays, Palette } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
+import AccountPage from './AccountPage';
 import HIRLogo from './components/HIRLogo';
 import HIRIntro from './components/HIRIntro';
 import PremiumFooter from './components/PremiumFooter';
@@ -122,5 +123,6 @@ function FloatingWhatsAppButton({settings}:{settings:any}){
 export default function App(){
   const path = `/${window.location.pathname.split('/').filter(Boolean).join('/')}`;
   if(path.endsWith('/admin') || path.endsWith('/admin/login')) return <AdminDashboard/>;
+  if(path.endsWith('/account')) return <AccountPage/>;
   return <><HIRIntro/><PublicPortfolio/></>;
 }
