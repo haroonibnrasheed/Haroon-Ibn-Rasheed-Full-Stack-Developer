@@ -1,0 +1,36 @@
+name: Validate HIR pull request
+on:
+  push:
+    branches: [feat/hir-premium-technology-ribbon]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production-build-and-browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://otrabrqjphgpwumccgjx.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_9fhWSEa2M38QZthLWGyAFg_ngIPnfDJ
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Start production preview
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/hir-preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173 > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/hir-preview.log
+          exit 1
+      - run: node scripts/smoke-intro.mjs
