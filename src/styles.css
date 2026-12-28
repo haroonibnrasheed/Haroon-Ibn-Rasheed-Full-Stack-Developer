@@ -920,9 +920,8 @@ section.about{
 @keyframes hir-safe-skip-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hir-intro-overlay--safe{animation:none;display:none!important}}
 
-/* Emergency safety: the portfolio must never be covered by a stuck intro layer. */
-.hir-intro-overlay{display:none!important}
-html.hir-intro-active .brand-logo-link{visibility:visible!important}
+/* Restore the HIR intro overlay while keeping its CSS-timed fail-safe exit. */
+html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
 
 
 /* HIR recovery: keep portfolio content visible if a scroll animation fails to initialize. */
@@ -952,4 +951,56 @@ html.hir-intro-active .brand-logo-link{visibility:visible!important}
   opacity:1!important;
   visibility:visible!important;
   filter:none!important;
+}
+
+
+/* Premium HIR intro: large metallic mark with clear light from all four edges. */
+.hir-intro-overlay--safe{
+  background:#080b14;
+  box-shadow:
+    inset 0 0 0 1px rgba(214,174,114,.22),
+    inset 0 0 78px 18px rgba(121,87,255,.16),
+    inset 0 0 145px 34px rgba(54,217,208,.10);
+}
+.hir-intro-overlay--safe::before{
+  z-index:0;
+  background:
+    radial-gradient(ellipse 46% 20% at 50% 0%,rgba(54,229,220,.54),transparent 74%),
+    radial-gradient(ellipse 46% 20% at 50% 100%,rgba(214,174,114,.48),transparent 74%),
+    radial-gradient(ellipse 20% 48% at 0% 50%,rgba(121,87,255,.56),transparent 74%),
+    radial-gradient(ellipse 20% 48% at 100% 50%,rgba(54,217,208,.50),transparent 74%),
+    radial-gradient(ellipse at 50% 46%,rgba(20,33,61,.90),transparent 58%),
+    linear-gradient(115deg,#080b14 0%,#10182a 48%,#080b14 100%);
+  animation:hir-safe-perimeter-glow 3.2s ease-in-out both;
+}
+.hir-intro-overlay--safe::after{
+  z-index:1;
+  background:
+    linear-gradient(90deg,transparent,rgba(54,229,220,.82),rgba(255,255,255,.55),transparent) top center/100% 2px no-repeat,
+    linear-gradient(90deg,transparent,rgba(214,174,114,.82),rgba(255,255,255,.48),transparent) bottom center/100% 2px no-repeat,
+    linear-gradient(180deg,transparent,rgba(121,87,255,.82),rgba(255,255,255,.42),transparent) left center/2px 100% no-repeat,
+    linear-gradient(180deg,transparent,rgba(54,217,208,.82),rgba(255,255,255,.44),transparent) right center/2px 100% no-repeat,
+    linear-gradient(180deg,rgba(8,11,20,.04),transparent 24%,transparent 76%,rgba(8,11,20,.28));
+}
+.hir-intro-stage--safe{width:min(94vw,960px)}
+.hir-intro-mark{width:clamp(280px,44vw,500px)}
+.hir-intro-mark .hir-logo{
+  filter:
+    drop-shadow(0 0 12px rgba(255,255,255,.44))
+    drop-shadow(0 0 28px rgba(54,229,220,.44))
+    drop-shadow(0 0 48px rgba(214,174,114,.28));
+}
+.hir-intro-brand{margin-top:22px}
+.hir-intro-name{font-size:clamp(16px,2.5vw,25px);text-shadow:0 0 20px rgba(214,174,114,.24)}
+.hir-intro-role{font-size:11px;text-shadow:0 0 18px rgba(54,217,208,.25)}
+@keyframes hir-safe-perimeter-glow{
+  0%{opacity:.48;filter:brightness(.82)}
+  48%{opacity:1;filter:brightness(1.28)}
+  100%{opacity:.86;filter:brightness(1)}
+}
+@media(max-width:600px){
+  .hir-intro-mark{width:clamp(250px,78vw,350px)}
+  .hir-intro-brand{margin-top:13px}
+  .hir-intro-name{font-size:clamp(14px,4vw,18px);letter-spacing:2.5px}
+  .hir-intro-role{font-size:9px;letter-spacing:3px}
 }
