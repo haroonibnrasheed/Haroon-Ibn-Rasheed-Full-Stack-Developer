@@ -134,7 +134,7 @@ async function readPublishedProjects() {
 
 const projects = await readPublishedProjects();
 const projectsUrl = new URL('projects/', siteBase).href;
-const projectsDescription = 'Explore selected web projects and digital experiences from Haroon Ibn Rasheed, including Quran learning platforms, travel websites, e-commerce and developer portfolios.';
+const projectsDescription = 'Explore web projects by Haroon Ibn Rasheed, including Quran learning, travel, e-commerce and developer portfolios.';
 const defaultShareImage = new URL('images/Modern%20Studio%20Portrait%20with%20MacBook%20and%20Plants.png', siteBase).href;
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
