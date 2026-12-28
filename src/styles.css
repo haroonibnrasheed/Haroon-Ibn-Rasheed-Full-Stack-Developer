@@ -1959,3 +1959,52 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   .hir-ignition-code{opacity:.25}
   .hir-ignition-logo,.hir-ignition-signature{opacity:1;transform:none;filter:none}
 }
+
+
+/* Public HIR account access */
+.footer-account-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid rgba(214,174,114,.38);border-radius:999px;padding:8px 12px;color:#d6ae72;font:9px 'DM Mono',monospace;letter-spacing:.5px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.footer-account-link:hover{background:rgba(214,174,114,.09);border-color:rgba(214,174,114,.8);color:#f4f2ed}
+.account-screen{min-height:100vh;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:42px 20px;background:radial-gradient(ellipse at 18% 18%,rgba(54,217,208,.10),transparent 34%),radial-gradient(ellipse at 82% 12%,rgba(121,87,255,.16),transparent 38%),#080b14;color:#f4f2ed;overflow:hidden}
+.account-screen:before,.account-screen:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(214,174,114,.12);border-radius:50%;width:min(70vw,720px);aspect-ratio:1;pointer-events:none}
+.account-screen:before{top:-42%;right:-25%}
+.account-screen:after{bottom:-54%;left:-30%;width:min(82vw,850px);border-color:rgba(54,217,208,.09)}
+.account-card{width:min(470px,100%);position:relative;padding:clamp(26px,5vw,46px);display:flex;flex-direction:column;gap:17px;border:1px solid rgba(244,242,237,.14);background:linear-gradient(145deg,rgba(17,24,39,.97),rgba(9,13,23,.98));box-shadow:0 28px 100px rgba(0,0,0,.38);backdrop-filter:blur(18px)}
+.account-back{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:8px;color:#a9b1bf;font:11px 'DM Mono',monospace;transition:color .2s ease}
+.account-back:hover,.account-text-link:hover,.account-forgot:hover{color:#f4f2ed}
+.account-mark{width:48px;height:48px;display:grid;place-items:center;position:relative;border:1px solid rgba(214,174,114,.55);background:linear-gradient(145deg,rgba(214,174,114,.14),rgba(54,217,208,.07));color:#e3c18d;font:800 20px Manrope;letter-spacing:-2px}
+.account-mark i{position:absolute;width:5px;height:5px;right:5px;top:5px;border-radius:50%;background:#36d9d0;box-shadow:0 0 12px rgba(54,217,208,.9)}
+.account-eyebrow{margin:3px 0 0;color:#d6ae72;font:10px 'DM Mono',monospace;letter-spacing:1.7px}
+.account-card h1{margin:0;color:#f4f2ed;font:700 clamp(31px,7vw,43px)/1.08 Manrope;letter-spacing:-1.8px}
+.account-description{margin:0;color:#9da6b6;font:13px/1.75 Manrope}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border:1px solid rgba(244,242,237,.1);background:rgba(3,7,15,.55)}
+.account-tabs button{border:0;background:transparent;color:#8f99aa;padding:11px 12px;font:600 12px Manrope;cursor:pointer;transition:background .2s ease,color .2s ease}
+.account-tabs button.active{background:rgba(214,174,114,.14);color:#e8c995;box-shadow:inset 0 0 0 1px rgba(214,174,114,.28)}
+.account-form{display:flex;flex-direction:column;gap:15px}
+.account-form label{display:flex;flex-direction:column;gap:8px;color:#c9ced8;font:11px Manrope}
+.account-input-wrap{display:flex;align-items:center;gap:10px;border:1px solid rgba(244,242,237,.15);background:#080d17;padding:0 13px;transition:border-color .2s ease,box-shadow .2s ease}
+.account-input-wrap:focus-within{border-color:rgba(214,174,114,.72);box-shadow:0 0 0 3px rgba(214,174,114,.08)}
+.account-input-wrap svg{flex:0 0 auto;color:#d6ae72}
+.account-input-wrap input{width:100%;min-width:0;height:46px;border:0;outline:0;background:transparent;color:#f4f2ed;font:13px Manrope}
+.account-input-wrap input::placeholder{color:#667184}
+.account-forgot,.account-text-link{align-self:flex-end;padding:0;border:0;background:none;color:#d6ae72;font:11px Manrope;cursor:pointer}
+.account-text-link{align-self:center;margin-top:2px}
+.account-primary{width:100%;min-height:47px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #d6ae72;background:linear-gradient(110deg,#d6ae72,#ecd0a0);color:#11131a;font:700 12px Manrope;cursor:pointer;transition:transform .2s ease,filter .2s ease}
+.account-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.account-primary:disabled,.account-secondary:disabled{opacity:.6;cursor:wait;transform:none}
+.account-secondary{width:100%;min-height:43px;border:1px solid rgba(244,242,237,.18);background:transparent;color:#cbd1dc;font:600 12px Manrope;cursor:pointer}
+.account-secondary:hover{border-color:rgba(214,174,114,.65);color:#f4f2ed}
+.account-feedback{margin:0;padding:11px 12px;border:1px solid;font:11px/1.65 Manrope;overflow-wrap:anywhere}
+.account-feedback--success{border-color:rgba(75,190,145,.35);background:rgba(75,190,145,.07);color:#a5e4c5}
+.account-feedback--error{border-color:rgba(255,125,125,.35);background:rgba(255,125,125,.07);color:#ffb0b0}
+.account-feedback--info{border-color:rgba(214,174,114,.3);background:rgba(214,174,114,.07);color:#e8c995}
+.account-email-note,.account-security-note{display:flex;align-items:flex-start;gap:9px;margin:0;color:#8792a4;font:10px/1.7 Manrope}
+.account-email-note{padding-top:14px;border-top:1px solid rgba(244,242,237,.1)}
+.account-email-note svg,.account-security-note svg{flex:0 0 auto;margin-top:1px;color:#d6ae72}
+.account-signed-user{display:flex;align-items:center;gap:11px;min-width:0;padding:14px;border:1px solid rgba(54,217,208,.2);background:rgba(54,217,208,.05);color:#d7e2e8;font:12px Manrope}
+.account-signed-user span{flex:1;overflow-wrap:anywhere}
+.account-signed-user svg:first-child{color:#d6ae72;flex:0 0 auto}
+.account-signed-user svg:last-child{color:#65d7af;flex:0 0 auto}
+.account-admin-link{text-decoration:none}
+.account-footer-note{margin:0;color:#657084;font:9px 'DM Mono',monospace;letter-spacing:1.4px;text-align:center}
+.account-footer-note span{color:#d6ae72}
+@media(max-width:650px){.premium-footer-bottom{flex-wrap:wrap;justify-content:flex-start}.premium-footer-bottom>span:first-child{width:100%}.footer-account-link{order:2}.footer-back-top{order:3;margin-left:auto}.account-screen{padding:24px 15px}.account-card{padding:27px 23px}.account-card h1{font-size:34px}}
