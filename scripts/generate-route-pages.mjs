@@ -63,7 +63,7 @@ const fallbackProjects = [
     slug: 'haroon-ibn-rasheed-online-quran-academy',
     title: 'Haroon Ibn Rasheed Online Quran Academy',
     category: 'Quran Academy Platforms',
-    description: 'A responsive online Quran academy website presenting one-to-one learning for children and adults, including Noorani Qaida, Quran reading, Tajweed, Hifz and Islamic Studies courses.',
+    description: 'A website for an online Quran academy. It lists one-to-one lessons for children and adults. Courses include Noorani Qaida, Quran reading, Tajweed, Hifz and Islamic Studies.',
     live_demo_url: 'https://haroonibnrasheedonlinequranacadmey.github.io/Haroon-Ibn--Rasheed-Online-Quran-Acadmey/',
     technology_stack: [],
   },
@@ -71,7 +71,7 @@ const fallbackProjects = [
     slug: 'meeqan-travel-tours',
     title: 'Meeqan Travel & Tours',
     category: 'Websites',
-    description: 'A travel and tours website featuring Hajj and Umrah package enquiries, hotel directories for Makkah and Madinah, flight enquiries and holiday tour services.',
+    description: 'A travel website for Hajj and Umrah enquiries. It also lists hotels in Makkah and Madinah, flight enquiries and holiday tours.',
     live_demo_url: 'https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/index.html',
     technology_stack: [],
   },
@@ -79,7 +79,7 @@ const fallbackProjects = [
     slug: 'ahsecomx',
     title: 'AHSecomX',
     category: 'Websites',
-    description: 'An e-commerce growth and marketplace management website presenting services for Amazon, Walmart, eBay, Etsy, Shopify, TikTok Shop and Temu.',
+    description: 'A business website for e-commerce growth and marketplace support. It covers Amazon, Walmart, eBay, Etsy, Shopify, TikTok Shop and Temu.',
     live_demo_url: 'https://ahsecomx.github.io/AHSecomX/',
     technology_stack: [],
   },
@@ -87,7 +87,7 @@ const fallbackProjects = [
     slug: 'hifznexa',
     title: 'HifzNexa',
     category: 'Quran Academy Platforms',
-    description: 'A Quran reading and Hifz companion with ayah tracking, revision planning, bookmarks, recitation practice and an Urdu, Arabic and English interface.',
+    description: 'A Quran reading and Hifz app. It includes ayah tracking, revision plans, bookmarks and recitation practice. It supports Urdu, Arabic and English.',
     live_demo_url: 'https://hifznexa.github.io/HifzNexa/',
     technology_stack: [],
   },
@@ -95,7 +95,7 @@ const fallbackProjects = [
     slug: 'kwishiqbal',
     title: 'KwishIqbal',
     category: 'Websites',
-    description: 'A developer portfolio website showcasing full-stack development services, a technology toolkit, project examples, custom-quote options and a contact form.',
+    description: 'A web developer portfolio with a skills list, project examples, service details, custom quote options and a contact form.',
     live_demo_url: 'https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/',
     technology_stack: [],
   },
@@ -134,7 +134,7 @@ async function readPublishedProjects() {
 
 const projects = await readPublishedProjects();
 const projectsUrl = new URL('projects/', siteBase).href;
-const projectsDescription = 'Explore web projects by Haroon Ibn Rasheed, including Quran learning, travel, e-commerce and developer portfolios.';
+const projectsDescription = 'Web development projects by Haroon Ibn Rasheed. See Quran learning, travel, e-commerce and developer websites.';
 const defaultShareImage = new URL('images/Modern%20Studio%20Portrait%20with%20MacBook%20and%20Plants.png', siteBase).href;
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
