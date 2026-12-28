@@ -1180,3 +1180,141 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
  .hir-intro-overlay--safe{animation:none!important}
  .hir-intro-mark--safe .hir-letter-h,.hir-intro-mark--safe .hir-letter-r,.hir-intro-mark--safe .hir-light-sweep{animation:none!important;opacity:1;transform:none;filter:none}
 }
+
+
+/* HR cinematic orbit: concentric light rings with rotating side beacons. */
+.hir-intro-stage--safe{isolation:isolate}
+.hir-intro-orbit--cinematic{
+  position:absolute;
+  z-index:0;
+  left:50%;
+  top:43%;
+  width:min(79vw,790px);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  pointer-events:none;
+  opacity:.96;
+}
+.hir-intro-orbit__ring{
+  position:absolute;
+  display:block;
+  border-radius:50%;
+  inset:0;
+  border:1px solid rgba(176,202,231,.16);
+  box-shadow:0 0 22px rgba(54,217,208,.045),inset 0 0 22px rgba(121,87,255,.035);
+  transform-origin:center;
+  will-change:transform;
+}
+.hir-intro-orbit__ring:before,
+.hir-intro-orbit__ring:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-4px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:#fff8e8;
+  box-shadow:0 0 7px 2px rgba(255,255,255,.82),0 0 18px 5px rgba(255,190,104,.66),0 0 34px 8px rgba(54,217,208,.24);
+}
+.hir-intro-orbit__ring:after{
+  top:auto;
+  bottom:-3px;
+  width:5px;
+  height:5px;
+  background:#7df5ef;
+  box-shadow:0 0 8px 2px rgba(125,245,239,.9),0 0 22px 6px rgba(54,217,208,.55);
+}
+.hir-intro-orbit__ring--outer{
+  inset:1%;
+  border-color:rgba(214,174,114,.25);
+  border-style:solid;
+  border-width:1px;
+  border-top-color:rgba(255,241,205,.72);
+  border-right-color:rgba(54,217,208,.38);
+  animation:hr-orbit-clockwise 17s linear infinite;
+}
+.hir-intro-orbit__ring--middle{
+  inset:8%;
+  border-color:rgba(121,87,255,.18);
+  border-style:dashed;
+  border-width:1px;
+  border-left-color:rgba(121,87,255,.68);
+  border-bottom-color:rgba(54,217,208,.48);
+  animation:hr-orbit-counter 23s linear infinite;
+}
+.hir-intro-orbit__ring--middle:before{
+  width:5px;height:5px;top:14%;
+  background:#a79aff;
+  box-shadow:0 0 8px 2px rgba(167,154,255,.9),0 0 24px 7px rgba(121,87,255,.55);
+}
+.hir-intro-orbit__ring--middle:after{
+  bottom:14%;width:4px;height:4px;
+  background:#f5d59c;
+  box-shadow:0 0 8px 2px rgba(245,213,156,.9),0 0 20px 5px rgba(214,174,114,.5);
+}
+.hir-intro-orbit__ring--inner{
+  inset:17%;
+  border-color:rgba(54,217,208,.13);
+  border-style:dotted;
+  animation:hr-orbit-clockwise 29s linear infinite;
+}
+.hir-intro-orbit__ring--inner:before{
+  top:50%;left:-3px;width:6px;height:6px;
+  background:#7df5ef;
+  box-shadow:0 0 9px 3px rgba(125,245,239,.9),0 0 26px 7px rgba(54,217,208,.45);
+}
+.hir-intro-orbit__ring--inner:after{display:none}
+.hir-intro-orbit__satellite{
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:50%;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.72);
+  background:radial-gradient(circle,#fff 0 13%,#ffe5ae 25%,rgba(255,191,94,.5) 48%,transparent 72%);
+  box-shadow:0 0 14px 5px rgba(255,190,104,.34),0 0 34px 10px rgba(255,190,104,.14);
+  transform:translate(-50%,-50%);
+  transform-origin:0 0;
+}
+.hir-intro-orbit__satellite--gold{
+  animation:hr-orbit-satellite-gold 10s linear infinite;
+}
+.hir-intro-orbit__satellite--cyan{
+  width:9px;height:9px;
+  background:radial-gradient(circle,#fff 0 12%,#9bfff7 28%,rgba(54,217,208,.5) 54%,transparent 74%);
+  box-shadow:0 0 12px 4px rgba(125,245,239,.38),0 0 28px 9px rgba(54,217,208,.2);
+  animation:hr-orbit-satellite-cyan 13s linear infinite;
+}
+.hir-intro-mark--safe,.hir-intro-brand--safe{position:relative;z-index:2}
+@keyframes hr-orbit-clockwise{to{transform:rotate(360deg)}}
+@keyframes hr-orbit-counter{to{transform:rotate(-360deg)}}
+@keyframes hr-orbit-satellite-gold{
+  from{transform:rotate(0deg) translateX(min(37vw,365px)) rotate(0deg)}
+  to{transform:rotate(360deg) translateX(min(37vw,365px)) rotate(-360deg)}
+}
+@keyframes hr-orbit-satellite-cyan{
+  from{transform:rotate(180deg) translateX(min(32vw,315px)) rotate(-180deg)}
+  to{transform:rotate(-180deg) translateX(min(32vw,315px)) rotate(180deg)}
+}
+@media(max-width:600px){
+  .hir-intro-orbit--cinematic{width:96vw;top:43%;opacity:.86}
+  .hir-intro-orbit__ring--outer{inset:2%}
+  .hir-intro-orbit__ring--middle{inset:10%}
+  .hir-intro-orbit__ring--inner{inset:19%}
+  @keyframes hr-orbit-satellite-gold{
+    from{transform:rotate(0deg) translateX(44vw) rotate(0deg)}
+    to{transform:rotate(360deg) translateX(44vw) rotate(-360deg)}
+  }
+  @keyframes hr-orbit-satellite-cyan{
+    from{transform:rotate(180deg) translateX(37vw) rotate(-180deg)}
+    to{transform:rotate(-180deg) translateX(37vw) rotate(180deg)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hir-intro-orbit__ring,.hir-intro-orbit__satellite{animation:none!important}
+}
