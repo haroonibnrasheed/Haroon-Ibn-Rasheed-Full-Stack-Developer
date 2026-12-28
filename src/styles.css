@@ -1440,3 +1440,34 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
     animation:none!important;
   }
 }
+
+
+/* Full-screen live coding footage behind the existing HR letter-writing sequence.
+   Source: Pexels free video by Mikhail Nilov (video 7534244). */
+.hir-intro-coding-video{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 52%;
+  opacity:.64;
+  filter:brightness(.48) contrast(1.08) saturate(.9);
+  pointer-events:none;
+  background:#080b14;
+}
+.hir-intro-overlay--safe .hir-intro-coding-video{
+  visibility:visible;
+}
+@media(max-width:650px){
+  .hir-intro-coding-video{
+    object-position:center 50%;
+    opacity:.58;
+    filter:brightness(.43) contrast(1.06) saturate(.88);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hir-intro-coding-video{display:none!important}
+}
