@@ -678,3 +678,160 @@ section.about{
 @media(prefers-reduced-motion:reduce){
   .nav-wrap .hir-light-trail,.nav-wrap .hir-light-trail--glow{animation:none!important;opacity:0!important}
 }
+
+
+/* Mobile-first HIR hero portrait layout.
+   These overrides are intentionally scoped below 761px; desktop styles remain untouched. */
+@media (max-width:760px){
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    max-height:none;
+    padding:0 22px 104px;
+    gap:0;
+    overflow:hidden;
+  }
+  .hero-backdrop{
+    inset:0;
+    background:
+      radial-gradient(ellipse at 50% 22%,rgba(54,217,208,.10),transparent 48%),
+      radial-gradient(ellipse at 78% 12%,rgba(121,87,255,.16),transparent 42%),
+      linear-gradient(180deg,#080b14 0%,#0d1422 52%,#080b14 100%);
+  }
+  .hero-backdrop img{
+    inset:0 0 auto;
+    width:100%;
+    height:clamp(420px,135vw,560px);
+    max-width:100%;
+    object-fit:contain;
+    object-position:center top;
+    transform:none;
+    filter:saturate(.92) contrast(1.035) brightness(.88);
+    background:transparent;
+  }
+  .hero-backdrop:before{
+    background:
+      linear-gradient(180deg,rgba(8,11,20,.04) 0%,rgba(8,11,20,.02) 48%,rgba(8,11,20,.46) 76%,#080b14 100%),
+      linear-gradient(90deg,rgba(8,11,20,.16),transparent 24%,transparent 76%,rgba(8,11,20,.16));
+  }
+  .hero-backdrop:after{
+    background:
+      radial-gradient(ellipse at 50% 18%,transparent 18%,rgba(8,11,20,.10) 76%,rgba(8,11,20,.30) 100%),
+      linear-gradient(180deg,transparent 55%,rgba(8,11,20,.22) 100%);
+    mix-blend-mode:normal;
+  }
+  .hero-copy{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-top:clamp(420px,135vw,560px);
+    padding:0;
+    position:relative;
+    z-index:5;
+  }
+  .hero .eyebrow{
+    font-size:9px;
+    letter-spacing:1.45px;
+    line-height:1.6;
+  }
+  .hero-kicker{
+    margin:25px 0 13px;
+    font-size:9px;
+    letter-spacing:2px;
+    line-height:1.7;
+  }
+  .hero h1{
+    max-width:100%;
+    font-size:clamp(47px,11.8vw,68px);
+    line-height:1.02;
+    letter-spacing:-3.5px;
+    overflow-wrap:normal;
+  }
+  .hero h1 span{display:inline-block}
+  .hero-lead{
+    max-width:100%;
+    margin:21px 0 25px;
+    font-size:14px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+  }
+  .hero-actions{
+    display:flex;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:15px 19px;
+    min-width:0;
+  }
+  .hero-actions .btn{
+    max-width:100%;
+    padding:14px 16px;
+    gap:13px;
+  }
+  .hero-actions .text-link{
+    min-height:46px;
+    flex-wrap:wrap;
+    line-height:1.5;
+  }
+  .hero-foot{
+    position:relative;
+    inset:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px 18px;
+    margin-top:34px;
+    font-size:7px;
+    line-height:1.7;
+    letter-spacing:1px;
+  }
+  .hero-foot span{max-width:100%}
+  .hero-index{
+    right:20px;
+    bottom:20px;
+    left:auto;
+    font-size:9px;
+  }
+  .hero-orbits{
+    inset:0;
+    width:100%;
+    height:clamp(420px,135vw,560px);
+    opacity:.25;
+  }
+  .hero-aurora{inset:-5%;filter:blur(52px);opacity:.2}
+  .hero-aurora--gold{display:none}
+  .hero-spotlight{display:none}
+  .hero-particle-canvas{opacity:.35}
+}
+@media (max-width:420px){
+  .hero{padding-right:18px;padding-left:18px}
+  .hero .eyebrow{letter-spacing:1.15px}
+  .hero-kicker{letter-spacing:1.55px}
+  .hero h1{font-size:clamp(45px,11.5vw,52px);letter-spacing:-2.9px}
+  .hero-lead{font-size:13.5px}
+  .hero-actions{gap:11px 15px}
+  .hero-actions .btn{padding:13px 14px;font-size:11px}
+  .hero-actions .text-link{font-size:11px}
+  .hero-foot{font-size:6.5px}
+}
+@media (max-width:370px){
+  .hero{padding-right:16px;padding-left:16px}
+  .hero h1{font-size:44px;letter-spacing:-2.6px}
+  .hero-kicker{font-size:8px;letter-spacing:1.35px}
+  .hero-actions .btn{gap:9px;padding:12px}
+}
+@media (min-width:651px) and (max-width:760px){
+  .hero{padding-right:34px;padding-left:34px;padding-bottom:112px}
+  .hero-backdrop img{height:min(78vw,620px)}
+  .hero-copy{margin-top:min(78vw,620px)}
+  .hero h1{font-size:clamp(58px,8.2vw,70px);letter-spacing:-4px}
+  .hero-lead{max-width:590px;font-size:15px}
+  .hero-foot{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-backdrop img{transform:none!important;animation:none!important}
+}
