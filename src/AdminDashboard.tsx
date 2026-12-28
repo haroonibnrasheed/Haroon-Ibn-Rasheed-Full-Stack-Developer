@@ -41,9 +41,9 @@ export default function AdminDashboard(){
   setNotice(kind==='image'?'Project thumbnail uploaded. Save the project to publish it.':'Project preview video uploaded. Save the project to publish it.');
  }
  async function moveProject(index:number,direction:-1|1){
-  if(!supabase)return;const targetIndex=index+direction;if(targetIndex<0||targetIndex>=projects.length)return;
+  if(!supabase)return;const client=supabase;const targetIndex=index+direction;if(targetIndex<0||targetIndex>=projects.length)return;
   const next=[...projects];[next[index],next[targetIndex]]=[next[targetIndex],next[index]];setProjects(next);
-  const updates=await Promise.all(next.map((project,i)=>supabase.from('projects').update({sort_order:(i+1)*10,updated_at:new Date().toISOString()}).eq('id',project.id)));
+  const updates=await Promise.all(next.map((project,i)=>client.from('projects').update({sort_order:(i+1)*10,updated_at:new Date().toISOString()}).eq('id',project.id)));
   const failed=updates.find(result=>result.error);setNotice(failed?.error?.message||'Project order updated and published.');await load();
  }
  if(checking)return <div className="admin-screen"><p>Checking administrator access…</p></div>;
