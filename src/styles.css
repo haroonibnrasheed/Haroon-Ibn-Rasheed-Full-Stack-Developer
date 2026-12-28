@@ -919,3 +919,7 @@ section.about{
 @keyframes hir-safe-beam{0%{opacity:0;transform:translateX(-90px) rotate(18deg)}45%{opacity:1}100%{opacity:0;transform:translateX(90px) rotate(18deg)}}
 @keyframes hir-safe-skip-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hir-intro-overlay--safe{animation:none;display:none!important}}
+
+/* Emergency safety: the portfolio must never be covered by a stuck intro layer. */
+.hir-intro-overlay{display:none!important}
+html.hir-intro-active .brand-logo-link{visibility:visible!important}
