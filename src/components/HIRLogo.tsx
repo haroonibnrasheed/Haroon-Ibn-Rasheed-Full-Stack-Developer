@@ -7,31 +7,55 @@ type HIRLogoProps = {
   title?: string;
 };
 
-export default function HIRLogo({variant='navbar',className='',animated=true,title='HIR — Haroon Ibn Rasheed'}:HIRLogoProps){
+export default function HIRLogo({variant='navbar',className='',animated=true,title='HR — Haroon Ibn Rasheed'}:HIRLogoProps){
   const uid=useId().replace(/:/g,'');
-  const compact=variant==='navbar'||variant==='favicon';
   const square=variant==='admin'||variant==='favicon';
-  return <svg className={`hir-logo hir-logo--${variant} ${animated?'is-animated':''} ${className}`} viewBox={square?'0 0 160 160':compact?'0 0 230 112':'0 0 620 210'} role="img" aria-labelledby={`hir-logo-title-${uid}`} xmlns="http://www.w3.org/2000/svg">
-    <title id={`hir-logo-title-${uid}`}>{title}</title>
+  const hPath='M25 28V112 M25 70H95 M95 28V112';
+  const rPath='M139 112V28H175C208 28 208 70 175 70H139 M175 70L213 112';
+  return <svg className={`hir-logo hir-logo--${variant} ${animated?'is-animated':''} ${className}`} viewBox={square?'0 0 160 160':'0 0 240 140'} role="img" aria-labelledby={`hr-logo-title-${uid}`} xmlns="http://www.w3.org/2000/svg">
+    <title id={`hr-logo-title-${uid}`}>{title}</title>
     <defs>
-      <linearGradient id={`hir-metal-${uid}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff"/><stop offset=".24" stopColor="#8af5ed"/><stop offset=".52" stopColor="#e9f7ff"/><stop offset=".76" stopColor="#aebaff"/><stop offset="1" stopColor="#f5d99f"/></linearGradient>
-      <linearGradient id={`hir-depth-${uid}`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffffff"/><stop offset=".38" stopColor="#63eee5"/><stop offset=".72" stopColor="#a7b4ff"/><stop offset="1" stopColor="#f1d39a"/></linearGradient>
-      <linearGradient id={`hir-spectrum-${uid}`}><stop stopColor="#a78bfa"/><stop offset=".52" stopColor="#36e5dc"/><stop offset="1" stopColor="#f2cf8e"/></linearGradient>
-      <filter id={`hir-glow-${uid}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <path id={`hir-letterform-${uid}`} d="M20 24V108 M20 66H76 M76 24V108 M99 24H119 M109 24V108 M145 108V24H178C205 24 205 65 178 65H145 M178 65L207 108" />
+      <linearGradient id={`hr-metal-${uid}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fffdf5"/><stop offset=".25" stopColor="#9ffaf0"/>
+        <stop offset=".52" stopColor="#eefaff"/><stop offset=".77" stopColor="#c6baff"/><stop offset="1" stopColor="#f6d69a"/>
+      </linearGradient>
+      <linearGradient id={`hr-orbit-${uid}`} x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#a78bfa"/><stop offset=".52" stopColor="#36e5dc"/><stop offset="1" stopColor="#f2cf8e"/>
+      </linearGradient>
+      <linearGradient id={`hr-sweep-${uid}`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#fff" stopOpacity="0"/><stop offset=".32" stopColor="#f5d89d" stopOpacity=".22"/>
+        <stop offset=".5" stopColor="#fff" stopOpacity="1"/><stop offset=".68" stopColor="#a9fff6" stopOpacity=".9"/><stop offset="1" stopColor="#fff" stopOpacity="0"/>
+      </linearGradient>
+      <filter id={`hr-glow-${uid}`} x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <clipPath id={`hr-letters-clip-${uid}`}>
+        <path d={hPath} fill="none" stroke="#fff" strokeWidth="18" strokeLinecap="square" strokeLinejoin="round"/>
+        <path d={rPath} fill="none" stroke="#fff" strokeWidth="18" strokeLinecap="square" strokeLinejoin="round"/>
+      </clipPath>
     </defs>
-    {square&&<><rect x="8" y="8" width="144" height="144" rx="28" fill="#0b1120" stroke="#d6ae72" strokeOpacity=".55"/><path d="M18 37H37M123 123H142" stroke={`url(#hir-spectrum-${uid})`} strokeWidth="2" strokeLinecap="round"/></>}
-    <g transform={square?'translate( -4 15) scale(.76) translate(0 0)':compact?'translate(8 4) scale(.96)':'translate(18 14) scale(1.28)'}>
-      <path d="M8 120C52 -5 180 -17 218 65" fill="none" stroke={`url(#hir-spectrum-${uid})`} strokeWidth="1.5" strokeDasharray="5 8" opacity=".65" className="hir-orbit"/>
-      <path d="M7 120C53 160 169 160 218 65" fill="none" stroke="#d6ae72" strokeWidth="1" opacity=".42"/>
-      <use href={`#hir-letterform-${uid}`} transform="translate(0 5)" fill="none" stroke="#080b14" strokeWidth="17" strokeLinejoin="round" strokeLinecap="square"/>
-      <use href={`#hir-letterform-${uid}`} fill="none" stroke="url(#hir-depth-${uid})" strokeWidth="14" strokeLinejoin="round" strokeLinecap="square" className="hir-letter-stroke"/>
-      <path d="M20 24V108 M76 24V108 M109 24V108 M145 108V24H178C205 24 205 65 178 65H145" fill="none" stroke="#fff4d9" strokeWidth="1.2" opacity=".62"/>
-      <path d="M76 66H88L94 60 M119 45H130L136 39 M178 65H191L198 72" fill="none" stroke="#65f4ec" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="hir-circuit"/>
-      <circle cx="94" cy="60" r="3.2" fill="#65f4ec" className="hir-node"/><circle cx="136" cy="39" r="3.2" fill="#a99aff" className="hir-node hir-node--delay"/><circle cx="198" cy="72" r="3.2" fill="#f2cf8e" className="hir-node"/>
-      <path d="M28 18L34 12M200 113L206 119" stroke="#d6ae72" strokeWidth="2" strokeLinecap="round"/>
+    {square&&<rect x="5" y="5" width="150" height="150" rx="28" fill="#0b1120" stroke="#d6ae72" strokeOpacity=".62" strokeWidth="1.8"/>}
+    <g className="hr-lettermark-art" transform={square?'translate(11 43) scale(.73)':'translate(0 0)'}>
+      <path className="hir-orbit" d="M15 120C48 4 180 -7 227 48" fill="none" stroke={`url(#hr-orbit-${uid})`} strokeWidth="1.5" strokeDasharray="4 8" opacity=".6"/>
+      <path d="M18 124C73 145 181 140 228 52" fill="none" stroke="#d6ae72" strokeWidth="1" opacity=".38"/>
+      <g className="hir-letter hir-letter-h">
+        <path d={hPath} fill="none" stroke="#07101d" strokeWidth="21" strokeLinecap="square" strokeLinejoin="round" transform="translate(0 3)"/>
+        <path className="hir-letter-stroke" d={hPath} fill="none" stroke={`url(#hr-metal-${uid})`} strokeWidth="14" strokeLinecap="square" strokeLinejoin="round" filter={`url(#hr-glow-${uid})`}/>
+        <path d="M25 30V110 M95 30V110" fill="none" stroke="#fff8e8" strokeWidth="1.15" opacity=".64"/>
+        <path d="M95 70H108L115 63" fill="none" stroke="#65f4ec" strokeWidth="2.2" strokeLinecap="round" className="hir-circuit"/>
+        <circle cx="115" cy="63" r="2.8" fill="#65f4ec" className="hir-node"/>
+      </g>
+      <g className="hir-letter hir-letter-r">
+        <path d={rPath} fill="none" stroke="#07101d" strokeWidth="21" strokeLinecap="square" strokeLinejoin="round" transform="translate(0 3)"/>
+        <path className="hir-letter-stroke" d={rPath} fill="none" stroke={`url(#hr-metal-${uid})`} strokeWidth="14" strokeLinecap="square" strokeLinejoin="round" filter={`url(#hr-glow-${uid})`}/>
+        <path d="M140 30H175C204 30 204 69 175 69H140" fill="none" stroke="#fff8e8" strokeWidth="1.15" opacity=".64"/>
+        <path d="M175 70H190L198 79" fill="none" stroke="#a99aff" strokeWidth="2.2" strokeLinecap="round" className="hir-circuit"/>
+        <circle cx="198" cy="79" r="2.8" fill="#f2cf8e" className="hir-node hir-node--delay"/>
+      </g>
+      <g className="hir-logo-sweep" clipPath={`url(#hr-letters-clip-${uid})`} aria-hidden="true">
+        <rect className="hir-light-sweep" x="-34" y="12" width="48" height="120" fill={`url(#hr-sweep-${uid})`}/>
+      </g>
+      <path d="M19 22L27 14M215 119L223 127" stroke="#d6ae72" strokeWidth="2" strokeLinecap="round"/>
     </g>
-    {!compact&&!square&&<g fill="#f4f2ed"><text x="315" y="94" fontFamily="Manrope, sans-serif" fontSize="35" fontWeight="800" letterSpacing="3">HAROON IBN RASHEED</text><text x="318" y="126" fill="#d6ae72" fontFamily="DM Mono, monospace" fontSize="13" letterSpacing="4">FULL-STACK DEVELOPER</text><text x="318" y="157" fill="#aeb6c5" fontFamily="DM Sans, sans-serif" fontSize="12">Building Modern Websites, ERP Systems &amp; AI-Powered Applications.</text></g>}
-    {compact&&<text x="0" y="0" opacity="0" aria-hidden="true">HIR</text>}
   </svg>;
 }
