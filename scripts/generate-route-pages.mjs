@@ -141,7 +141,7 @@ const jsonLd = JSON.stringify({
   '@type': 'CollectionPage',
   '@id': projectsUrl + '#page',
   url: projectsUrl,
-  name: 'Selected Projects | Haroon Ibn Rasheed',
+  name: 'Web Development Projects | Haroon Ibn Rasheed Portfolio',
   description: projectsDescription,
   isPartOf: { '@type': 'WebSite', '@id': siteBase + '#website', url: siteBase, name: 'Haroon Ibn Rasheed' },
   mainEntity: {
@@ -180,13 +180,13 @@ const projectsHtml = `<!doctype html>
 <meta name="theme-color" content="#080b14">
 <meta name="author" content="Haroon Ibn Rasheed">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<title>Selected Projects | Haroon Ibn Rasheed</title>
+<title>Web Development Projects | Haroon Ibn Rasheed Portfolio</title>
 <meta name="description" content="${escapeHtml(projectsDescription)}">
 <link rel="canonical" href="${projectsUrl}">
 <link rel="icon" type="image/svg+xml" href="${relativeBase}logos/hir-favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haroon Ibn Rasheed">
-<meta property="og:title" content="Selected Projects | Haroon Ibn Rasheed">
+<meta property="og:title" content="Web Development Projects | Haroon Ibn Rasheed Portfolio">
 <meta property="og:description" content="${escapeHtml(projectsDescription)}">
 <meta property="og:url" content="${projectsUrl}">
 <meta property="og:image" content="${defaultShareImage}">
@@ -221,7 +221,7 @@ h1{max-width:820px;font-size:clamp(44px,7vw,76px);line-height:1.03;letter-spacin
 <main>
 <a class="back" href="${relativeBase}">← Back to HIR Portfolio</a>
 <p class="eyebrow">HAROON IBN RASHEED / SELECTED WORK</p>
-<h1>Selected Projects</h1>
+<h1>Selected Web Development Projects</h1>
 <p class="intro">${escapeHtml(projectsDescription)}</p>
 <section class="project-grid" aria-label="Selected projects">${cards}</section>
 <nav class="footer" aria-label="More portfolio pages">
@@ -243,7 +243,7 @@ const sitemapLoc = '<loc>' + projectsUrl + '</loc>';
 if (!sitemap.includes(sitemapLoc)) {
   sitemap = sitemap.replace(
     '</urlset>',
-    `  <url><loc>${projectsUrl}</loc><lastmod>2026-12-29</lastmod></url>\\n</urlset>`
+    `  <url><loc>${projectsUrl}</loc><lastmod>2026-12-29</lastmod></url>\n</urlset>`
   );
   await writeFile(sitemapPath, sitemap, 'utf8');
 }
