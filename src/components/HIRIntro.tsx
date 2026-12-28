@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import HIRLogo from './HIRLogo';
-import { playHIRIntroSound, type HIRIntroSoundHandle } from './hirIntroSound';
 
 const INTRO_SEEN_KEY = 'hir-digital-ignition-seen';
-const INTRO_DURATION = 4500;
+const INTRO_DURATION = 4704;
 
 function shouldShowIntro() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -29,15 +28,18 @@ const codeLines = [
 
 export default function HIRIntro() {
   const [visible, setVisible] = useState(shouldShowIntro);
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const soundHandle = useRef<HIRIntroSoundHandle | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const finished = useRef(false);
 
   const finish = useCallback(() => {
     if (finished.current) return;
     finished.current = true;
-    soundHandle.current?.stop();
-    soundHandle.current = null;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = '';
+      audioRef.current = null;
+    }
     try {
       window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
     } catch {
@@ -52,6 +54,27 @@ export default function HIRIntro() {
     finished.current = false;
     document.documentElement.classList.add('hir-intro-active');
 
+    const audio = new Audio(import.meta.env.BASE_URL + 'audio/hir-logo-intro.mp3');
+    audio.preload = 'auto';
+    audio.volume = 0.88;
+    audioRef.current = audio;
+
+    const resumeAudio = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key === 'Escape') return;
+      if (event.target instanceof Element && event.target.closest('.hir-ignition-skip')) return;
+      window.removeEventListener('pointerdown', resumeAudio, true);
+      window.removeEventListener('keydown', resumeAudio, true);
+      if (!finished.current) void audio.play().catch(() => undefined);
+    };
+
+    // Attempt immediate playback. If the browser blocks audible autoplay,
+    // retry silently on the visitor's first ordinary interaction (no sound UI).
+    void audio.play().catch(() => {
+      if (finished.current) return;
+      window.addEventListener('pointerdown', resumeAudio, true);
+      window.addEventListener('keydown', resumeAudio, true);
+    });
+
     const timer = window.setTimeout(finish, INTRO_DURATION);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish();
@@ -61,33 +84,15 @@ export default function HIRIntro() {
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('keydown', onKeyDown);
-      soundHandle.current?.stop();
-      soundHandle.current = null;
+      window.removeEventListener('pointerdown', resumeAudio, true);
+      window.removeEventListener('keydown', resumeAudio, true);
+      audio.pause();
+      audio.currentTime = 0;
+      audio.src = '';
+      if (audioRef.current === audio) audioRef.current = null;
       document.documentElement.classList.remove('hir-intro-active');
     };
   }, [visible, finish]);
-
-  const toggleSound = async () => {
-    if (soundEnabled) {
-      soundHandle.current?.stop();
-      soundHandle.current = null;
-      setSoundEnabled(false);
-      return;
-    }
-
-    setSoundEnabled(true);
-    try {
-      const handle = await playHIRIntroSound();
-      if (!handle || finished.current) {
-        handle?.stop();
-        setSoundEnabled(false);
-        return;
-      }
-      soundHandle.current = handle;
-    } catch {
-      setSoundEnabled(false);
-    }
-  };
 
   if (!visible) return null;
 
@@ -126,16 +131,6 @@ export default function HIRIntro() {
       </div>
 
       <div className="hir-ignition-controls">
-        <button
-          className="hir-ignition-sound"
-          type="button"
-          onClick={() => void toggleSound()}
-          aria-pressed={soundEnabled}
-          aria-label={soundEnabled ? 'Turn intro sound off' : 'Turn intro sound on'}
-        >
-          <span className={soundEnabled ? 'hir-ignition-sound-dot is-on' : 'hir-ignition-sound-dot'} />
-          SOUND {soundEnabled ? 'ON' : 'OFF'}
-        </button>
         <button className="hir-ignition-skip" type="button" onClick={finish}>
           SKIP INTRO <span aria-hidden="true">↗</span>
         </button>

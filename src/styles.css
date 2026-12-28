@@ -1679,7 +1679,7 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   background:
     radial-gradient(ellipse at 50% 43%,rgba(35,70,112,.62) 0%,rgba(14,27,49,.88) 38%,rgba(5,11,22,.98) 78%),
     linear-gradient(125deg,#0b172b,#050a15 68%,#10182a);
-  animation:hirIgnitionExit .45s ease 4.05s both;
+  animation:hirIgnitionExit .45s ease 4.254s both;
 }
 .hir-ignition *{box-sizing:border-box}
 .hir-ignition-atmosphere{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
@@ -1865,7 +1865,7 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   gap:9px;
   animation:hirIgnitionControlsIn .45s ease .25s both;
 }
-.hir-ignition-sound,.hir-ignition-skip{
+.hir-ignition-skip{
   display:inline-flex;
   min-height:39px;
   align-items:center;
@@ -1882,7 +1882,7 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   backdrop-filter:blur(12px);
   transition:background .2s,border-color .2s,transform .2s;
 }
-.hir-ignition-sound:hover,.hir-ignition-skip:hover{
+.hir-ignition-skip:hover{
   border-color:#d6ae72;
   background:rgba(214,174,114,.12);
   transform:translateY(-2px);
@@ -1945,7 +1945,7 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   .hir-ignition-logo{width:clamp(210px,66vw,285px)}
   .hir-ignition-signature{margin-top:17px}
   .hir-ignition-controls{right:13px;bottom:max(13px,env(safe-area-inset-bottom));gap:6px}
-  .hir-ignition-sound,.hir-ignition-skip{min-height:37px;padding:0 9px;font-size:8px;letter-spacing:.9px}
+  .hir-ignition-skip{min-height:37px;padding:0 9px;font-size:8px;letter-spacing:.9px}
   .hir-ignition-corner{left:13px;bottom:26px;font-size:7px;letter-spacing:.8px}
 }
 @media(max-width:380px){
