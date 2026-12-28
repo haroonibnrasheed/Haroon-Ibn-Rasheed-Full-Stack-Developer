@@ -57,57 +57,6 @@ export default function HIRIntro(){
     <div className="hir-intro-corner-light hir-intro-corner-light--top-right" aria-hidden="true"/>
     <div className="hir-intro-corner-light hir-intro-corner-light--bottom-left" aria-hidden="true"/>
     <div className="hir-intro-corner-light hir-intro-corner-light--bottom-right" aria-hidden="true"/>
-      <div className="hr-rocket-flight" aria-hidden="true">
-        <svg className="hr-rocket-craft" viewBox="0 0 260 80" role="presentation">
-          <defs>
-            <linearGradient id="hr-rocket-body" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffffff"/>
-              <stop offset=".22" stopColor="#dce6f0"/>
-              <stop offset=".52" stopColor="#8f9eaf"/>
-              <stop offset=".78" stopColor="#e7edf3"/>
-              <stop offset="1" stopColor="#718096"/>
-            </linearGradient>
-            <linearGradient id="hr-rocket-nose" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#dbe4ed"/>
-              <stop offset=".72" stopColor="#ffffff"/>
-              <stop offset="1" stopColor="#aebdca"/>
-            </linearGradient>
-            <linearGradient id="hr-rocket-flame" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#ff6a24" stopOpacity="0"/>
-              <stop offset=".38" stopColor="#ff8d35" stopOpacity=".48"/>
-              <stop offset=".72" stopColor="#fff0c0" stopOpacity=".95"/>
-              <stop offset="1" stopColor="#ffffff"/>
-            </linearGradient>
-            <linearGradient id="hr-rocket-trail" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#ffffff" stopOpacity="0"/>
-              <stop offset=".54" stopColor="#ffb35a" stopOpacity=".16"/>
-              <stop offset="1" stopColor="#fff4d4" stopOpacity=".82"/>
-            </linearGradient>
-            <radialGradient id="hr-rocket-window">
-              <stop offset="0" stopColor="#bffaff"/>
-              <stop offset=".58" stopColor="#3685a8"/>
-              <stop offset="1" stopColor="#101d35"/>
-            </radialGradient>
-            <filter id="hr-rocket-soft-glow" x="-30%" y="-100%" width="160%" height="300%">
-              <feGaussianBlur stdDeviation="5"/>
-            </filter>
-          </defs>
-          <path d="M0 40 C34 25 75 26 116 34 L116 46 C75 54 34 55 0 40Z" fill="url(#hr-rocket-trail)" filter="url(#hr-rocket-soft-glow)"/>
-          <path className="hr-rocket-exhaust" d="M88 40 C58 28 27 31 0 40 C31 49 58 52 88 40Z" fill="url(#hr-rocket-flame)"/>
-          <path d="M103 29 L83 10 L119 25 L132 29Z" fill="#8795a5" stroke="#e7edf3" strokeWidth="1"/>
-          <path d="M103 51 L83 70 L119 55 L132 51Z" fill="#718092" stroke="#c6d0da" strokeWidth="1"/>
-          <path d="M104 28 C137 17 187 18 226 28 L252 40 L226 52 C187 62 137 63 104 52Z" fill="url(#hr-rocket-body)" stroke="#f7fbff" strokeWidth="1.15"/>
-          <path d="M202 24 C222 27 239 33 252 40 C239 47 222 53 202 56Z" fill="url(#hr-rocket-nose)"/>
-          <path d="M109 31 C141 22 181 23 211 30" fill="none" stroke="#ffffff" strokeOpacity=".88" strokeWidth="2"/>
-          <path d="M110 49 C148 58 186 57 214 50" fill="none" stroke="#526274" strokeOpacity=".48" strokeWidth="1.5"/>
-          <path d="M123 28 L123 52 M132 25 L132 55" stroke="#66788a" strokeOpacity=".65" strokeWidth="1.2"/>
-          <circle cx="154" cy="34" r="4.3" fill="url(#hr-rocket-window)" stroke="#ffffff" strokeWidth="1.2"/>
-          <circle cx="170" cy="32.5" r="3.2" fill="url(#hr-rocket-window)" stroke="#ffffff" strokeWidth="1"/>
-          <path d="M99 34 L88 34 L88 46 L99 46Z" fill="#27384a"/>
-          <path d="M89 35 L77 40 L89 45Z" fill="#c5d0db"/>
-          <path d="M107 39 H222" stroke="#ffffff" strokeOpacity=".32" strokeWidth=".8"/>
-        </svg>
-      </div>
     <div className="hir-intro-stage hir-intro-stage--safe">
       <div className="hir-intro-orbit hir-intro-orbit--cinematic" aria-hidden="true">
         <span className="hir-intro-orbit__ring hir-intro-orbit__ring--outer"/>
@@ -118,6 +67,53 @@ export default function HIRIntro(){
       </div>
       <div className="hir-intro-mark hir-intro-mark--safe">
         <HIRLogo variant="navbar" animated={false} title="HR — Haroon Ibn Rasheed"/>
+        <div className="hr-writing-overlay" aria-hidden="true">
+          <svg viewBox="0 0 240 140" preserveAspectRatio="none" role="presentation">
+            <defs>
+              <linearGradient id="hr-write-metal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#fffdf5"/>
+                <stop offset=".25" stopColor="#9ffaf0"/>
+                <stop offset=".52" stopColor="#eefaff"/>
+                <stop offset=".77" stopColor="#c6baff"/>
+                <stop offset="1" stopColor="#f6d69a"/>
+              </linearGradient>
+              <linearGradient id="hr-write-engine" x1="1" y1=".5" x2="0" y2=".5">
+                <stop offset="0" stopColor="#ffffff"/>
+                <stop offset=".3" stopColor="#fff0c0"/>
+                <stop offset=".68" stopColor="#ff9b43" stopOpacity=".88"/>
+                <stop offset="1" stopColor="#ff6a24" stopOpacity="0"/>
+              </linearGradient>
+              <radialGradient id="hr-write-window">
+                <stop offset="0" stopColor="#bffaff"/>
+                <stop offset=".58" stopColor="#3685a8"/>
+                <stop offset="1" stopColor="#101d35"/>
+              </radialGradient>
+              <filter id="hr-write-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g className="hr-write-lines" fill="none" stroke="url(#hr-write-metal)" strokeWidth="14" strokeLinecap="square" strokeLinejoin="round" filter="url(#hr-write-glow)">
+              <path className="hr-write-path hr-write-h-one" d="M25 28V112"/>
+              <path className="hr-write-path hr-write-h-cross" d="M25 70H95"/>
+              <path className="hr-write-path hr-write-h-two" d="M95 28V112"/>
+              <path className="hr-write-path hr-write-r-one" d="M139 112V28"/>
+              <path className="hr-write-path hr-write-r-bowl" d="M139 28H175C208 28 208 70 175 70H139"/>
+              <path className="hr-write-path hr-write-r-leg" d="M175 70L213 112"/>
+            </g>
+            <g className="hr-writing-rocket">
+              <path d="M-17 0C-29 -5 -38 -4 -48 0C-37 4 -28 5 -17 0Z" fill="url(#hr-write-engine)" className="hr-writing-engine"/>
+              <path d="M-15 -3L-25 -10L-6 -6L-2 -3Z" fill="#8795a5" stroke="#e7edf3" strokeWidth=".8"/>
+              <path d="M-15 3L-25 10L-6 6L-2 3Z" fill="#718092" stroke="#c6d0da" strokeWidth=".8"/>
+              <path d="M-17 0C-9 -6 10 -6 23 0C10 6 -9 6 -17 0Z" fill="url(#hr-write-metal)" stroke="#f7fbff" strokeWidth=".8"/>
+              <path d="M14 -3L28 0L14 3Z" fill="#f5f7fa" stroke="#cbd5df" strokeWidth=".6"/>
+              <path d="M-11 -2.8C-2 -6 8 -5 17 -2" fill="none" stroke="#ffffff" strokeOpacity=".85" strokeWidth=".8"/>
+              <circle cx="1" cy="-1.2" r="1.8" fill="url(#hr-write-window)" stroke="#ffffff" strokeWidth=".55"/>
+              <path d="M-12 0H17" stroke="#718092" strokeOpacity=".48" strokeWidth=".5"/>
+              <animateMotion path="M25 28L25 112C25 96 25 82 25 70L95 70C95 55 95 40 95 28L95 112C109 112 124 112 139 112L139 28L175 28C208 28 208 70 175 70L139 70C153 70 164 70 175 70L213 112" begin="2.68s" dur="4.95s" rotate="auto" fill="freeze" calcMode="paced"/>
+            </g>
+          </svg>
+        </div>
       </div>
       <div className="hir-intro-particle-burst"/>
       <div className="hir-intro-beam"/>
