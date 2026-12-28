@@ -1365,57 +1365,78 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
 
 
 
-/* Realistic space-launch pass: one metallic spacecraft crosses HR diagonally. */
-.hr-rocket-flight{
-  position:absolute;
-  z-index:12;
-  top:0;
-  left:0;
-  width:clamp(190px,25vw,310px);
-  aspect-ratio:260/80;
+
+
+/* Rocket-led HR lettering: the metallic mark is traced stroke by stroke. */
+.hir-intro-mark--safe .hir-letter-h,
+.hir-intro-mark--safe .hir-letter-r{
   opacity:0;
-  pointer-events:none;
-  transform-origin:50% 50%;
-  filter:drop-shadow(0 3px 7px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,174,90,.18));
-  animation:hr-rocket-cross-screen 2.8s cubic-bezier(.22,.62,.28,1) 3.65s both;
+  transform:none!important;
+  animation:hr-written-logo-reveal .3s ease 7.52s forwards!important;
 }
-.hr-rocket-craft{
+@keyframes hr-written-logo-reveal{
+  from{opacity:0}
+  to{opacity:1}
+}
+.hr-writing-overlay{
+  position:absolute;
+  z-index:6;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  opacity:1;
+  animation:hr-writing-finish .28s ease 7.62s forwards;
+}
+.hr-writing-overlay>svg{
   display:block;
   width:100%;
   height:100%;
   overflow:visible;
 }
-.hr-rocket-exhaust{
-  transform-origin:100% 50%;
-  animation:hr-rocket-engine  .16s ease-in-out 3.65s infinite alternate;
+.hr-write-path{
+  stroke-dasharray:360;
+  stroke-dashoffset:360;
+  animation-name:hr-write-letter-stroke;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
 }
-@keyframes hr-rocket-cross-screen{
-  0%{
-    opacity:0;
-    transform:translate3d(-28vw,112vh,0) rotate(-42deg) scale(.72);
-    filter:blur(2px) brightness(.78) drop-shadow(0 0 5px rgba(255,166,82,.18));
-  }
-  7%{
-    opacity:1;
-    filter:blur(.4px) brightness(1.08) drop-shadow(0 0 16px rgba(255,180,100,.52));
-  }
-  78%{
-    opacity:1;
-    filter:blur(0) brightness(1.12) drop-shadow(0 0 21px rgba(255,185,105,.56));
-  }
-  100%{
-    opacity:0;
-    transform:translate3d(125vw,-28vh,0) rotate(-42deg) scale(1.04);
-    filter:blur(2px) brightness(1.22) drop-shadow(0 0 9px rgba(255,180,100,.18));
-  }
+.hr-write-h-one{animation-duration:.60s;animation-delay:2.68s}
+.hr-write-h-cross{animation-duration:.50s;animation-delay:3.58s}
+.hr-write-h-two{animation-duration:.60s;animation-delay:4.38s}
+.hr-write-r-one{animation-duration:.60s;animation-delay:5.29s}
+.hr-write-r-bowl{animation-duration:.94s;animation-delay:6.15s}
+.hr-write-r-leg{animation-duration:.40s;animation-delay:7.09s}
+@keyframes hr-write-letter-stroke{
+  from{stroke-dashoffset:360}
+  to{stroke-dashoffset:0}
 }
-@keyframes hr-rocket-engine{
-  from{transform:scaleX(.82) scaleY(.78);opacity:.78}
-  to{transform:scaleX(1.12) scaleY(1.13);opacity:1}
+.hr-writing-rocket{
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.75)) drop-shadow(0 0 8px rgba(255,190,104,.56));
 }
-@media(max-width:650px){
-  .hr-rocket-flight{width:clamp(150px,42vw,220px)}
+.hr-writing-engine{
+  transform-box:fill-box;
+  transform-origin:right center;
+  animation:hr-writing-engine-flicker .13s ease-in-out 2.68s infinite alternate;
+}
+@keyframes hr-writing-engine-flicker{
+  from{opacity:.72;transform:scaleX(.82) scaleY(.82)}
+  to{opacity:1;transform:scaleX(1.16) scaleY(1.14)}
+}
+@keyframes hr-writing-finish{
+  to{opacity:0}
+}
+@media(max-width:600px){
+  .hr-writing-overlay{inset:0}
+  .hr-write-path{stroke-width:14}
+  .hr-writing-rocket{filter:drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 6px rgba(255,190,104,.46))}
 }
 @media(prefers-reduced-motion:reduce){
-  .hr-rocket-flight,.hr-rocket-exhaust{animation:none!important;display:none!important}
+  .hr-writing-overlay{display:none!important}
+  .hir-intro-mark--safe .hir-letter-h,
+  .hir-intro-mark--safe .hir-letter-r{
+    opacity:1!important;
+    transform:none!important;
+    animation:none!important;
+  }
 }
