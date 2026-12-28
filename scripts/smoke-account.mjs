@@ -28,7 +28,8 @@ try {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     const footerAccount = page.locator('.footer-account-link');
     await footerAccount.waitFor({ state: 'attached', timeout: 15000 });
-    if (!await footerAccount.getAttribute('href')?.endsWith('/account')) {
+    const footerHref = await footerAccount.getAttribute('href');
+    if (!footerHref?.endsWith('/account')) {
       throw new Error(`${viewport.name}: footer account link does not point to /account`);
     }
     if (pageErrors.length) throw new Error(`${viewport.name}: ${pageErrors.join('; ')}`);
