@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database, Layers3, Sparkles, Workflow, Gamepad2, Globe2, MessageCircle, Users, CalendarDays, Palette } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
@@ -22,7 +20,6 @@ const categories = ['All','Websites','ERP Systems','CRM Systems','SaaS Platforms
 const serviceIcons=[Globe2,Code2,Database,Layers3,Sparkles,Gamepad2,CalendarDays,Workflow];
 const skillIcons=[Code2,Layers3,Database,Sparkles,Gamepad2,Palette,Workflow];
 export function PublicPortfolio(){
-  const reduceMotion = useReducedMotion();
   const [menuOpen,setMenuOpen]=useState(false);
   const [filter,setFilter]=useState('All');
   const [search,setSearch]=useState('');
@@ -40,45 +37,9 @@ export function PublicPortfolio(){
   useEffect(()=>{ if(!supabase)return; supabase.from('projects').select('*').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false}).then(({data,error})=>{if(!error&&data)setProjects(data)}); },[]);
   const visibleProjects=useMemo(()=>projects.filter(p=>(filter==='All'||p.category===filter)&&[p.title,p.description,p.category].join(' ').toLowerCase().includes(search.toLowerCase())),[projects,filter,search]);
   useEffect(()=>{if(!visibleProjects.length){setActivePreviewId(null);return;}if(!activePreviewId||!visibleProjects.some(p=>p.id===activePreviewId))setActivePreviewId(visibleProjects[0].id);},[visibleProjects,activePreviewId]);
-  const reveal=reduceMotion?{}:{initial:{opacity:0,y:28},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.18},transition:{duration:.65,ease:'easeOut' as const}};
+  // Keep content visible by default; decorative entrance animations are intentionally disabled during recovery.
+  const reveal={};
   async function submit(e:React.FormEvent){e.preventDefault();setNotice('');if(!supabase){setNotice('Contact form is temporarily unavailable. The site owner must configure the Supabase connection to receive messages.');return;}setSending(true);const {error}=await supabase.from('contact_messages').insert({...form});setSending(false);if(error){setNotice('Your message could not be sent right now. Please try the email link.');return;}setForm({name:'',email:'',subject:'',project_type:'',budget:'',message:''});setNotice('Thank you — your message has been sent.');}
-  useEffect(()=>{
-    if(reduceMotion)return;
-    gsap.registerPlugin(ScrollTrigger);
-    const cleanups:Array<()=>void>=[];
-    const ctx=gsap.context(()=>{
-      const intro=gsap.timeline({defaults:{ease:'power3.out'}});
-      intro.fromTo('.hero .eyebrow',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.65})
-        .fromTo('.hero-kicker',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.62},'-=.38')
-        .fromTo('.hero h1',{autoAlpha:0,y:28,filter:'blur(0px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.9},'-=.34')
-        .fromTo('.hero-lead',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.7},'-=.48')
-        .fromTo('.hero-actions > *',{autoAlpha:0,y:15},{autoAlpha:1,y:0,duration:.55,stagger:.12},'-=.4')
-        .fromTo('.hero-foot',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.6},'-=.22');
-      gsap.to('.hero-backdrop img',{yPercent:5,scale:1.105,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-      gsap.to('.hero-aurora--violet',{xPercent:9,yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-      gsap.to('.hero-aurora--cyan',{xPercent:-7,yPercent:9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-      gsap.to('.hero-copy',{y:-38,autoAlpha:.72,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 35%',scrub:1}});
-      gsap.fromTo('.ticker',{autoAlpha:.65,y:22},{autoAlpha:1,y:0,ease:'none',scrollTrigger:{trigger:'.ticker',start:'top 94%',end:'top 65%',scrub:1}});
-      const reveal=(selector: string,from: gsap.TweenVars = {})=>gsap.fromTo(selector,{autoAlpha:0,y:30,...from},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:selector,start:'top 86%',once:true}});
-      reveal('.about-content',{x:34,y:18});reveal('.about-capability',{y:22,scale:.98});
-      gsap.fromTo('.about-portrait-frame',{clipPath:'inset(0 100% 0 0)',scale:1.045},{clipPath:'inset(0 0% 0 0)',scale:1,duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:'.about',start:'top 76%',once:true}});
-      reveal('.about-title',{y:24});reveal('.about-actions > *',{y:14});
-      reveal('.services-section .section-heading',{y:26});reveal('.service-card',{y:38,rotateX:4,scale:.97});reveal('.journey-milestone',{y:34,scale:.98});
-      gsap.to('.about-portrait img',{y:-18,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:1}});
-      reveal('.skills-section .section-heading');reveal('.skill-card',{y:26,rotateX:3});reveal('.project-heading');reveal('.project-card',{y:34,scale:.98});
-      reveal('.journey-inner .section-heading',{x:-25});reveal('.journey-copy',{x:25});reveal('.contact-top');
-      reveal('.contact-form > *',{y:18});reveal('.contact-aside > *',{x:20});
-      gsap.fromTo('.timeline-line',{scaleY:0,transformOrigin:'top center'},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.journey-copy',start:'top 72%',end:'bottom 55%',scrub:1}});
-      gsap.fromTo('.timeline-line span',{scale:.65,autoAlpha:.5},{scale:1,autoAlpha:1,scrollTrigger:{trigger:'.journey-copy',start:'top 70%',end:'bottom 50%',scrub:1}});
-      gsap.to('.scroll-progress span',{scaleX:1,ease:'none',transformOrigin:'left center',scrollTrigger:{trigger:document.documentElement,start:'top top',end:'bottom bottom',scrub:.2}});
-      gsap.utils.toArray('.project-card').forEach((node:any)=>{const el=node as HTMLElement;const move=(e:MouseEvent)=>{const r=el.getBoundingClientRect();gsap.to(el,{rotateY:((e.clientX-r.left)/r.width-.5)*3,rotateX:-((e.clientY-r.top)/r.height-.5)*3,transformPerspective:900,duration:.35,ease:'power2.out'});};const reset=()=>gsap.to(el,{rotateX:0,rotateY:0,duration:.5,ease:'power3.out'});el.addEventListener('mousemove',move);el.addEventListener('mouseleave',reset);ctx.add(()=>{el.removeEventListener('mousemove',move);el.removeEventListener('mouseleave',reset);});});
-    });
-    const ambient=document.querySelector('.ambient-light') as HTMLElement|null;
-    const onPointer=(e:PointerEvent)=>{if(ambient)gsap.to(ambient,{x:e.clientX,y:e.clientY,duration:.7,ease:'power2.out',overwrite:true});};
-    if(window.matchMedia('(pointer:fine)').matches)window.addEventListener('pointermove',onPointer,{passive:true});
-    return()=>{window.removeEventListener('pointermove',onPointer);cleanups.forEach(cleanup=>cleanup());ctx.revert();};
-  },[reduceMotion,projects.length]);
-  useEffect(()=>{if(reduceMotion)return;gsap.fromTo('.project-card',{autoAlpha:0,y:18,scale:.99},{autoAlpha:1,y:0,scale:1,duration:.42,stagger:.055,ease:'power2.out',overwrite:true});},[filter,search,visibleProjects.length,reduceMotion]);
   const about=portfolioContent.about||defaultPortfolioContent.about;
   const visible=(id:string)=>portfolioContent.visibility?.[id]!==false;
   const order=(id:string)=>portfolioContent.sectionOrder?.[id]??defaultPortfolioContent.sectionOrder[id]??50;
