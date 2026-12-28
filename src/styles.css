@@ -1318,3 +1318,46 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .hir-intro-orbit__ring,.hir-intro-orbit__satellite{animation:none!important}
 }
+
+
+/* Orbiting beacons follow the circular tracks instead of drifting off-center. */
+.hir-intro-orbit__satellite{
+  left:0;top:0;right:0;bottom:0;
+  width:auto;height:auto;
+  border:1px dashed rgba(255,226,177,.19);
+  border-radius:50%;
+  background:none;
+  box-shadow:none;
+  transform:none;
+  transform-origin:center;
+}
+.hir-intro-orbit__satellite:before{
+  content:"";
+  position:absolute;
+  left:50%;top:-5px;
+  width:10px;height:10px;
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(circle,#fff 0 15%,#ffe8bd 35%,rgba(255,190,104,.45) 63%,transparent 76%);
+  box-shadow:0 0 12px 4px rgba(255,218,158,.55),0 0 30px 9px rgba(255,175,86,.25);
+}
+.hir-intro-orbit__satellite--gold{
+  inset:4%;
+  animation:hr-orbit-clockwise 10s linear infinite;
+}
+.hir-intro-orbit__satellite--cyan{
+  inset:12%;
+  border-color:rgba(125,245,239,.19);
+  animation:hr-orbit-counter 13s linear infinite;
+}
+.hir-intro-orbit__satellite--cyan:before{
+  top:auto;bottom:-4px;
+  width:8px;height:8px;
+  background:radial-gradient(circle,#fff 0 13%,#9bfff7 32%,rgba(54,217,208,.48) 62%,transparent 76%);
+  box-shadow:0 0 12px 4px rgba(125,245,239,.58),0 0 30px 9px rgba(54,217,208,.28);
+}
+@media(max-width:600px){
+  .hir-intro-orbit__satellite--gold{inset:4%}
+  .hir-intro-orbit__satellite--cyan{inset:12%}
+}
