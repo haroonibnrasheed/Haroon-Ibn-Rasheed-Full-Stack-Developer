@@ -34,3 +34,4 @@ jobs:
           cat /tmp/hir-preview.log
           exit 1
       - run: node scripts/smoke-intro.mjs
+      - run: node scripts/smoke-account.mjs
