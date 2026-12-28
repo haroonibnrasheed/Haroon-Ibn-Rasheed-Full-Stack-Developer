@@ -215,7 +215,7 @@ export default function AccountPage() {
             <h1 id="account-heading">You’re signed in.</h1>
             <p className="account-description">Your HIR account is active. You can safely sign out from this device at any time.</p>
             <div className="account-signed-user"><UserRound size={18}/><span>{session.user.email}</span><CheckCircle2 size={16}/></div>
-            {isAdmin && <a className="account-primary account-admin-link" href={`${import.meta.env.BASE_URL}admin`}>Open Admin Dashboard <ArrowUpRight size={16}/></a>}
+            {isAdmin && <a className="account-primary account-admin-link" href={`${import.meta.env.BASE_URL}admin/`}>Open Admin Dashboard <ArrowUpRight size={16}/></a>}
             {!isAdmin && <p className="account-security-note"><ShieldCheck size={15}/> Public account access does not automatically grant private administrator permissions.</p>}
             {feedback && <p className={`account-feedback account-feedback--${feedback.kind}`} role="status">{feedback.message}</p>}
             <button className="account-secondary" type="button" disabled={busy} onClick={handleSignOut}>{busy ? 'Signing out…' : 'Sign out'}</button>
