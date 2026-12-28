@@ -639,3 +639,42 @@ section.about{
     width:calc(100% - 38px);
   }
 }
+
+/* Expressive HIR wordmark with a recurring aircraft-like light trail. */
+.nav-wrap .hir-navbar-wordmark{overflow:visible}
+.nav-wrap .hir-wordmark-letters{
+  transform:skewX(-7deg);
+  transform-origin:50% 50%;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));
+}
+.nav-wrap .hir-light-trail{
+  fill:none;
+  stroke:url(#hir-trail-gradient);
+  stroke-width:2.6;
+  stroke-linecap:round;
+  stroke-dasharray:82 330;
+  stroke-dashoffset:412;
+  opacity:0;
+  animation:hir-navbar-light-pass 2s cubic-bezier(.42,0,.58,1) infinite;
+  pointer-events:none;
+}
+.nav-wrap .hir-light-trail--glow{
+  stroke-width:7;
+  opacity:0;
+  animation:hir-navbar-light-glow 2s cubic-bezier(.42,0,.58,1) infinite;
+}
+@keyframes hir-navbar-light-pass{
+  0%,5%{stroke-dashoffset:412;opacity:0}
+  13%{opacity:.95}
+  72%{opacity:.82}
+  91%,100%{stroke-dashoffset:-412;opacity:0}
+}
+@keyframes hir-navbar-light-glow{
+  0%,5%{stroke-dashoffset:412;opacity:0}
+  14%{opacity:.72}
+  68%{opacity:.5}
+  91%,100%{stroke-dashoffset:-412;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-wrap .hir-light-trail,.nav-wrap .hir-light-trail--glow{animation:none!important;opacity:0!important}
+}
