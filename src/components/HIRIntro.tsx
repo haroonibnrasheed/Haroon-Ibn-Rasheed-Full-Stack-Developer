@@ -80,17 +80,6 @@ export default function HIRIntro(){
                 <stop offset=".77" stopColor="#c6baff"/>
                 <stop offset="1" stopColor="#f6d69a"/>
               </linearGradient>
-              <linearGradient id="hr-write-engine" x1="1" y1=".5" x2="0" y2=".5">
-                <stop offset="0" stopColor="#ffffff"/>
-                <stop offset=".3" stopColor="#fff0c0"/>
-                <stop offset=".68" stopColor="#ff9b43" stopOpacity=".88"/>
-                <stop offset="1" stopColor="#ff6a24" stopOpacity="0"/>
-              </linearGradient>
-              <radialGradient id="hr-write-window">
-                <stop offset="0" stopColor="#bffaff"/>
-                <stop offset=".58" stopColor="#3685a8"/>
-                <stop offset="1" stopColor="#101d35"/>
-              </radialGradient>
               <filter id="hr-write-glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="2.2" result="blur"/>
                 <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -103,17 +92,6 @@ export default function HIRIntro(){
               <path className="hr-write-path hr-write-r-one" d="M139 112V28"/>
               <path className="hr-write-path hr-write-r-bowl" d="M139 28H175C208 28 208 70 175 70H139"/>
               <path className="hr-write-path hr-write-r-leg" d="M175 70L213 112"/>
-            </g>
-            <g className="hr-writing-rocket">
-              <path d="M-17 0C-29 -5 -38 -4 -48 0C-37 4 -28 5 -17 0Z" fill="url(#hr-write-engine)" className="hr-writing-engine"/>
-              <path d="M-15 -3L-25 -10L-6 -6L-2 -3Z" fill="#8795a5" stroke="#e7edf3" strokeWidth=".8"/>
-              <path d="M-15 3L-25 10L-6 6L-2 3Z" fill="#718092" stroke="#c6d0da" strokeWidth=".8"/>
-              <path d="M-17 0C-9 -6 10 -6 23 0C10 6 -9 6 -17 0Z" fill="url(#hr-write-metal)" stroke="#f7fbff" strokeWidth=".8"/>
-              <path d="M14 -3L28 0L14 3Z" fill="#f5f7fa" stroke="#cbd5df" strokeWidth=".6"/>
-              <path d="M-11 -2.8C-2 -6 8 -5 17 -2" fill="none" stroke="#ffffff" strokeOpacity=".85" strokeWidth=".8"/>
-              <circle cx="1" cy="-1.2" r="1.8" fill="url(#hr-write-window)" stroke="#ffffff" strokeWidth=".55"/>
-              <path d="M-12 0H17" stroke="#718092" strokeOpacity=".48" strokeWidth=".5"/>
-              <animateMotion path="M25 28L25 112C25 96 25 82 25 70L95 70C95 55 95 40 95 28L95 112C109 112 124 112 139 112L139 28L175 28C208 28 208 70 175 70L139 70C153 70 164 70 175 70L213 112" begin="2.68s" dur="4.95s" rotate="auto" fill="freeze" calcMode="paced"/>
             </g>
           </svg>
         </div>
