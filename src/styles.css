@@ -1411,25 +1411,12 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   from{stroke-dashoffset:360}
   to{stroke-dashoffset:0}
 }
-.hr-writing-rocket{
-  filter:drop-shadow(0 0 3px rgba(255,255,255,.75)) drop-shadow(0 0 8px rgba(255,190,104,.56));
-}
-.hr-writing-engine{
-  transform-box:fill-box;
-  transform-origin:right center;
-  animation:hr-writing-engine-flicker .13s ease-in-out 2.68s infinite alternate;
-}
-@keyframes hr-writing-engine-flicker{
-  from{opacity:.72;transform:scaleX(.82) scaleY(.82)}
-  to{opacity:1;transform:scaleX(1.16) scaleY(1.14)}
-}
 @keyframes hr-writing-finish{
   to{opacity:0}
 }
 @media(max-width:600px){
   .hr-writing-overlay{inset:0}
   .hr-write-path{stroke-width:14}
-  .hr-writing-rocket{filter:drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 6px rgba(255,190,104,.46))}
 }
 @media(prefers-reduced-motion:reduce){
   .hr-writing-overlay{display:none!important}
@@ -1442,8 +1429,7 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
 }
 
 
-/* Full-screen live coding footage behind the existing HR letter-writing sequence.
-   Source: Pexels free video by Mikhail Nilov (video 7534244). */
+/* Clear, full-screen coding footage. Keep the camera frame fixed: no zoom, shake, or transforms. */
 .hir-intro-coding-video{
   position:absolute;
   z-index:0;
@@ -1452,9 +1438,12 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 52%;
-  opacity:.64;
-  filter:brightness(.48) contrast(1.08) saturate(.9);
+  object-position:center center;
+  opacity:.96;
+  filter:none!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
   pointer-events:none;
   background:#080b14;
 }
@@ -1463,9 +1452,8 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
 }
 @media(max-width:650px){
   .hir-intro-coding-video{
-    object-position:center 50%;
-    opacity:.58;
-    filter:brightness(.43) contrast(1.06) saturate(.88);
+    object-position:center center;
+    opacity:.94;
   }
 }
 @media(prefers-reduced-motion:reduce){
