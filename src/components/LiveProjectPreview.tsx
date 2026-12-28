@@ -38,6 +38,7 @@ export default function LiveProjectPreview({project,active,onActivate}:{project:
   },[viewport]);
   const shouldLoad=Boolean(active&&inView&&project.live_demo_url);
   useEffect(()=>{setFrameState(shouldLoad?'loading':'idle');},[shouldLoad,attempt]);
+  useEffect(()=>{if(!shouldLoad||frameState!=='loading')return;const timeout=window.setTimeout(()=>setFrameState('error'),15000);return()=>window.clearTimeout(timeout);},[shouldLoad,frameState,attempt]);
   return <div className={'live-showcase '+(active?'is-selected':'')} ref={stageRef}>
     <div className="browser-chrome">
       <div className="browser-lights"><i/><i/><i/></div>
