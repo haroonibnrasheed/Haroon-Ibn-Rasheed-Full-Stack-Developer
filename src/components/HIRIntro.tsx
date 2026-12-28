@@ -53,6 +53,10 @@ export default function HIRIntro(){
     <div className="hir-intro-energy hir-intro-energy--cyan"/>
     <div className="hir-intro-energy hir-intro-energy--gold"/>
     <div className="hir-intro-wave"/>
+    <div className="hir-intro-corner-light hir-intro-corner-light--top-left" aria-hidden="true"/>
+    <div className="hir-intro-corner-light hir-intro-corner-light--top-right" aria-hidden="true"/>
+    <div className="hir-intro-corner-light hir-intro-corner-light--bottom-left" aria-hidden="true"/>
+    <div className="hir-intro-corner-light hir-intro-corner-light--bottom-right" aria-hidden="true"/>
     <div className="hir-intro-stage hir-intro-stage--safe">
       <div className="hir-intro-mark hir-intro-mark--safe"><HIRLogo variant="navbar" animated={false} title="HIR — Haroon Ibn Rasheed"/></div>
       <div className="hir-intro-particle-burst"/>
