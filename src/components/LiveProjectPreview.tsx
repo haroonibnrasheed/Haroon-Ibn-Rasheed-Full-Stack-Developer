@@ -36,7 +36,8 @@ export default function LiveProjectPreview({project,active,onActivate}:{project:
     const observer=new ResizeObserver(update);observer.observe(node);
     return()=>observer.disconnect();
   },[viewport]);
-  const shouldLoad=Boolean(active&&inView&&project.live_demo_url);
+  // Load each real website as its card approaches the viewport; selection is only a highlight.
+  const shouldLoad=Boolean(inView&&project.live_demo_url);
   useEffect(()=>{setFrameState(shouldLoad?'loading':'idle');},[shouldLoad,attempt]);
   useEffect(()=>{if(!shouldLoad||frameState!=='loading')return;const timeout=window.setTimeout(()=>setFrameState('error'),15000);return()=>window.clearTimeout(timeout);},[shouldLoad,frameState,attempt]);
   return <div className={'live-showcase '+(active?'is-selected':'')} ref={stageRef}>
@@ -46,14 +47,14 @@ export default function LiveProjectPreview({project,active,onActivate}:{project:
       <span className={'preview-status '+(frameState==='loaded'?'is-live':'')}>{frameState==='loaded'?'LIVE':frameState==='loading'?'LOADING':'WEB PREVIEW'}</span>
     </div>
     <div className={'live-preview-stage '+(viewport===390?'mobile':'desktop')} data-state={frameState}>
-      {shouldLoad&&frameState!=='error'&&<iframe key={(project.live_demo_url||'')+'-'+attempt} title={project.title+' live website preview'} src={project.live_demo_url||undefined} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen" onLoad={()=>setFrameState('loaded')} onError={()=>setFrameState('error')} style={{width:viewport,height:frameHeight,transform:'scale('+scale+')'}}/>}
+      {shouldLoad&&frameState!=='error'&&<iframe key={(project.live_demo_url||'')+'-'+attempt} title={project.title+' live website preview'} src={project.live_demo_url||undefined} loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen" onLoad={()=>setFrameState('loaded')} onError={()=>setFrameState('error')} style={{width:viewport,height:frameHeight,transform:'scale('+scale+')'}}/>}
       {shouldLoad&&frameState==='loading'&&<div className="preview-loading"><span className="preview-spinner"/><b>Opening the real website</b><small>Connecting to the original project…</small></div>}
       {(!shouldLoad||frameState==='error')&&project.preview_video_url&&frameState==='error'&&<video className="preview-fallback-video" src={project.preview_video_url} poster={project.thumbnail_url||undefined} autoPlay muted loop playsInline controls/>}
       {(!shouldLoad||frameState==='error')&&!(frameState==='error'&&project.preview_video_url)&&<div className="preview-fallback">
         {project.thumbnail_url?<img src={project.thumbnail_url} alt={project.title+' preview thumbnail'} loading="lazy"/>:<div className="preview-fallback-art"><span>HIR / LIVE PROJECT</span><Globe2 size={38}/><b>{project.title}</b></div>}
-        <div className="preview-fallback-overlay"><span>{frameState==='error'?'EMBEDDING UNAVAILABLE':'REAL WEBSITE PREVIEW'}</span><small>{frameState==='error'?'This website could not be displayed in the embedded window.':'Select Live Preview to load the original website here.'}</small>{frameState==='error'&&<button type="button" onClick={()=>{setAttempt(value=>value+1);onActivate();}}><RefreshCw size={14}/> Retry preview</button>}</div>
+        <div className="preview-fallback-overlay"><span>{frameState==='error'?'EMBEDDING UNAVAILABLE':'REAL WEBSITE PREVIEW'}</span><small>{frameState==='error'?'The original website did not open inside this preview. You can still open it directly.':'This website preview will open automatically when the card comes into view.'}</small>{frameState==='error'&&<><a className="preview-direct-link" href={project.live_demo_url||'#'} target="_blank" rel="noopener noreferrer">Open original website <ArrowUpRight size={14}/></a><button type="button" onClick={()=>{setAttempt(value=>value+1);onActivate();}}><RefreshCw size={14}/> Retry preview</button></>}</div>
       </div>}
     </div>
-    <div className="live-preview-caption"><span>{active?'Selected preview':'Preview paused until selected'}</span><button type="button" onClick={onActivate}>{active?'Preview selected':'Load Live Preview'} <ArrowUpRight size={13}/></button></div>
+    <div className="live-preview-caption"><span>{frameState==='loading'?'Opening live website…':frameState==='loaded'?'Website preview loaded':frameState==='error'?'Preview unavailable in this frame':'Preview starts when visible'}</span><div className="live-preview-actions">{project.live_demo_url&&<a className="preview-direct-link" href={project.live_demo_url} target="_blank" rel="noopener noreferrer">Open original website <ArrowUpRight size={13}/></a>}<button type="button" onClick={onActivate}>{active?'Selected':'Select project'} <ArrowUpRight size={13}/></button></div></div>
   </div>;
 }
