@@ -49,6 +49,9 @@ export default function HIRIntro(){
 
   if(!visible)return null;
   return <div className="hir-intro-overlay hir-intro-overlay--safe" aria-label="HR brand introduction" role="dialog" aria-modal="true">
+    <video className="hir-intro-coding-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+      <source src="https://www.pexels.com/download/video/7534244/" type="video/mp4"/>
+    </video>
     <div className="hir-intro-energy hir-intro-energy--violet"/>
     <div className="hir-intro-energy hir-intro-energy--cyan"/>
     <div className="hir-intro-energy hir-intro-energy--gold"/>
