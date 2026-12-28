@@ -80,9 +80,12 @@ export default function HIRIntro(){
       soundHandle.current?.stop();
       soundHandle.current=null;
     };
+    // Fail-safe: never let the full-screen intro cover the actual website indefinitely.
+    let fallbackTimer:number|undefined;
     const complete=()=>{
       if(finished.current)return;
       finished.current=true;
+      if(fallbackTimer!==undefined)window.clearTimeout(fallbackTimer);
       stopSound();
       if(overlay){
         gsap.to(overlay,{autoAlpha:0,duration:.28,ease:'power2.out',onComplete:()=>setVisible(false)});
@@ -97,6 +100,11 @@ export default function HIRIntro(){
     const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')skip();};
     window.addEventListener('keydown',onKey);
     let timeline:gsap.core.Timeline|null=null;
+    fallbackTimer=window.setTimeout(()=>{
+      if(finished.current)return;
+      timeline?.kill();
+      complete();
+    },6500);
     const startSound=async()=>{
       // Best-effort autoplay: a blocked AudioContext never pauses the intro.
       const handle=await playHIRIntroSound();
@@ -127,6 +135,8 @@ export default function HIRIntro(){
     }
     return()=>{
       stopSound();
+      if(fallbackTimer!==undefined)window.clearTimeout(fallbackTimer);
+      timeline?.kill();
       cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('keydown',onKey);
       gsap.killTweensOf([overlay,mark]);document.documentElement.classList.remove('hir-intro-active');
       skipIntro.current=()=>{};
