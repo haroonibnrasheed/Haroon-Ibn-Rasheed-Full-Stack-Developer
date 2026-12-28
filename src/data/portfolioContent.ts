@@ -14,20 +14,20 @@ export const defaultPortfolioContent:PortfolioContent={
   eyebrow:'ABOUT ME / 01',
   title:'Building Digital',
   highlight:'Experiences That Matter.',
-  intro:'I am Haroon Ibn Rasheed, a Full-Stack Developer passionate about building modern websites, powerful ERP and CRM systems, SaaS platforms, AI-powered applications and interactive games.',
-  body:'I enjoy turning ideas into practical digital products through thoughtful design, clean development and reliable functionality.',
+  intro:'I'm Haroon Ibn Rasheed, a full-stack developer in Pakistan. I build modern websites, ERP and CRM systems, SaaS products, AI-powered apps and interactive games.',
+  body:'I turn ideas into useful digital products. I focus on clear design, clean code and reliable features.',
   capabilities:['Full-Stack Web Development','ERP & CRM Development','SaaS Platforms','AI-Powered Applications','Game Development','Database Integration','Business Automation'],
   portraitImage:'images/Cinematic Tech Creator Portrait (1).png'
  },
  services:[
-  {id:'website-development',title:'Website Development',description:'Modern, responsive websites shaped around clear content and useful user experiences.'},
-  {id:'full-stack-development',title:'Full-Stack Development',description:'End-to-end web applications connecting polished interfaces with reliable backend systems.'},
-  {id:'erp-crm-systems',title:'ERP & CRM Systems',description:'Connected business tools that organize information, customers and everyday workflows.'},
-  {id:'saas-platforms',title:'SaaS Platforms',description:'Web-based products designed around practical features and maintainable foundations.'},
-  {id:'ai-applications',title:'AI-Powered Applications',description:'Useful AI integrations that support real product workflows and user needs.'},
-  {id:'game-development',title:'Game Development',description:'Interactive digital experiences built with thoughtful mechanics and presentation.'},
-  {id:'booking-management',title:'Booking & Management Systems',description:'Structured booking and management flows for services, schedules and operations.'},
-  {id:'business-automation',title:'Business Automation',description:'Streamlined processes that reduce repetitive work and connect business tasks.'}
+  {id:'website-development',title:'Website Development',description:'Fast, responsive websites with clear content and simple navigation.'},
+  {id:'full-stack-development',title:'Full-Stack Development',description:'Web apps with a clear interface and useful features from front to back.'},
+  {id:'erp-crm-systems',title:'ERP & CRM Systems',description:'Business tools to manage records, customers and daily tasks.'},
+  {id:'saas-platforms',title:'SaaS Platforms',description:'Web products built around practical features and easy-to-use workflows.'},
+  {id:'ai-applications',title:'AI-Powered Applications',description:'AI features that help people complete useful tasks.'},
+  {id:'game-development',title:'Game Development',description:'Interactive games with clear controls and engaging play.'},
+  {id:'booking-management',title:'Booking & Management Systems',description:'Booking systems to manage services, dates and customer requests.'},
+  {id:'business-automation',title:'Business Automation',description:'Automation that connects routine tasks and reduces repeated work.'}
  ],
  skills:[
   {id:'frontend',title:'Frontend Development',items:['HTML','CSS','JavaScript','React','Tailwind CSS']},
