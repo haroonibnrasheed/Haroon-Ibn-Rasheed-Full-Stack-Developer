@@ -63,7 +63,7 @@ const fallbackProjects = [
     slug: 'haroon-ibn-rasheed-online-quran-academy',
     title: 'Haroon Ibn Rasheed Online Quran Academy',
     category: 'Quran Academy Platforms',
-    description: 'A website for an online Quran academy. It lists one-to-one lessons for children and adults. Courses include Noorani Qaida, Quran reading, Tajweed, Hifz and Islamic Studies.',
+    description: 'A website for an online Quran academy. It lists one-to-one lessons for children and adults. Courses include Noorani Qaida, Quran reading, Tajweed, Hifz and Islamic Studies. Visitors can read about course options and send an enquiry to the academy.',
     live_demo_url: 'https://haroonibnrasheedonlinequranacadmey.github.io/Haroon-Ibn--Rasheed-Online-Quran-Acadmey/',
     technology_stack: [],
   },
@@ -71,7 +71,7 @@ const fallbackProjects = [
     slug: 'meeqan-travel-tours',
     title: 'Meeqan Travel & Tours',
     category: 'Websites',
-    description: 'A travel website for Hajj and Umrah enquiries. It also lists hotels in Makkah and Madinah, flight enquiries and holiday tours.',
+    description: 'A travel website for Hajj and Umrah enquiries. It also lists hotels in Makkah and Madinah, flight enquiries and holiday tours. The site groups travel information so visitors can review options before contacting the team.',
     live_demo_url: 'https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/index.html',
     technology_stack: [],
   },
@@ -79,7 +79,7 @@ const fallbackProjects = [
     slug: 'ahsecomx',
     title: 'AHSecomX',
     category: 'Websites',
-    description: 'A business website for e-commerce growth and marketplace support. It covers Amazon, Walmart, eBay, Etsy, Shopify, TikTok Shop and Temu.',
+    description: 'A business website for e-commerce growth and marketplace support. It covers Amazon, Walmart, eBay, Etsy, Shopify, TikTok Shop and Temu. Its service pages describe help with marketplace accounts, store operations, product listings and advertising.',
     live_demo_url: 'https://ahsecomx.github.io/AHSecomX/',
     technology_stack: [],
   },
@@ -87,7 +87,7 @@ const fallbackProjects = [
     slug: 'hifznexa',
     title: 'HifzNexa',
     category: 'Quran Academy Platforms',
-    description: 'A Quran reading and Hifz app. It includes ayah tracking, revision plans, bookmarks and recitation practice. It supports Urdu, Arabic and English.',
+    description: 'A Quran reading and Hifz app. It includes ayah tracking, revision plans, bookmarks and recitation practice. It supports Urdu, Arabic and English. Its tools help users review lessons and keep a record of revision.',
     live_demo_url: 'https://hifznexa.github.io/HifzNexa/',
     technology_stack: [],
   },
@@ -95,7 +95,7 @@ const fallbackProjects = [
     slug: 'kwishiqbal',
     title: 'KwishIqbal',
     category: 'Websites',
-    description: 'A web developer portfolio with a skills list, project examples, service details, custom quote options and a contact form.',
+    description: 'A web developer portfolio with a skills list, project examples, service details, custom quote options and a contact form. It highlights frontend, backend, database and delivery tools, with example websites for education, travel and professional services.',
     live_demo_url: 'https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/',
     technology_stack: [],
   },
@@ -206,7 +206,7 @@ h1{max-width:820px;font-size:clamp(44px,7vw,76px);line-height:1.03;letter-spacin
 .intro{max-width:760px;color:var(--muted);font-size:18px;margin:0 0 44px}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .project-card{display:flex;flex-direction:column;min-height:250px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));}
-.project-card h2{font-size:24px;line-height:1.22;margin:6px 0 12px;letter-spacing:-.025em}
+.project-guidance{margin-top:54px;max-width:800px}.project-guidance h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 14px}.project-guidance p{color:var(--muted);margin:0 0 12px}.project-card h2{font-size:24px;line-height:1.22;margin:6px 0 12px;letter-spacing:-.025em}
 .project-card p{color:var(--muted);margin:0 0 14px}
 .project-card .category{margin:0;font-size:11px;letter-spacing:.12em}
 .stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 18px}
@@ -224,6 +224,11 @@ h1{max-width:820px;font-size:clamp(44px,7vw,76px);line-height:1.03;letter-spacin
 <h1>Selected Web Development Projects</h1>
 <p class="intro">${escapeHtml(projectsDescription)}</p>
 <section class="project-grid" aria-label="Selected projects">${cards}</section>
+<section class="project-guidance" aria-labelledby="project-guidance-title">
+  <h2 id="project-guidance-title">How to explore these projects</h2>
+  <p>These examples cover several kinds of digital work. They include Quran learning, travel services, e-commerce support and developer websites. Each summary gives a quick view of the public site and its main purpose.</p>
+  <p>Open a live project to review its pages and features. This list is built from projects marked as published in the HIR portfolio manager, so new published work can appear here after the next site deployment.</p>
+</section>
 <nav class="footer" aria-label="More portfolio pages">
 <a href="${relativeBase}#services">Development services</a>
 <a href="${relativeBase}#contact">Contact</a>
