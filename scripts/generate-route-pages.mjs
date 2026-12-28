@@ -133,7 +133,7 @@ async function readPublishedProjects() {
 }
 
 const projects = await readPublishedProjects();
-const projectsUrl = new URL('projects/', siteBase).href;
+const projectsUrl = new URL('web-development-projects/', siteBase).href;
 const projectsDescription = 'Web development projects by Haroon Ibn Rasheed. See Quran learning, travel, e-commerce and developer websites.';
 const defaultShareImage = new URL('images/Modern%20Studio%20Portrait%20with%20MacBook%20and%20Plants.png', siteBase).href;
 const jsonLd = JSON.stringify({
@@ -238,9 +238,25 @@ h1{max-width:820px;font-size:clamp(44px,7vw,76px);line-height:1.03;letter-spacin
 </body>
 </html>`;
 
-const projectsDirectory = join(dist, 'projects');
+const projectsDirectory = join(dist, 'web-development-projects');
 await mkdir(projectsDirectory, { recursive: true });
 await writeFile(join(projectsDirectory, 'index.html'), projectsHtml, 'utf8');
+
+// Keep the former short URL working while pointing search engines to the new canonical URL.
+const legacyProjectsDirectory = join(dist, 'projects');
+await mkdir(legacyProjectsDirectory, { recursive: true });
+const legacyRedirect = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="${projectsUrl}">
+<meta http-equiv="refresh" content="0;url=${projectsUrl}">
+<title>Projects moved | Haroon Ibn Rasheed</title>
+</head>
+<body><p>The projects page has moved. <a href="${projectsUrl}">Open Web Development Projects</a>.</p></body>
+</html>`;
+await writeFile(join(legacyProjectsDirectory, 'index.html'), legacyRedirect, 'utf8');
 
 const sitemapPath = join(dist, 'sitemap.xml');
 let sitemap = await readFile(sitemapPath, 'utf8');
