@@ -1534,3 +1534,133 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
  .hir-ultimate-overlay{display:none!important}
  .hir-ultimate-overlay *{animation:none!important;transition:none!important}
 }
+
+
+/* HIR premium technology ribbon — isolated to the Hero-below ticker. */
+.ticker{
+  position:relative;
+  isolation:isolate;
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% 50%,rgba(121,87,255,.16),transparent 38%),
+    radial-gradient(ellipse at 82% 50%,rgba(54,217,208,.12),transparent 42%),
+    linear-gradient(105deg,#0c1324 0%,#080d19 48%,#10162a 100%);
+  border:0;
+  border-block:1px solid rgba(121,87,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),inset 0 -1px 0 rgba(54,217,208,.035);
+}
+.ticker:before,.ticker:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent 2%,rgba(121,87,255,.7) 24%,rgba(54,217,208,.72) 53%,rgba(214,174,114,.58) 78%,transparent 98%);
+  background-size:220% 100%;
+  animation:hirRibbonBorder 9s linear infinite;
+}
+.ticker:before{top:0}
+.ticker:after{bottom:0;animation-direction:reverse;opacity:.75}
+.ticker-track{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex:none;
+  width:max-content;
+  align-items:center;
+  animation:hir-ribbon 44s linear infinite;
+  will-change:transform;
+}
+.ticker-sequence{
+  display:flex;
+  flex:none;
+  align-items:center;
+  width:max-content;
+}
+.ticker-item{
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:13px;
+  padding:0 30px;
+  color:rgba(244,242,237,.88);
+  font:500 10px 'DM Mono',monospace;
+  letter-spacing:1.7px;
+  white-space:nowrap;
+  transition:color .25s ease,text-shadow .25s ease;
+}
+.ticker-item svg{
+  display:block;
+  width:18px;
+  height:18px;
+  flex:none;
+  color:#63e8e0;
+  stroke:currentColor;
+  stroke-width:1.65;
+  filter:drop-shadow(0 0 5px rgba(54,217,208,.22));
+  transition:filter .25s ease,color .25s ease,transform .25s ease;
+}
+.ticker-item b{font-weight:500}
+.ticker-item i{
+  display:block;
+  width:5px;
+  height:5px;
+  flex:none;
+  margin-left:16px;
+  background:#d6ae72;
+  transform:rotate(45deg);
+  box-shadow:0 0 8px rgba(214,174,114,.45);
+}
+.ticker-item:hover{
+  color:#fff;
+  text-shadow:0 0 16px rgba(54,217,208,.22);
+}
+.ticker-item:hover svg{
+  color:#a1fff8;
+  filter:drop-shadow(0 0 8px rgba(54,217,208,.6));
+  transform:scale(1.08);
+}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-light-sweep{
+  position:absolute;
+  z-index:0;
+  top:-45%;
+  bottom:-45%;
+  left:-28%;
+  width:22%;
+  pointer-events:none;
+  opacity:.22;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,rgba(139,222,255,.13),rgba(214,174,114,.10),transparent);
+  filter:blur(9px);
+  animation:hirRibbonSweep 11s ease-in-out infinite;
+}
+@keyframes hirRibbonBorder{to{background-position:220% 0}}
+@keyframes hirRibbonSweep{0%,12%{left:-28%;opacity:0}32%{opacity:.28}68%{opacity:.16}100%{left:110%;opacity:0}}
+@keyframes hir-ribbon{to{transform:translate3d(-50%,0,0)}}
+@media(max-width:900px){
+  .ticker{min-height:76px}
+  .ticker-item{padding-inline:24px;gap:11px;font-size:9px;letter-spacing:1.45px}
+  .ticker-item svg{width:17px;height:17px}
+}
+@media(max-width:650px){
+  .ticker{min-height:68px}
+  .ticker-track{animation-duration:50s}
+  .ticker-item{padding-inline:19px;gap:9px;font-size:8px;letter-spacing:1.2px}
+  .ticker-item svg{width:16px;height:16px}
+  .ticker-item i{width:4px;height:4px;margin-left:9px}
+  .ticker-light-sweep{animation-duration:14s;opacity:.14}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker:before,.ticker:after,.ticker-light-sweep{animation:none!important}
+  .ticker-track{animation:none!important;transform:none!important;width:100%;justify-content:center}
+  .ticker-sequence[aria-hidden="true"]{display:none}
+  .ticker-sequence:not([aria-hidden="true"]){width:100%;justify-content:center;flex-wrap:wrap;row-gap:12px;padding:14px 0}
+  .ticker{min-height:0}
+  .ticker-item{padding:0 12px}
+}
