@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Databa
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import AdminDashboard from './AdminDashboard';
 import HIRLogo from './components/HIRLogo';
+import HIRIntro from './components/HIRIntro';
 import PremiumFooter from './components/PremiumFooter';
 import HeroAtmosphere from './components/HeroAtmosphere';
 import LiveProjectPreview from './components/LiveProjectPreview';
@@ -119,7 +120,7 @@ function FloatingWhatsAppButton({settings}:{settings:any}){
 }
 
 export default function App(){
-  const path=window.location.pathname;
+  const path=window.location.pathname.replace(/\\/+$/, '') || '/';
   if(path.endsWith('/admin') || path.endsWith('/admin/login')) return <AdminDashboard/>;
-  return <PublicPortfolio/>;
+  return <><HIRIntro/><PublicPortfolio/></>;
 }
