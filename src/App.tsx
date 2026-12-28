@@ -105,6 +105,32 @@ export function PublicPortfolio(){
       <section className="section skills-section" id="skills" style={{order:order("skills"),display:visible("skills")?"":"none"}}><div className="container"><motion.div {...reveal} className="section-heading"><p className="eyebrow">THE TOOLKIT / 03</p><h2>Built on curiosity.<br/><em>Driven by craft.</em></h2></motion.div><div className="skills-grid">{(portfolioContent.skills||[]).map((skill:any,i:number)=>{const Icon=skillIcons[i%skillIcons.length];return <motion.article {...reveal} className="skill-card" key={skill.id||skill.title}><div className="skill-icon"><Icon/></div><span className="skill-number">{String(i+1).padStart(2,"0")}</span><h3>{skill.title}</h3><div className="skill-tags">{(skill.items||[]).map((x:string)=><span key={x}>{x}</span>)}</div></motion.article>})}</div><p className="fine-print">Technologies are listed without proficiency scores; no skill levels are claimed.</p></div></section>
       <section className="section container projects" id="projects" style={{order:order("projects"),display:visible("projects")?"":"none"}}><motion.div {...reveal} className="section-heading project-heading"><div><p className="eyebrow">SELECTED WORK / 03</p><h2>Made to <em>matter.</em></h2></div><p className="body-copy">A growing collection of real-world digital work. More projects will appear here as they are added through the portfolio manager.</p></motion.div><div className="project-controls"><div className="filters">{categories.map(c=><button key={c} className={filter===c?'active':''} onClick={()=>setFilter(c)}>{c}</button>)}</div><input aria-label="Search projects" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search projects..."/></div>{visibleProjects.length?<div className="project-grid">{visibleProjects.map((p,i)=><article className="project-card" id={"project-"+p.id} key={p.id??i}><LiveProjectPreview project={p} active={activePreviewId===p.id} onActivate={()=>setActivePreviewId(p.id)}/><div className="project-info"><div><h3>{p.title}</h3>{p.description&&<p>{p.description}</p>}<span className="project-category project-category-inline">{p.category}</span></div><div className="project-links"><button type="button" onClick={()=>setActivePreviewId(p.id)} aria-label={"Load live preview: "+p.title}>Live Preview <ArrowUpRight size={14}/></button>{p.live_demo_url&&<a href={p.live_demo_url} target="_blank" rel="noopener noreferrer" aria-label={"Open full website: "+p.title}>Open Full Website <ArrowUpRight size={14}/></a>}<button type="button" onClick={()=>setExpandedProjectId(expandedProjectId===p.id?null:p.id)} aria-expanded={expandedProjectId===p.id}>View Project <ArrowUpRight size={14}/></button></div></div>{expandedProjectId===p.id&&<div className="project-detail-panel"><p className="eyebrow">PROJECT DETAILS</p><h4>{p.title}</h4>{p.description&&<p>{p.description}</p>}<p className="project-detail-url">{p.live_demo_url}</p><div className="project-stack">{(p.technology_stack||[]).map((t:string)=><span key={t}>{t}</span>)}</div></div>}</article>)}</div>:<div className="empty-projects"><div className="empty-mark"><Code2/></div><p className="eyebrow">THE CANVAS IS READY</p><h3>Good work deserves<br/><em>the right showcase.</em></h3><p>Projects will be displayed here once real project details are published from the admin dashboard.</p><a className="text-link" href="#contact">Have a project in mind? <ArrowUpRight size={16}/></a></div>}</section>
       <section className="journey-section" id="journey" style={{order:order("journey"),display:visible("journey")?"":"none"}}><div className="container journey-inner"><motion.div {...reveal} className="section-heading"><p className="eyebrow">PROGRESS, NOT PERFECTION / 04</p><h2>Always in<br/><em>the making.</em></h2></motion.div><div className="journey-copy"><div className="timeline-line"><span/></div><p className="eyebrow">MY JOURNEY</p>{portfolioContent.journey?.length?<div className="journey-milestones">{portfolioContent.journey.filter((m:any)=>m.title&&m.description).map((milestone:any,i:number)=><article className="journey-milestone" key={milestone.id||i}><span className="journey-node"/><p className="journey-date">{milestone.date}</p><h3>{milestone.title}</h3><p className="body-copy">{milestone.description}</p></article>)}</div>:<><h3>Every builder has a beginning.</h3><p className="body-copy">This timeline is intentionally open until personal milestones and dates are confirmed. It will grow with real learning moments, shipped projects and future goals.</p><div className="journey-pills"><span>LEARN</span><span>BUILD</span><span>IMPROVE</span><span>REPEAT</span></div></>}</div></div></section>
+      <section className="section services-section" id="faq">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">COMMON QUESTIONS / 06</p>
+            <h2>Good questions.<br/><em>Clear answers.</em></h2>
+          </div>
+          <div className="services-grid">
+            <article className="service-card">
+              <div className="service-card-top"><span>01</span><Globe2/></div>
+              <h3>What kinds of digital projects can you build?</h3>
+              <p>The portfolio covers modern websites, full-stack web applications, ERP and CRM systems, SaaS platforms, AI-powered applications, interactive games, booking and management systems, and business automation.</p>
+            </article>
+            <article className="service-card">
+              <div className="service-card-top"><span>02</span><Code2/></div>
+              <h3>Which technologies are included in the portfolio?</h3>
+              <p>The listed toolkit includes HTML, CSS, JavaScript, React, Tailwind CSS, Node.js, APIs, PostgreSQL, Supabase, Git and GitHub. The project details can show the technologies used for each individual build.</p>
+            </article>
+            <article className="service-card">
+              <div className="service-card-top"><span>03</span><MessageCircle/></div>
+              <h3>How can I discuss a project?</h3>
+              <p>Use the contact form or the email link in the Get in touch section. Include your project goal, the main features you need and any useful reference links so the requirements can be discussed clearly.</p>
+              <a href="#contact">Go to contact <ArrowUpRight size={15}/></a>
+            </article>
+          </div>
+        </div>
+      </section>
       <section className="contact-section" id="contact" style={{order:order("contact"),display:visible("contact")?"":"none"}}><div className="container"><motion.div {...reveal} className="contact-top"><p className="eyebrow">HAVE AN IDEA? / 05</p><h2>Let's build<br/><em>what's next.</em></h2><p className="body-copy">Have a project, a question or an interesting challenge? Send a message and let's explore what we can create.</p><a className="btn btn-gold contact-project-cta" href="#contact-form">Start a Project <ArrowUpRight size={17}/></a></motion.div><div className="contact-grid"><form className="contact-form" id="contact-form" onSubmit={submit}><div className="form-row"><label>Your name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label></div><div className="form-row"><label>Subject<input required value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} placeholder="What's this about?"/></label><label>Project type<select value={form.project_type} onChange={e=>setForm({...form,project_type:e.target.value})}><option value="">Choose a type</option>{categories.slice(1).map(c=><option key={c}>{c}</option>)}</select></label></div><label>Budget <span className="optional">(optional)</span><input value={form.budget} onChange={e=>setForm({...form,budget:e.target.value})} placeholder="Your approximate budget"/></label><label>Your message<textarea required rows={5} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell me a little about your idea..."/></label><button className="btn btn-gold" disabled={sending}>{sending?'Sending...':'Send message'} <ArrowUpRight size={17}/></button>{notice&&<p className="form-notice" role="status">{notice}</p>}{!isSupabaseConfigured&&<p className="fine-print">The form is ready for Supabase. Until credentials and database policies are configured, use the email contact option.</p>}</form><aside className="contact-aside"><p className="eyebrow">CONNECT DIRECTLY</p>{(contactSettings.phones||[]).filter((p:any)=>p.enabled&&p.number).map((p:any)=><a key={p.id} href={"tel:"+p.number.replace(/[^+0-9]/g,"")}><MessageCircle/> <span>{p.label}{p.isPrimary?" · Primary":""}<br/><strong>{p.number}</strong></span><ArrowUpRight/></a>)}{(emailSettings.emails||[]).filter((x:any)=>x.enabled&&x.address).sort((a:any,b:any)=>Number(b.isPrimary)-Number(a.isPrimary)).map((x:any)=><a key={x.id} href={"mailto:"+x.address}><Mail/> <span>{x.address}{x.isPrimary?" · Primary":""}</span><ArrowUpRight/></a>)}<a href="https://github.com/haroonibnrasheed" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight/></a><div className="contact-aside-note"><MessageCircle/><p>Let's turn a good idea into something useful.</p></div></aside></div></div></section>
     </main><PremiumFooter/><FloatingWhatsAppButton settings={contactSettings}/><a href="#home" className="back-top" aria-label="Back to top"><ArrowDown/></a>
   </div>;
@@ -121,8 +147,20 @@ function FloatingWhatsAppButton({settings}:{settings:any}){
 }
 
 export default function App(){
-  const path = `/${window.location.pathname.split('/').filter(Boolean).join('/')}`;
-  if(path.endsWith('/admin') || path.endsWith('/admin/login')) return <AdminDashboard/>;
-  if(path.endsWith('/account')) return <AccountPage/>;
+  const path = `/${(typeof window !== 'undefined' ? window.location.pathname : '/').split('/').filter(Boolean).join('/')}`;
+  const isAdminRoute = path.endsWith('/admin') || path.endsWith('/admin/login');
+  const isAccountRoute = path.endsWith('/account');
+  const isPrivateRoute = isAdminRoute || isAccountRoute;
+
+  useEffect(() => {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute('content', isPrivateRoute ? 'noindex,nofollow' : 'index,follow,max-image-preview:large');
+    if (isAdminRoute) document.title = 'Admin Dashboard | Haroon Ibn Rasheed';
+    else if (isAccountRoute) document.title = 'Account Login | Haroon Ibn Rasheed';
+    else document.title = 'Full-Stack Developer Portfolio | Haroon Ibn Rasheed';
+  }, [isAdminRoute, isAccountRoute, isPrivateRoute]);
+
+  if(isAdminRoute) return <AdminDashboard/>;
+  if(isAccountRoute) return <AccountPage/>;
   return <><HIRIntro/><PublicPortfolio/></>;
 }
