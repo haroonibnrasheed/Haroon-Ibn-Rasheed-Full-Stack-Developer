@@ -2,27 +2,29 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import HIRLogo from './HIRLogo';
 import { playHIRIntroSound, type HIRIntroSoundHandle } from './hirIntroSound';
 
-const INTRO_SEEN_KEY = 'hir-ultimate-intro-seen';
+const INTRO_SEEN_KEY = 'hir-digital-ignition-seen';
+const INTRO_DURATION = 4500;
 
 function shouldShowIntro() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  try { return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1'; }
-  catch { return true; }
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
+  } catch {
+    return true;
+  }
 }
 
 const codeLines = [
-  'const buildExperience = async () => {',
-  '  await initializeSystems();',
-  '  const vision = createDigital();',
-  '  return vision.transform();',
-  '};',
-  'import { React } from "react";',
-  'function HIRPortfolio() {',
-  '  return <Innovation />;',
+  'const vision = initializeHIR();',
+  'await systems.connect();',
+  'const experience = buildFuture();',
+  'return experience.launch();',
+  'import { precision } from "hir-core";',
+  'function createSomethingExtraordinary() {',
+  '  return <DigitalExperience />;',
   '}',
-  'git commit -m "build the future"',
-  'const precision = true;',
-  'export default HIRPortfolio;',
+  'const creativity = true;',
+  'export default HIR;',
 ];
 
 export default function HIRIntro() {
@@ -36,7 +38,11 @@ export default function HIRIntro() {
     finished.current = true;
     soundHandle.current?.stop();
     soundHandle.current = null;
-    try { window.sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch { /* storage may be unavailable */ }
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
     document.documentElement.classList.remove('hir-intro-active');
     setVisible(false);
   }, []);
@@ -45,10 +51,12 @@ export default function HIRIntro() {
     if (!visible) return;
     finished.current = false;
     document.documentElement.classList.add('hir-intro-active');
-    const timer = window.setTimeout(finish, 4200);
+
+    const timer = window.setTimeout(finish, INTRO_DURATION);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish();
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.clearTimeout(timer);
@@ -66,6 +74,7 @@ export default function HIRIntro() {
       setSoundEnabled(false);
       return;
     }
+
     setSoundEnabled(true);
     try {
       const handle = await playHIRIntroSound();
@@ -83,62 +92,55 @@ export default function HIRIntro() {
   if (!visible) return null;
 
   return (
-    <div className="hir-ultimate-overlay" role="dialog" aria-modal="true" aria-label="HIR brand introduction">
-      <div className="hir-ultimate-code-scene" aria-hidden="true">
-        <div className="hir-ultimate-code-panel hir-ultimate-code-panel--left">
-          <span className="hir-ultimate-code-label">HIR / CORE SYSTEM</span>
-          {codeLines.slice(0, 8).map((line, index) => <span className="hir-ultimate-code-line" key={index}>{line}</span>)}
+    <div className="hir-ignition" role="dialog" aria-modal="true" aria-label="HIR cinematic introduction">
+      <div className="hir-ignition-atmosphere" aria-hidden="true">
+        <div className="hir-ignition-code hir-ignition-code--left">
+          <span className="hir-ignition-code-label">HIR / CORE INITIALIZATION</span>
+          {codeLines.slice(0, 6).map((line, index) => (
+            <span className="hir-ignition-code-line" key={index}>{line}</span>
+          ))}
         </div>
-        <div className="hir-ultimate-code-panel hir-ultimate-code-panel--right">
-          <span className="hir-ultimate-code-label">BUILD / DEPLOY</span>
-          {codeLines.slice(4).map((line, index) => <span className="hir-ultimate-code-line" key={index}>{line}</span>)}
+        <div className="hir-ignition-code hir-ignition-code--right">
+          <span className="hir-ignition-code-label">SYSTEM / ONLINE</span>
+          {codeLines.slice(4).map((line, index) => (
+            <span className="hir-ignition-code-line" key={index}>{line}</span>
+          ))}
         </div>
-        <div className="hir-ultimate-grid" />
-        <div className="hir-ultimate-scanline" />
+        <div className="hir-ignition-data-stream" />
+        <div className="hir-ignition-particles" />
+        <div className="hir-ignition-horizon" />
       </div>
 
-      <div className="hir-ultimate-vignette" aria-hidden="true" />
-      <div className="hir-ultimate-stage">
-        <div className="hir-ultimate-orbits" aria-hidden="true">
-          <span className="hir-ultimate-ring hir-ultimate-ring--outer" />
-          <span className="hir-ultimate-ring hir-ultimate-ring--middle" />
-          <span className="hir-ultimate-ring hir-ultimate-ring--inner" />
-          <span className="hir-ultimate-orbit-dot hir-ultimate-orbit-dot--gold" />
-          <span className="hir-ultimate-orbit-dot hir-ultimate-orbit-dot--cyan" />
+      <div className="hir-ignition-stage">
+        <div className="hir-ignition-energy-ring" aria-hidden="true">
+          <span />
         </div>
-
-        <div className="hir-ultimate-logo-wrap">
-          <div className="hir-ultimate-logo-glow" />
+        <div className="hir-ignition-logo">
+          <div className="hir-ignition-logo-light" />
           <HIRLogo variant="primary" animated={false} title="HIR — Haroon Ibn Rasheed" />
-          <span className="hir-ultimate-logo-word">HIR</span>
         </div>
-
-        <div className="hir-ultimate-rocket" aria-hidden="true">
-          <svg viewBox="0 0 72 72" fill="none">
-            <path d="M48 8C36 10 24 20 19 34L34 49C48 44 58 32 60 20L48 8Z" stroke="url(#hirRocketMetal)" strokeWidth="2.4" />
-            <path d="M19 34L10 39L8 52L22 48L34 49" stroke="#63E9E5" strokeWidth="2" strokeLinejoin="round" />
-            <path d="M34 49L30 63L43 60L48 49" stroke="#D6AE72" strokeWidth="2" strokeLinejoin="round" />
-            <circle cx="43" cy="25" r="5" stroke="#E9F7FF" strokeWidth="2" />
-            <path d="M21 54C14 60 13 65 13 65M28 57C23 64 23 68 23 68" stroke="#63E9E5" strokeWidth="2" strokeLinecap="round" />
-            <defs><linearGradient id="hirRocketMetal" x1="8" y1="8" x2="60" y2="60"><stop stopColor="#FFFDF5"/><stop offset=".55" stopColor="#8BEDE8"/><stop offset="1" stopColor="#D6AE72"/></linearGradient></defs>
-          </svg>
-        </div>
-
-        <div className="hir-ultimate-brand">
-          <p className="hir-ultimate-name">HAROON IBN RASHEED</p>
-          <p className="hir-ultimate-role">FULL-STACK DEVELOPER</p>
-          <p className="hir-ultimate-motto">PRECISION <i /> INNOVATION <i /> TECHNOLOGY</p>
+        <div className="hir-ignition-signature">
+          <p className="hir-ignition-name">HAROON IBN RASHEED</p>
+          <p className="hir-ignition-role">FULL-STACK DEVELOPER</p>
         </div>
       </div>
 
-      <div className="hir-ultimate-controls">
-        <button className="hir-ultimate-sound" type="button" onClick={() => void toggleSound()} aria-pressed={soundEnabled}>
-          <span className={soundEnabled ? 'hir-ultimate-sound-dot is-on' : 'hir-ultimate-sound-dot'} />
+      <div className="hir-ignition-controls">
+        <button
+          className="hir-ignition-sound"
+          type="button"
+          onClick={() => void toggleSound()}
+          aria-pressed={soundEnabled}
+          aria-label={soundEnabled ? 'Turn intro sound off' : 'Turn intro sound on'}
+        >
+          <span className={soundEnabled ? 'hir-ignition-sound-dot is-on' : 'hir-ignition-sound-dot'} />
           SOUND {soundEnabled ? 'ON' : 'OFF'}
         </button>
-        <button className="hir-ultimate-skip" type="button" onClick={finish}>SKIP INTRO <span>↗</span></button>
+        <button className="hir-ignition-skip" type="button" onClick={finish}>
+          SKIP INTRO <span aria-hidden="true">↗</span>
+        </button>
       </div>
-      <span className="hir-ultimate-corner">HIR / DIGITAL IDENTITY <i>—</i> EST. 2026</span>
+      <span className="hir-ignition-corner" aria-hidden="true">HIR / DIGITAL IGNITION — EST. 2026</span>
     </div>
   );
 }
