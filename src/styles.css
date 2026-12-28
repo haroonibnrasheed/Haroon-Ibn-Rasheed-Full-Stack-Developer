@@ -923,3 +923,33 @@ section.about{
 /* Emergency safety: the portfolio must never be covered by a stuck intro layer. */
 .hir-intro-overlay{display:none!important}
 html.hir-intro-active .brand-logo-link{visibility:visible!important}
+
+
+/* HIR recovery: keep portfolio content visible if a scroll animation fails to initialize. */
+#root{min-height:100vh}
+.site-shell .hero .eyebrow,
+.site-shell .hero-kicker,
+.site-shell .hero h1,
+.site-shell .hero-lead,
+.site-shell .hero-actions>*,
+.site-shell .hero-foot,
+.site-shell .about-content,
+.site-shell .about-capability,
+.site-shell .about-title,
+.site-shell .about-actions>*,
+.site-shell .services-section .section-heading,
+.site-shell .service-card,
+.site-shell .journey-milestone,
+.site-shell .skills-section .section-heading,
+.site-shell .skill-card,
+.site-shell .project-heading,
+.site-shell .project-card,
+.site-shell .journey-inner .section-heading,
+.site-shell .journey-copy,
+.site-shell .contact-top,
+.site-shell .contact-form>*,
+.site-shell .contact-aside>*{
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+}
