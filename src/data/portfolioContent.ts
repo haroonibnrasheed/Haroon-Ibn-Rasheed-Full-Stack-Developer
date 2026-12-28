@@ -14,7 +14,7 @@ export const defaultPortfolioContent:PortfolioContent={
   eyebrow:'ABOUT ME / 01',
   title:'Building Digital',
   highlight:'Experiences That Matter.',
-  intro:'I'm Haroon Ibn Rasheed, a full-stack developer in Pakistan. I build modern websites, ERP and CRM systems, SaaS products, AI-powered apps and interactive games.',
+  intro:'I am Haroon Ibn Rasheed, a full-stack developer in Pakistan. I build modern websites, ERP and CRM systems, SaaS products, AI-powered apps and interactive games.',
   body:'I turn ideas into useful digital products. I focus on clear design, clean code and reliable features.',
   capabilities:['Full-Stack Web Development','ERP & CRM Development','SaaS Platforms','AI-Powered Applications','Game Development','Database Integration','Business Automation'],
   portraitImage:'images/Cinematic Tech Creator Portrait (1).png'
