@@ -2,108 +2,143 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import HIRLogo from './HIRLogo';
 import { playHIRIntroSound, type HIRIntroSoundHandle } from './hirIntroSound';
 
-export default function HIRIntro(){
-  const [visible,setVisible]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const soundHandle=useRef<HIRIntroSoundHandle|null>(null);
-  const finished=useRef(false);
+const INTRO_SEEN_KEY = 'hir-ultimate-intro-seen';
 
-  const finish=useCallback(()=>{
-    if(finished.current)return;
-    finished.current=true;
+function shouldShowIntro() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  try { return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1'; }
+  catch { return true; }
+}
+
+const codeLines = [
+  'const buildExperience = async () => {',
+  '  await initializeSystems();',
+  '  const vision = createDigital();',
+  '  return vision.transform();',
+  '};',
+  'import { React } from "react";',
+  'function HIRPortfolio() {',
+  '  return <Innovation />;',
+  '}',
+  'git commit -m "build the future"',
+  'const precision = true;',
+  'export default HIRPortfolio;',
+];
+
+export default function HIRIntro() {
+  const [visible, setVisible] = useState(shouldShowIntro);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const soundHandle = useRef<HIRIntroSoundHandle | null>(null);
+  const finished = useRef(false);
+
+  const finish = useCallback(() => {
+    if (finished.current) return;
+    finished.current = true;
     soundHandle.current?.stop();
-    soundHandle.current=null;
+    soundHandle.current = null;
+    try { window.sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch { /* storage may be unavailable */ }
     document.documentElement.classList.remove('hir-intro-active');
     setVisible(false);
-  },[]);
+  }, []);
 
-  useEffect(()=>{
-    if(!visible)return;
-    finished.current=false;
+  useEffect(() => {
+    if (!visible) return;
+    finished.current = false;
     document.documentElement.classList.add('hir-intro-active');
-    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finishTimer=window.setTimeout(finish,reduce?0:9100);
-    const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')finish();};
-    window.addEventListener('keydown',onKey);
-    if(!reduce){
-      const soundTimer=window.setTimeout(()=>{
-        void playHIRIntroSound().then(handle=>{
-          if(!handle||finished.current){handle?.stop();return;}
-          soundHandle.current=handle;
-        }).catch(()=>{});
-      },420);
-      return()=>{
-        window.clearTimeout(finishTimer);
-        window.clearTimeout(soundTimer);
-        window.removeEventListener('keydown',onKey);
-        soundHandle.current?.stop();
-        soundHandle.current=null;
-        document.documentElement.classList.remove('hir-intro-active');
-      };
-    }
-    return()=>{
-      window.clearTimeout(finishTimer);
-      window.removeEventListener('keydown',onKey);
+    const timer = window.setTimeout(finish, 4200);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') finish();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', onKeyDown);
+      soundHandle.current?.stop();
+      soundHandle.current = null;
       document.documentElement.classList.remove('hir-intro-active');
     };
-  },[visible,finish]);
+  }, [visible, finish]);
 
-  if(!visible)return null;
-  return <div className="hir-intro-overlay hir-intro-overlay--safe" aria-label="HR brand introduction" role="dialog" aria-modal="true">
-    <video className="hir-intro-coding-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-      <source src="https://www.pexels.com/download/video/7534244/" type="video/mp4"/>
-    </video>
-    <div className="hir-intro-energy hir-intro-energy--violet"/>
-    <div className="hir-intro-energy hir-intro-energy--cyan"/>
-    <div className="hir-intro-energy hir-intro-energy--gold"/>
-    <div className="hir-intro-wave"/>
-    <div className="hir-intro-corner-light hir-intro-corner-light--top-left" aria-hidden="true"/>
-    <div className="hir-intro-corner-light hir-intro-corner-light--top-right" aria-hidden="true"/>
-    <div className="hir-intro-corner-light hir-intro-corner-light--bottom-left" aria-hidden="true"/>
-    <div className="hir-intro-corner-light hir-intro-corner-light--bottom-right" aria-hidden="true"/>
-    <div className="hir-intro-stage hir-intro-stage--safe">
-      <div className="hir-intro-orbit hir-intro-orbit--cinematic" aria-hidden="true">
-        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--outer"/>
-        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--middle"/>
-        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--inner"/>
-        <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--gold"/>
-        <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--cyan"/>
+  const toggleSound = async () => {
+    if (soundEnabled) {
+      soundHandle.current?.stop();
+      soundHandle.current = null;
+      setSoundEnabled(false);
+      return;
+    }
+    setSoundEnabled(true);
+    try {
+      const handle = await playHIRIntroSound();
+      if (!handle || finished.current) {
+        handle?.stop();
+        setSoundEnabled(false);
+        return;
+      }
+      soundHandle.current = handle;
+    } catch {
+      setSoundEnabled(false);
+    }
+  };
+
+  if (!visible) return null;
+
+  return (
+    <div className="hir-ultimate-overlay" role="dialog" aria-modal="true" aria-label="HIR brand introduction">
+      <div className="hir-ultimate-code-scene" aria-hidden="true">
+        <div className="hir-ultimate-code-panel hir-ultimate-code-panel--left">
+          <span className="hir-ultimate-code-label">HIR / CORE SYSTEM</span>
+          {codeLines.slice(0, 8).map((line, index) => <span className="hir-ultimate-code-line" key={index}>{line}</span>)}
+        </div>
+        <div className="hir-ultimate-code-panel hir-ultimate-code-panel--right">
+          <span className="hir-ultimate-code-label">BUILD / DEPLOY</span>
+          {codeLines.slice(4).map((line, index) => <span className="hir-ultimate-code-line" key={index}>{line}</span>)}
+        </div>
+        <div className="hir-ultimate-grid" />
+        <div className="hir-ultimate-scanline" />
       </div>
-      <div className="hir-intro-mark hir-intro-mark--safe">
-        <HIRLogo variant="navbar" animated={false} title="HR — Haroon Ibn Rasheed"/>
-        <div className="hr-writing-overlay" aria-hidden="true">
-          <svg viewBox="0 0 240 140" preserveAspectRatio="none" role="presentation">
-            <defs>
-              <linearGradient id="hr-write-metal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#fffdf5"/>
-                <stop offset=".25" stopColor="#9ffaf0"/>
-                <stop offset=".52" stopColor="#eefaff"/>
-                <stop offset=".77" stopColor="#c6baff"/>
-                <stop offset="1" stopColor="#f6d69a"/>
-              </linearGradient>
-              <filter id="hr-write-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="2.2" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <g className="hr-write-lines" fill="none" stroke="url(#hr-write-metal)" strokeWidth="14" strokeLinecap="square" strokeLinejoin="round" filter="url(#hr-write-glow)">
-              <path className="hr-write-path hr-write-h-one" d="M25 28V112"/>
-              <path className="hr-write-path hr-write-h-cross" d="M25 70H95"/>
-              <path className="hr-write-path hr-write-h-two" d="M95 28V112"/>
-              <path className="hr-write-path hr-write-r-one" d="M139 112V28"/>
-              <path className="hr-write-path hr-write-r-bowl" d="M139 28H175C208 28 208 70 175 70H139"/>
-              <path className="hr-write-path hr-write-r-leg" d="M175 70L213 112"/>
-            </g>
+
+      <div className="hir-ultimate-vignette" aria-hidden="true" />
+      <div className="hir-ultimate-stage">
+        <div className="hir-ultimate-orbits" aria-hidden="true">
+          <span className="hir-ultimate-ring hir-ultimate-ring--outer" />
+          <span className="hir-ultimate-ring hir-ultimate-ring--middle" />
+          <span className="hir-ultimate-ring hir-ultimate-ring--inner" />
+          <span className="hir-ultimate-orbit-dot hir-ultimate-orbit-dot--gold" />
+          <span className="hir-ultimate-orbit-dot hir-ultimate-orbit-dot--cyan" />
+        </div>
+
+        <div className="hir-ultimate-logo-wrap">
+          <div className="hir-ultimate-logo-glow" />
+          <HIRLogo variant="primary" animated={false} title="HIR — Haroon Ibn Rasheed" />
+          <span className="hir-ultimate-logo-word">HIR</span>
+        </div>
+
+        <div className="hir-ultimate-rocket" aria-hidden="true">
+          <svg viewBox="0 0 72 72" fill="none">
+            <path d="M48 8C36 10 24 20 19 34L34 49C48 44 58 32 60 20L48 8Z" stroke="url(#hirRocketMetal)" strokeWidth="2.4" />
+            <path d="M19 34L10 39L8 52L22 48L34 49" stroke="#63E9E5" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M34 49L30 63L43 60L48 49" stroke="#D6AE72" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="43" cy="25" r="5" stroke="#E9F7FF" strokeWidth="2" />
+            <path d="M21 54C14 60 13 65 13 65M28 57C23 64 23 68 23 68" stroke="#63E9E5" strokeWidth="2" strokeLinecap="round" />
+            <defs><linearGradient id="hirRocketMetal" x1="8" y1="8" x2="60" y2="60"><stop stopColor="#FFFDF5"/><stop offset=".55" stopColor="#8BEDE8"/><stop offset="1" stopColor="#D6AE72"/></linearGradient></defs>
           </svg>
         </div>
+
+        <div className="hir-ultimate-brand">
+          <p className="hir-ultimate-name">HAROON IBN RASHEED</p>
+          <p className="hir-ultimate-role">FULL-STACK DEVELOPER</p>
+          <p className="hir-ultimate-motto">PRECISION <i /> INNOVATION <i /> TECHNOLOGY</p>
+        </div>
       </div>
-      <div className="hir-intro-particle-burst"/>
-      <div className="hir-intro-beam"/>
-      <div className="hir-intro-brand hir-intro-brand--safe">
-        <h2 className="hir-intro-name">HAROON IBN RASHEED</h2>
-        <p className="hir-intro-role">FULL-STACK DEVELOPER</p>
+
+      <div className="hir-ultimate-controls">
+        <button className="hir-ultimate-sound" type="button" onClick={() => void toggleSound()} aria-pressed={soundEnabled}>
+          <span className={soundEnabled ? 'hir-ultimate-sound-dot is-on' : 'hir-ultimate-sound-dot'} />
+          SOUND {soundEnabled ? 'ON' : 'OFF'}
+        </button>
+        <button className="hir-ultimate-skip" type="button" onClick={finish}>SKIP INTRO <span>↗</span></button>
       </div>
+      <span className="hir-ultimate-corner">HIR / DIGITAL IDENTITY <i>—</i> EST. 2026</span>
     </div>
-    <button className="hir-intro-skip" type="button" onClick={finish}>SKIP INTRO <span>↗</span></button>
-    <span className="hir-intro-corner">HR / DIGITAL IDENTITY</span>
-  </div>;
+  );
 }
