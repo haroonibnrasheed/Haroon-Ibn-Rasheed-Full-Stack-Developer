@@ -48,7 +48,7 @@ export default function HIRIntro(){
   },[visible,finish]);
 
   if(!visible)return null;
-  return <div className="hir-intro-overlay hir-intro-overlay--safe" aria-label="HIR brand introduction" role="dialog" aria-modal="true">
+  return <div className="hir-intro-overlay hir-intro-overlay--safe" aria-label="HR brand introduction" role="dialog" aria-modal="true">
     <div className="hir-intro-energy hir-intro-energy--violet"/>
     <div className="hir-intro-energy hir-intro-energy--cyan"/>
     <div className="hir-intro-energy hir-intro-energy--gold"/>
