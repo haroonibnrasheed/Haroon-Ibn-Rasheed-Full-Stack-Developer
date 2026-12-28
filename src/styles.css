@@ -1679,8 +1679,8 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   background:
     radial-gradient(ellipse at 50% 43%,rgba(35,70,112,.62) 0%,rgba(14,27,49,.88) 38%,rgba(5,11,22,.98) 78%),
     linear-gradient(125deg,#0b172b,#050a15 68%,#10182a);
-  animation:hirIgnitionExit .45s ease 4.254s both;
-}
+  
+}.hir-ignition.is-playing{animation:hirIgnitionExit .45s ease 4.254s both;}
 .hir-ignition *{box-sizing:border-box}
 .hir-ignition-atmosphere{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 .hir-ignition-atmosphere:before{
@@ -2669,3 +2669,11 @@ section.about{
 @media(prefers-reduced-motion:reduce){
   .site-shell .hero-reveal{animation:none!important}
 }
+
+/* Autoplay-safe intro start: a gesture starts the full animation and sound together. */
+.hir-ignition-waiting{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(92vw,520px);text-align:center;padding:28px}
+.hir-ignition-waiting-logo{width:clamp(220px,34vw,350px);margin-bottom:25px;filter:drop-shadow(0 8px 5px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(92,190,236,.38))}
+.hir-ignition-waiting-logo>.hir-logo{display:block;width:100%;height:auto}
+.hir-ignition-waiting .hir-ignition-name{margin:0}
+.hir-ignition-waiting .hir-ignition-role{margin:9px 0 25px}
+.hir-ignition-waiting>span{color:rgba(214,174,114,.86);font:600 9px 'DM Mono',monospace;letter-spacing:1.8px;animation:hirIgnitionControlsIn .7s ease both}
