@@ -16,7 +16,6 @@ export default function LiveProjectPreview({project,active,onActivate}:{project:
   const [attempt,setAttempt]=useState(0);
   const [viewport,setViewport]=useState(typeof window!=='undefined'&&window.innerWidth<=650?390:1280);
   const frameHeight=viewport===390?720:800;
-  const scaleRef=useRef(1);
   const [scale,setScale]=useState(1);
   useEffect(()=>{
     const node=stageRef.current;
@@ -32,7 +31,7 @@ export default function LiveProjectPreview({project,active,onActivate}:{project:
   },[]);
   useEffect(()=>{
     const node=stageRef.current;if(!node)return;
-    const update=()=>{const next=node.clientWidth/viewport;scaleRef.current=next;setScale(next);};
+    const update=()=>{const next=node.clientWidth/viewport;setScale(next);};
     update();
     const observer=new ResizeObserver(update);observer.observe(node);
     return()=>observer.disconnect();
