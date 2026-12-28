@@ -57,14 +57,6 @@ export default function HIRIntro(){
     <div className="hir-intro-corner-light hir-intro-corner-light--top-right" aria-hidden="true"/>
     <div className="hir-intro-corner-light hir-intro-corner-light--bottom-left" aria-hidden="true"/>
     <div className="hir-intro-corner-light hir-intro-corner-light--bottom-right" aria-hidden="true"/>
-    <div className="hir-intro-stage hir-intro-stage--safe">
-      <div className="hir-intro-orbit hir-intro-orbit--cinematic" aria-hidden="true">
-        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--outer"/>
-        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--middle"/>
-        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--inner"/>
-        <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--gold"/>
-        <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--cyan"/>
-      </div>
       <div className="hr-rocket-flight" aria-hidden="true">
         <svg className="hr-rocket-craft" viewBox="0 0 260 80" role="presentation">
           <defs>
@@ -115,6 +107,14 @@ export default function HIRIntro(){
           <path d="M89 35 L77 40 L89 45Z" fill="#c5d0db"/>
           <path d="M107 39 H222" stroke="#ffffff" strokeOpacity=".32" strokeWidth=".8"/>
         </svg>
+      </div>
+    <div className="hir-intro-stage hir-intro-stage--safe">
+      <div className="hir-intro-orbit hir-intro-orbit--cinematic" aria-hidden="true">
+        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--outer"/>
+        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--middle"/>
+        <span className="hir-intro-orbit__ring hir-intro-orbit__ring--inner"/>
+        <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--gold"/>
+        <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--cyan"/>
       </div>
       <div className="hir-intro-mark hir-intro-mark--safe">
         <HIRLogo variant="navbar" animated={false} title="HR — Haroon Ibn Rasheed"/>
