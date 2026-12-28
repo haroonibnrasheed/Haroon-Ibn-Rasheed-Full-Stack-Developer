@@ -1004,3 +1004,106 @@ html.hir-intro-active,html.hir-intro-active body{overflow:hidden}
   .hir-intro-name{font-size:clamp(14px,4vw,18px);letter-spacing:2.5px}
   .hir-intro-role{font-size:9px;letter-spacing:3px}
 }
+
+
+/* HIR solar logo arrival: tiny at first, then surges forward to full size. */
+.hir-intro-mark--safe{
+  animation:hir-solar-logo-arrive 1.5s cubic-bezier(.16,.9,.2,1.18) both!important;
+  transform-origin:center center;
+}
+@keyframes hir-solar-logo-arrive{
+  0%{opacity:0;transform:perspective(900px) translateZ(-240px) scale(.12) rotateY(-32deg);filter:blur(18px) brightness(.45)}
+  48%{opacity:1;transform:perspective(900px) translateZ(35px) scale(.82) rotateY(7deg);filter:blur(1px) brightness(1.8)}
+  76%{opacity:1;transform:perspective(900px) translateZ(70px) scale(1.12) rotateY(-2deg);filter:blur(0) brightness(2.2)}
+  100%{opacity:1;transform:perspective(900px) translateZ(0) scale(1) rotateY(0);filter:blur(0) brightness(1.5)}
+}
+
+/* Bright solar corona behind the HIR emblem. */
+.hir-intro-stage--safe::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:50%;
+  top:43%;
+  width:min(82vw,820px);
+  aspect-ratio:1;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,255,245,.98) 0 1.8%,rgba(255,247,207,.92) 4%,rgba(255,220,125,.7) 10%,rgba(255,145,65,.35) 22%,rgba(255,75,55,.16) 36%,rgba(121,87,255,.12) 49%,transparent 69%);
+  filter:blur(10px);
+  animation:hir-solar-corona 1.6s ease-in-out infinite alternate;
+}
+@keyframes hir-solar-corona{
+  0%{opacity:.72;filter:blur(17px) brightness(1.05);transform:translate(-50%,-50%) scale(.82)}
+  100%{opacity:1;filter:blur(7px) brightness(1.65);transform:translate(-50%,-50%) scale(1.08)}
+}
+
+/* Four independent corner lamps cycle red, brilliant white, green and yellow. */
+.hir-intro-corner-light{
+  position:absolute;
+  z-index:2;
+  width:min(58vw,700px);
+  height:min(58vh,580px);
+  pointer-events:none;
+  mix-blend-mode:screen;
+  opacity:.96;
+  animation:hir-corner-lamp-cycle 1.65s linear infinite;
+  will-change:filter,opacity;
+}
+.hir-intro-corner-light--top-left{
+  top:0;left:0;
+  background:radial-gradient(ellipse at 0% 0%,rgba(255,28,60,.98) 0%,rgba(255,42,68,.56) 13%,rgba(255,70,90,.18) 34%,transparent 70%);
+}
+.hir-intro-corner-light--top-right{
+  top:0;right:0;
+  background:radial-gradient(ellipse at 100% 0%,rgba(255,28,60,.98) 0%,rgba(255,42,68,.56) 13%,rgba(255,70,90,.18) 34%,transparent 70%);
+  animation-delay:.16s;
+}
+.hir-intro-corner-light--bottom-left{
+  bottom:0;left:0;
+  background:radial-gradient(ellipse at 0% 100%,rgba(255,28,60,.98) 0%,rgba(255,42,68,.56) 13%,rgba(255,70,90,.18) 34%,transparent 70%);
+  animation-delay:.32s;
+}
+.hir-intro-corner-light--bottom-right{
+  right:0;bottom:0;
+  background:radial-gradient(ellipse at 100% 100%,rgba(255,28,60,.98) 0%,rgba(255,42,68,.56) 13%,rgba(255,70,90,.18) 34%,transparent 70%);
+  animation-delay:.48s;
+}
+@keyframes hir-corner-lamp-cycle{
+  0%{filter:hue-rotate(0deg) saturate(2.15) brightness(1.75);opacity:.9}
+  24%{filter:hue-rotate(0deg) saturate(0) brightness(2.8);opacity:1}
+  50%{filter:hue-rotate(112deg) saturate(2.1) brightness(1.95);opacity:.96}
+  75%{filter:hue-rotate(55deg) saturate(2.2) brightness(2.05);opacity:1}
+  100%{filter:hue-rotate(360deg) saturate(2.15) brightness(1.75);opacity:.9}
+}
+
+/* Open the same live project in a normal tab when the remote host refuses framing. */
+.live-preview-caption{flex-wrap:wrap}
+.live-preview-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.preview-direct-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  color:#8af5ed;
+  border:1px solid rgba(54,217,208,.42);
+  background:rgba(54,217,208,.06);
+  padding:7px 10px;
+  font:600 9px 'DM Mono',monospace;
+  letter-spacing:.35px;
+  text-decoration:none;
+}
+.preview-direct-link:hover{background:rgba(54,217,208,.14);border-color:#8af5ed;color:#fff}
+.preview-fallback-overlay .preview-direct-link{font-size:10px;padding:9px 12px}
+@media(max-width:650px){
+  .hir-intro-corner-light{width:70vw;height:42vh}
+  .hir-intro-stage--safe::before{width:105vw}
+  .live-preview-caption{align-items:flex-start;flex-direction:column}
+  .live-preview-actions{width:100%;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .hir-intro-mark--safe{animation:none!important;opacity:1;transform:none;filter:none}
+  .hir-intro-stage--safe::before,.hir-intro-corner-light{animation:none!important}
+}
