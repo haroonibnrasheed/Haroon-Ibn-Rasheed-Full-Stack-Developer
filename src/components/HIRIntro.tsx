@@ -21,7 +21,7 @@ export default function HIRIntro(){
     finished.current=false;
     document.documentElement.classList.add('hir-intro-active');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finishTimer=window.setTimeout(finish,reduce?0:3800);
+    const finishTimer=window.setTimeout(finish,reduce?0:7900);
     const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')finish();};
     window.addEventListener('keydown',onKey);
     if(!reduce){
@@ -58,7 +58,7 @@ export default function HIRIntro(){
     <div className="hir-intro-corner-light hir-intro-corner-light--bottom-left" aria-hidden="true"/>
     <div className="hir-intro-corner-light hir-intro-corner-light--bottom-right" aria-hidden="true"/>
     <div className="hir-intro-stage hir-intro-stage--safe">
-      <div className="hir-intro-mark hir-intro-mark--safe"><HIRLogo variant="navbar" animated={false} title="HIR — Haroon Ibn Rasheed"/></div>
+      <div className="hir-intro-mark hir-intro-mark--safe"><HIRLogo variant="navbar" animated={false} title="HR — Haroon Ibn Rasheed"/></div>
       <div className="hir-intro-particle-burst"/>
       <div className="hir-intro-beam"/>
       <div className="hir-intro-brand hir-intro-brand--safe">
@@ -67,6 +67,6 @@ export default function HIRIntro(){
       </div>
     </div>
     <button className="hir-intro-skip" type="button" onClick={finish}>SKIP INTRO <span>↗</span></button>
-    <span className="hir-intro-corner">HIR / DIGITAL IDENTITY</span>
+    <span className="hir-intro-corner">HR / DIGITAL IDENTITY</span>
   </div>;
 }
