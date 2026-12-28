@@ -899,3 +899,23 @@ section.about{
 @media(max-width:900px){.project-grid{grid-template-columns:1fr;max-width:760px;margin:0 auto}.project-card{transform:none!important}}
 @media(max-width:650px){.project-grid{gap:20px}.live-showcase{padding:8px 8px 0}.browser-chrome{height:34px;gap:7px;padding:0 8px}.browser-lights i{width:6px;height:6px}.browser-address{font-size:8px}.preview-status{font-size:7px}.project-info{padding:16px 14px 10px}.project-links a,.project-links button{font-size:9px;padding:8px}.project-stack{padding:0 14px 15px}.project-detail-panel{margin:0 13px 15px;padding:13px}.admin-project-row{grid-template-columns:minmax(0,1fr) repeat(4,30px);gap:4px}.admin-project-row button{width:30px;min-width:30px}.admin-project-form .admin-project-upload{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.preview-spinner{animation:none}.project-card{transition:none}}
+
+/* Deterministic HIR intro: CSS-only motion, no animation callback required to reveal the page. */
+.hir-intro-overlay--safe{pointer-events:auto;animation:hir-safe-intro-exit .42s ease 3.36s forwards}
+.hir-intro-stage--safe{animation:hir-safe-stage-in .9s cubic-bezier(.2,.8,.2,1) both}
+.hir-intro-mark--safe{animation:hir-safe-mark-in .95s cubic-bezier(.18,.85,.25,1.25) both}
+.hir-intro-brand--safe{animation:hir-safe-brand-in .7s ease .7s both}
+.hir-intro-overlay--safe .hir-intro-energy{animation:hir-safe-energy 1.1s ease .2s both}
+.hir-intro-overlay--safe .hir-intro-particle-burst{animation:hir-safe-burst 1.3s ease .45s both}
+.hir-intro-overlay--safe .hir-intro-beam{animation:hir-safe-beam 1.1s ease 1.05s both}
+.hir-intro-overlay--safe .hir-intro-wave{animation:hir-intro-wave 2.7s ease-in-out infinite}
+.hir-intro-overlay--safe .hir-intro-skip{animation:hir-safe-skip-in .4s ease .5s both}
+@keyframes hir-safe-intro-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes hir-safe-stage-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hir-safe-mark-in{from{opacity:0;transform:scale(.48) rotateY(-24deg);filter:blur(10px)}to{opacity:1;transform:scale(1) rotateY(0);filter:blur(0)}}
+@keyframes hir-safe-brand-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hir-safe-energy{0%{opacity:0;transform:scaleX(0)}55%{opacity:1}100%{opacity:.65;transform:scaleX(1)}}
+@keyframes hir-safe-burst{0%{opacity:0;transform:scale(.35)}55%{opacity:.9}100%{opacity:.55;transform:scale(1)}}
+@keyframes hir-safe-beam{0%{opacity:0;transform:translateX(-90px) rotate(18deg)}45%{opacity:1}100%{opacity:0;transform:translateX(90px) rotate(18deg)}}
+@keyframes hir-safe-skip-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hir-intro-overlay--safe{animation:none;display:none!important}}
