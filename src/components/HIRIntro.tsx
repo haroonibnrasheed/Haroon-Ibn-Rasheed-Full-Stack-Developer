@@ -21,7 +21,7 @@ export default function HIRIntro(){
     finished.current=false;
     document.documentElement.classList.add('hir-intro-active');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finishTimer=window.setTimeout(finish,reduce?0:7900);
+    const finishTimer=window.setTimeout(finish,reduce?0:9100);
     const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')finish();};
     window.addEventListener('keydown',onKey);
     if(!reduce){
@@ -65,7 +65,22 @@ export default function HIRIntro(){
         <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--gold"/>
         <span className="hir-intro-orbit__satellite hir-intro-orbit__satellite--cyan"/>
       </div>
-      <div className="hir-intro-mark hir-intro-mark--safe"><HIRLogo variant="navbar" animated={false} title="HR — Haroon Ibn Rasheed"/></div>
+      <div className="hir-intro-mark hir-intro-mark--safe">
+        <HIRLogo variant="navbar" animated={false} title="HR — Haroon Ibn Rasheed"/>
+        <div className="hr-flame-crown" aria-hidden="true">
+          <span className="hr-flame-glow"/>
+          <span className="hr-flame-tongue hr-flame-tongue--one"/>
+          <span className="hr-flame-tongue hr-flame-tongue--two"/>
+          <span className="hr-flame-tongue hr-flame-tongue--three"/>
+          <span className="hr-flame-tongue hr-flame-tongue--four"/>
+          <span className="hr-flame-tongue hr-flame-tongue--five"/>
+          <span className="hr-flame-core"/>
+          <i className="hr-flame-ember hr-flame-ember--one"/>
+          <i className="hr-flame-ember hr-flame-ember--two"/>
+          <i className="hr-flame-ember hr-flame-ember--three"/>
+          <i className="hr-flame-ember hr-flame-ember--four"/>
+        </div>
+      </div>
       <div className="hir-intro-particle-burst"/>
       <div className="hir-intro-beam"/>
       <div className="hir-intro-brand hir-intro-brand--safe">
