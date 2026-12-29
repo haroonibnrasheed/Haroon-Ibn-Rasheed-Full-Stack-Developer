@@ -55,14 +55,26 @@ export default function HIRIntro() {
     setVisible(false);
   }, []);
 
+  const beginIntro = useCallback(() => {
+    if (finished.current || startedRef.current) return;
+    startedRef.current = true;
+    setStarted(true);
+    // Reset the timer from the moment the visual intro actually begins.
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(finish, INTRO_DURATION);
+  }, [finish]);
+
   const startIntro = useCallback(() => {
+    if (finished.current || startedRef.current) return;
+    // Start the visual timeline immediately; audio playback must never control
+    // whether the intro can finish.
+    beginIntro();
     const audio = audioRef.current;
-    if (!audio || finished.current || startedRef.current) return;
-    // Invoke play() directly from the user's gesture for browser autoplay policies.
-    void audio.play()
-      .then(() => onAudioStartedRef.current?.())
-      .catch(() => undefined);
-  }, []);
+    if (audio) {
+      // Invoke play() directly from the user's gesture for browser autoplay policies.
+      void audio.play().catch(() => undefined);
+    }
+  }, [beginIntro]);
 
   useEffect(() => {
     if (!visible) return;
@@ -75,16 +87,15 @@ export default function HIRIntro() {
     audio.volume = 0.88;
     audioRef.current = audio;
 
-    onAudioStartedRef.current = () => {
-      if (finished.current || startedRef.current) return;
-      startedRef.current = true;
-      setStarted(true);
-      timerRef.current = window.setTimeout(finish, INTRO_DURATION);
-    };
+    onAudioStartedRef.current = beginIntro;
     audio.addEventListener('ended', finish);
 
-    // Play automatically where allowed. If blocked, wait for a click/tap and
-    // begin the entire visual intro at the same moment as the supplied audio.
+    // Independent watchdog: even a blocked or stalled audio.play() promise
+    // cannot leave the intro covering the website indefinitely.
+    timerRef.current = window.setTimeout(finish, INTRO_DURATION + 1800);
+
+    // Play automatically where allowed. If blocked, wait for a click/tap.
+    // Once started, the visual timer runs independently of audio playback.
     void audio.play()
       .then(() => onAudioStartedRef.current?.())
       .catch(() => undefined);
@@ -106,7 +117,7 @@ export default function HIRIntro() {
       onAudioStartedRef.current = null;
       document.documentElement.classList.remove('hir-intro-active');
     };
-  }, [visible, finish, startIntro]);
+  }, [visible, finish, beginIntro, startIntro]);
 
   if (!visible) return null;
 
